@@ -455,6 +455,17 @@ h1 em, h2 em, h3 em, .final__title em {
 .card--feature .card__add { box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .4); }
 .card--feature .card__add[aria-pressed="true"] { background: var(--lichen); color: var(--forest-3); }
 .card--feature .card__actions { flex: 0; }
+/* Maling: illustrasjonen i full bredde øverst (samme format som videoen), tonet over i grønt mot teksten.
+   Videoen ligger oppå og tones inn mens den spiller. */
+.card--paint .card__media { inset: 0 0 auto 0; aspect-ratio: 1168 / 768; }
+.card--paint .card__media::after { background:
+  linear-gradient(0deg, var(--forest-3) 0%, rgba(15, 36, 25, .62) 16%, rgba(15, 36, 25, 0) 44%),
+  linear-gradient(180deg, rgba(8, 18, 13, .32) 0%, rgba(8, 18, 13, 0) 24%); }
+.card--paint .card__media img { scale: 1 !important; }
+.card--paint .card__actions { margin-top: 0; }   /* tittel, tekst og knapper samlet nederst, under illustrasjonen */
+.card__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s var(--ease); pointer-events: none; }
+.card__media.is-playing .card__video { opacity: 1; }
+
 @media (hover: hover) and (min-width: 1100px) {
   .card--feature .card__reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .8s var(--ease); }
   .card--feature .card__reveal > div { overflow: hidden; }
@@ -965,9 +976,11 @@ input[type="date"].input { min-height: 56px; }
     <div class="bento bento--no-clean" id="bento">
 
       <!-- Maling -->
-      <article class="card card--feature" data-service="paint">
-        <figure class="card__media" data-reveal-img style="--ph:#aba497">
-          <img class="lazy" src="assets/img/paint-1400.webp" srcset="assets/img/paint-800.webp 800w, assets/img/paint-1400.webp 1400w" sizes="(min-width: 1100px) 56vw, 100vw" width="1400" height="1751" loading="lazy" decoding="async" alt="Hånd som ruller varmhvit maling på en stuevegg" data-i18n-attr="alt:svc.paint.alt">
+      <article class="card card--feature card--paint" data-service="paint">
+        <figure class="card__media" data-reveal-img style="--ph:#d8c6ab">
+          <img class="lazy" src="assets/img/paint-duo-960.webp" srcset="assets/img/paint-duo-960.webp 960w, assets/img/paint-duo-1536.webp 1536w" sizes="(min-width: 1100px) 56vw, 100vw" width="1536" height="1010" loading="lazy" decoding="async" alt="Illustrasjon av de to gutta bak Husivo som maler en stue – den ene med rulle, den andre med pensel" data-i18n-attr="alt:svc.paint.alt">
+          <!-- Kort video uten lyd (i loop). Lastes først når den trengs; illustrasjonen over vises ellers. -->
+          <video class="card__video" data-card-video data-src="assets/video/paint-duo.mp4" data-src-small="assets/video/paint-duo-sm.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" width="1168" height="768"></video>
         </figure>
         <span class="card__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
         <div class="card__body">
@@ -1502,7 +1515,7 @@ const I18N = {
     'services.add': 'Add', 'services.added': 'Added', 'services.request': 'Request a quote',
     'services.soon': 'Coming soon', 'services.soonNote': 'Bookings open soon',
     'services.addAria': 'Add {name} to your request', 'services.removeAria': 'Remove {name} from your request',
-    'svc.paint.alt': 'Hand rolling warm white paint onto a living room wall', 'svc.paint.tag': 'Interior', 'svc.paint.name': 'Painting',
+    'svc.paint.alt': 'Illustration of the two guys behind Husivo painting a living room – one with a roller, the other with a brush', 'svc.paint.tag': 'Interior', 'svc.paint.name': 'Painting',
     'svc.paint.desc': 'Interior wall painting and a fresh new look for any room. We cover up, paint and clean up after ourselves.',
     'svc.assembly.alt': 'Hands assembling an oak shelf with an Allen key on a wooden floor', 'svc.assembly.tag': 'IKEA and more', 'svc.assembly.name': 'Furniture assembly',
     'svc.assembly.desc': 'Assembly and disassembly of IKEA furniture and other brands.',
@@ -2413,6 +2426,49 @@ function initHeroVideo() {
   const start = () => setTimeout(load, ANIM ? 2200 : 400);   // etter inngangsanimasjonen
   if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
 }
+/* Kortvideo (Maling): datamaskin – spilles mens pekeren er over kortet; mobil – spilles når kortet
+   er godt synlig. Uten lyd og i loop. Ikke ved redusert bevegelse eller datasparing: da står illustrasjonen. */
+function initCardVideos() {
+  const conn = navigator.connection || {};
+  if (REDUCED || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return;
+  $$('[data-card-video]').forEach(v => {
+    const media = v.closest('.card__media'), card = v.closest('.card');
+    if (!media || !card) return;
+    let wanted = false, loaded = false, rewind = 0;
+    const load = () => {
+      if (loaded) return; loaded = true;
+      v.src = (innerWidth < 700 && v.dataset.srcSmall) || v.dataset.src;
+      v.preload = 'auto'; v.load();
+    };
+    const play = () => {
+      wanted = true; clearTimeout(rewind); load();
+      const p = v.play(); if (p && p.catch) p.catch(() => {});   // blokkert avspilling → illustrasjonen blir stående
+    };
+    const stop = () => {
+      if (!wanted) return;
+      wanted = false; v.pause(); media.classList.remove('is-playing');
+      // Spol tilbake når illustrasjonen har tonet inn igjen, så neste gang starter på samme bilde.
+      rewind = setTimeout(() => { if (!wanted) { try { v.currentTime = 0; } catch (e) {} } }, 500);
+    };
+    v.addEventListener('playing', () => { if (wanted) media.classList.add('is-playing'); else v.pause(); });
+    v.addEventListener('error', () => media.classList.remove('is-playing'));
+    if (FINE) {
+      // Hent videoen når kortet nærmer seg skjermen, så den er klar når pekeren kommer.
+      const pre = new IntersectionObserver(ens => { if (ens.some(e => e.isIntersecting)) { load(); pre.disconnect(); } }, { rootMargin: '300px 0px' });
+      pre.observe(card);
+      card.addEventListener('pointerenter', play);
+      card.addEventListener('pointerleave', stop);
+      card.addEventListener('focusin', play);
+      card.addEventListener('focusout', e => { if (!card.contains(e.relatedTarget)) stop(); });
+    } else {
+      new IntersectionObserver(([en]) => { if (en.isIntersecting) play(); else stop(); }, { threshold: .6 }).observe(media);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) v.pause();
+      else if (wanted) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+    });
+  });
+}
 function fitFooterWord() {
   const w = $('.footer__word'); if (!w) return;
   w.style.fontSize = '';
@@ -2649,6 +2705,7 @@ function boot() {
   initFaq();
   initDialog();
   initHeroVideo();
+  initCardVideos();
   initImages();
 
   // Språk: ?lang=en, lagret valg eller norsk

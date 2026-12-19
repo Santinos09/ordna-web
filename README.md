@@ -29,8 +29,9 @@ Textos: el noruego está directamente en el HTML (`data-i18n="clave"`); el ingl�
 
 ## Portada (video)
 
-- `assets/video/hero-winter.mp4` (1920×1080) y `hero-winter-tall.mp4` (720×1280): MP4 H.264 sin sonido, en bucle de 5,4 s.
-- La foto fija (`assets/img/hero-winter-*.webp`) se muestra primero y queda sola si el visitante prefiere menos movimiento, tiene el ahorro de datos activado o el navegador bloquea la reproducción automática.
+- `assets/video/hero-home.mp4` (1920×1080) y `hero-home-tall.mp4` (1080×1920, para celulares): MP4 H.264 sin sonido, en bucle de 5 s. Ustedes dos caminan dentro de la casa (el pelirrojo con una caja detrás del ventanal, el rubio en la ventana de la esquina) mientras cae la nieve.
+- En la versión vertical la casa está más chica y más abajo, para que quede debajo del titular y los botones.
+- La foto fija (`assets/img/hero-home-*.webp`) se muestra primero y queda sola si el visitante prefiere menos movimiento, tiene el ahorro de datos activado o el navegador bloquea la reproducción automática.
 - Para cambiar el video: reemplazar los archivos con el mismo nombre (y las fotos fijas con el primer fotograma), o cambiar las rutas en `CONFIG.heroVideo`.
 
 ## Fundadores («Kort fortalt»)
@@ -48,7 +49,7 @@ Textos: el noruego está directamente en el HTML (`data-i18n="clave"`); el ingl�
 
 - «Snømåking», «Møbelmontering», «Hagearbeid» y «Rydding og organisering» (y «Rengjøring» cuando se active) usan el mismo formato: imagen completa en 3:2 arriba, fundido al verde y el texto debajo. En tablet, la imagen va a la izquierda.
 - «Maling» es la tarjeta más grande, pero usa la misma tipografía y tamaño de título que las demás, y la descripción se ve siempre.
-- En todas, el ícono y el título suben sobre el fundido de la imagen (`margin-top: calc(-8.2% - var(--pad))` en `.card__body`), así no queda espacio vacío entre la imagen y el título.
+- En todas, el ícono y el título suben sobre el fundido de la imagen (`margin-top: calc(-8.2% - var(--pad))` en `.card__body`), así no queda espacio vacío entre la imagen y el título. Un fondo del color de la tarjeta (`.card__body::before`) tapa el borde inferior de la imagen, que en muchos Android se veía como una línea clara.
 - Colores: verde bosque (`card--scene`) o el verde oscuro de «Maling» (`card--scene card--deep`, hoy en «Hagearbeid»).
 - Para agregar video a otra tarjeta: poner la ilustración (1536×1010) y un `<video class="card__video" data-card-video …>` como en «Møbelmontering»; el script se encarga del resto.
 

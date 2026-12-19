@@ -72,8 +72,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="preload" as="image" href="assets/img/hero-winter-1920.webp" imagesrcset="assets/img/hero-winter-1280.webp 1280w, assets/img/hero-winter-1920.webp 1920w, assets/img/hero-winter-2560.webp 2560w" imagesizes="100vw" media="(min-aspect-ratio: 3/4)">
-<link rel="preload" as="image" href="assets/img/hero-winter-tall-1080.webp" imagesrcset="assets/img/hero-winter-tall-720.webp 720w, assets/img/hero-winter-tall-1080.webp 1080w, assets/img/hero-winter-tall-1530.webp 1530w" imagesizes="100vw" media="(max-aspect-ratio: 3/4)">
+<link rel="preload" as="image" href="assets/img/hero-home-1920.webp" imagesrcset="assets/img/hero-home-1280.webp 1280w, assets/img/hero-home-1920.webp 1920w, assets/img/hero-home-2560.webp 2560w" imagesizes="100vw" media="(min-aspect-ratio: 3/4)">
+<link rel="preload" as="image" href="assets/img/hero-home-tall-1080.webp" imagesrcset="assets/img/hero-home-tall-720.webp 720w, assets/img/hero-home-tall-1080.webp 1080w, assets/img/hero-home-tall-1530.webp 1530w" imagesizes="100vw" media="(max-aspect-ratio: 3/4)">
 
 <script>
   /* Tidlig oppsett før første tegning: JS-flagg og bevegelsesnivå.
@@ -324,7 +324,7 @@ h1 em, h2 em, h3 em, .final__title em {
 @keyframes drip { 0% { transform: translateY(-100%); } 100% { transform: translateY(240%); } }
 /* Stående skjermer: eget bilde/video med huset nederst og himmel til teksten */
 @media (max-aspect-ratio: 3/4) {
-  .hero__poster, .hero__video { object-position: 70% 88%; }
+  .hero__poster, .hero__video { object-position: 50% 88%; }
   .hero__shade {
     background:
       linear-gradient(180deg, rgba(8, 18, 13, .45) 0%, rgba(8, 18, 13, .22) 30%, rgba(8, 18, 13, .14) 62%, rgba(8, 18, 13, 0) 76%);
@@ -470,6 +470,15 @@ h1 em, h2 em, h3 em, .final__title em {
   linear-gradient(0deg, rgb(var(--bg-rgb)) 0%, rgb(var(--bg-rgb)) 6%, rgba(var(--bg-rgb), .78) 14%, rgba(var(--bg-rgb), .42) 25%, rgba(var(--bg-rgb), .12) 36%, rgba(var(--bg-rgb), 0) 44%); }
 .card--scene .card__media img { scale: 1 !important; }
 .card--scene .card__body, .card--tall.card--snow .card__body { margin-top: calc(-8.2% - var(--pad)); }
+/* Skjøtfri underkant: på skjermer med «skjevt» pikselforhold (2,625, 2,75 …) kan siste pikselrad av bildet/videoen
+   vises som en lys strek. Tekstfeltet får derfor en flate i kortets farge som starter 3 px over bildets underkant.
+   (Prosent i margin regnes av bredden; bildet er 1168:768, dvs. 65,75 % av bredden høyt.) */
+.card--tall.card--snow { --bg-rgb: 28, 59, 46; }
+.card--paint { --bg-rgb: 15, 36, 25; }
+.card--scene .card__body::before, .card--tall.card--snow .card__body::before, .card--paint .card__body::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: rgb(var(--bg-rgb)); margin-top: calc(8.2% + var(--pad) - 3px); }
+.card--paint .card__body::before { margin-top: calc(65.75% - 3px); }
 .card--scene .card__ico { background: rgba(244, 240, 232, .12); color: var(--lichen); }
 .card--scene .card__tag { box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .3); }
 .card--scene p { color: rgba(244, 240, 232, .76); }
@@ -559,6 +568,7 @@ h1 em, h2 em, h3 em, .final__title em {
   .card--scene .card__media { flex: 0 0 55%; aspect-ratio: 1168 / 768; align-self: center; }
   .card--scene .card__media::after { display: none; }
   .card--scene .card__body, .card--tall.card--snow .card__body { margin-top: 0; }
+  .card--scene .card__body::before, .card--tall.card--snow .card__body::before { display: none; }
   .card--wide { grid-column: span 6; }
 }
 /* Mobil: egen komposisjon – store kort + kompakte rader */
@@ -584,10 +594,12 @@ h1 em, h2 em, h3 em, .final__title em {
   .card--scene .card__media { flex: none; align-self: stretch; }
   .card--scene .card__media::after { display: block; }
   .card--scene .card__body, .card--tall.card--snow .card__body { margin-top: calc(-8.2% - var(--pad)); }
+  .card--scene .card__body::before, .card--tall.card--snow .card__body::before { display: block; }
   .card--paint { aspect-ratio: auto; }
   .card--paint .card__media { position: relative; inset: auto; }
   .card--paint .card__media::after { background: linear-gradient(0deg, var(--forest-3) 0%, var(--forest-3) 6%, rgba(15, 36, 25, .8) 16%, rgba(15, 36, 25, .4) 30%, rgba(15, 36, 25, 0) 46%); }
   .card--paint .card__body { margin-top: -46px; }
+  .card--paint .card__body::before { margin-top: 43px; }
   .card--paint .card__ico { background: rgba(244, 240, 232, .12); color: var(--lichen); }
   .card--wide { grid-column: auto; flex-direction: column-reverse; }
   .card--wide .card__media { flex: none; aspect-ratio: 16 / 10; margin: 10px 10px 0; }
@@ -932,9 +944,9 @@ input[type="date"].input { min-height: 56px; }
   <div class="hero__media">
     <div class="hero__cam">
       <picture>
-        <source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="assets/img/hero-winter-tall-720.webp 720w, assets/img/hero-winter-tall-1080.webp 1080w, assets/img/hero-winter-tall-1530.webp 1530w" sizes="100vw">
-        <source type="image/webp" srcset="assets/img/hero-winter-1280.webp 1280w, assets/img/hero-winter-1920.webp 1920w, assets/img/hero-winter-2560.webp 2560w" sizes="100vw">
-        <img class="hero__poster" src="assets/img/hero-winter-1920.webp" width="2560" height="1440" fetchpriority="high" decoding="async" alt="Moderne norsk trehus i snøen ved skumring, med varmt lys i vinduene og snø som faller" data-i18n-attr="alt:hero.alt">
+        <source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="assets/img/hero-home-tall-720.webp 720w, assets/img/hero-home-tall-1080.webp 1080w, assets/img/hero-home-tall-1530.webp 1530w" sizes="100vw">
+        <source type="image/webp" srcset="assets/img/hero-home-1280.webp 1280w, assets/img/hero-home-1920.webp 1920w, assets/img/hero-home-2560.webp 2560w" sizes="100vw">
+        <img class="hero__poster" src="assets/img/hero-home-1920.webp" width="2560" height="1440" fetchpriority="high" decoding="async" alt="Moderne norsk trehus i snøen ved skumring, med varmt lys i vinduene og de to gutta bak Husivo inne i huset" data-i18n-attr="alt:hero.alt">
       </picture>
       <video class="hero__video" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
     </div>
@@ -1460,8 +1472,8 @@ const CONFIG = {
   company: { orgNumber: '' },                        // Vises i footer når den er fylt ut
   // Bakgrunnsvideo i hero (loop uten lyd). Tom streng = bare stillbilde.
   heroVideo: {
-    wide: 'assets/video/hero-winter.mp4',            // liggende skjermer
-    tall: 'assets/video/hero-winter-tall.mp4'        // stående skjermer (mobil)
+    wide: 'assets/video/hero-home.mp4',            // liggende skjermer
+    tall: 'assets/video/hero-home-tall.mp4'        // stående skjermer (mobil)
   }
 };
 
@@ -1548,7 +1560,7 @@ const I18N = {
     'nav.home': '{brand} – back to top', 'nav.faq': 'FAQ', 'nav.lang': 'Language', 'nav.call': 'Call us', 'nav.close': 'Close',
     'cta.quote': 'Free quote', 'cta.quoteLong': 'Get a free quote', 'cta.explore': 'Explore services',
     'cta.call': 'Call us',
-    'hero.alt': 'Contemporary Norwegian timber house in the snow at dusk, with warm light in the windows and falling snow',
+    'hero.alt': 'Contemporary Norwegian timber house in the snow at dusk, with warm light in the windows and the two guys behind Husivo inside',
     'hero.eyebrow': 'Home services in Oslo and the surrounding area',
     'hero.l1': 'More time for <em>life.</em>',
     'hero.l2': 'We’ll take care of the rest.',

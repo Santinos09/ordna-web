@@ -479,9 +479,16 @@ h1 em, h2 em, h3 em, .final__title em {
 /* Maling: illustrasjonen i full bredde øverst, tonet jevnt over i grønt; tittel, tekst og knapper samlet nederst. */
 .card--paint .card__media { inset: 0 0 auto 0; aspect-ratio: 1168 / 768; }
 .card--paint .card__media::after { z-index: 1; inset: 0 0 -1px 0; background:
-  linear-gradient(0deg, var(--forest-3) 0%, var(--forest-3) 5%, rgba(15, 36, 25, .84) 13%, rgba(15, 36, 25, .5) 25%, rgba(15, 36, 25, .16) 38%, rgba(15, 36, 25, 0) 50%),
-  linear-gradient(180deg, rgba(8, 18, 13, .32) 0%, rgba(8, 18, 13, 0) 24%); }
+  linear-gradient(0deg, var(--forest-3) 0%, var(--forest-3) 5%, rgba(15, 36, 25, .84) 13%, rgba(15, 36, 25, .5) 25%, rgba(15, 36, 25, .16) 38%, rgba(15, 36, 25, 0) 50%); }
 .card--paint .card__actions { margin-top: 0; }
+/* Samme typografi og oppbygning som de andre kortene – bare større. Beskrivelsen vises alltid. */
+.card--feature.card--paint .card__body { padding: var(--pad); }
+.card--feature.card--paint .card__top { order: 0; margin-bottom: 0; }
+.card--feature.card--paint .card__ico { background: rgba(244, 240, 232, .12); color: var(--lichen); }
+.card--feature.card--paint .card__tag { background: none; box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .3); }
+.card--feature.card--paint h3 { font-size: var(--fs-h3); letter-spacing: -.035em; }
+.card--feature.card--paint p { font-size: var(--fs-sm); color: rgba(244, 240, 232, .76); }
+.card--feature.card--paint .card__reveal { display: block; }
 
 /* Snømåking: samme behandling – hel illustrasjon øverst og en myk overgang til kortets grønne farge. */
 .card--tall.card--snow .card__media { flex: none; aspect-ratio: 1168 / 768; }
@@ -1071,12 +1078,14 @@ input[type="date"].input { min-height: 56px; }
 
       <!-- Hagearbeid -->
       <article class="card card--scene card--deep" data-service="garden">
-        <figure class="card__media" data-reveal-img style="--ph:#616838">
-          <img class="lazy" src="assets/img/garden-800.webp" srcset="assets/img/garden-800.webp 800w, assets/img/garden-1400.webp 1400w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 55vw, 100vw" width="1400" height="1050" loading="lazy" decoding="async" alt="Gressklipping med håndgressklipper i en norsk hage om sommeren" data-i18n-attr="alt:svc.garden.alt">
+        <figure class="card__media" data-reveal-img style="--ph:#9aa86a">
+          <img class="lazy" src="assets/img/garden-duo-960.webp" srcset="assets/img/garden-duo-960.webp 960w, assets/img/garden-duo-1536.webp 1536w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 55vw, 100vw" width="1536" height="1010" loading="lazy" decoding="async" alt="Illustrasjon av de to gutta bak Husivo som klipper plenen og raker løv i en hage" data-i18n-attr="alt:svc.garden.alt">
+          <!-- Kort video uten lyd (i loop). Lastes først når den trengs; illustrasjonen over vises ellers. -->
+          <video class="card__video" data-card-video data-src="assets/video/garden-duo.mp4" data-src-small="assets/video/garden-duo-sm.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" width="1168" height="768"></video>
         </figure>
         <span class="card__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
         <div class="card__body">
-          <div class="card__top"><span class="card__ico"><svg class="ico"><use href="#i-garden"/></svg></span><span class="card__tag" data-i18n="svc.garden.tag">Vår – høst</span></div>
+          <div class="card__top"><span class="card__ico"><svg class="ico"><use href="#i-garden"/></svg></span></div>
           <h3 data-i18n="svc.garden.name">Hagearbeid</h3>
           <p data-i18n="svc.garden.desc">Gressklipping, løvraking og enkelt vedlikehold av uteområdet.</p>
           <div class="card__actions">
@@ -1562,7 +1571,7 @@ const I18N = {
     'svc.assembly.desc': 'Assembly and disassembly of IKEA furniture and other brands.',
     'svc.snow.alt': 'Illustration of the two guys behind Husivo shovelling snow outside a red house, with Oslo and the fjord in the background', 'svc.snow.tag': 'Winter', 'svc.snow.name': 'Snow removal',
     'svc.snow.desc': 'We clear driveways, footpaths and entrances so you can get in and out safely.',
-    'svc.garden.alt': 'Mowing the lawn with a push mower in a Norwegian garden in summer', 'svc.garden.tag': 'Spring – autumn', 'svc.garden.name': 'Gardening',
+    'svc.garden.alt': 'Illustration of the two guys behind Husivo mowing the lawn and raking leaves in a garden', 'svc.garden.name': 'Gardening',
     'svc.garden.desc': 'Lawn mowing, leaf raking and basic upkeep of your outdoor space.',
     'svc.organize.alt': 'Tidy basement storage room with labelled boxes, a bike and skis on the wall', 'svc.organize.tag': 'Storage and garage', 'svc.organize.name': 'Decluttering',
     'svc.organize.desc': 'We tidy, sort and clear out basements, garages and storage rooms.',

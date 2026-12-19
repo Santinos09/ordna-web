@@ -97,7 +97,7 @@
    04 Intro         05 Navigasjon     06 Hero
    07 Manifest      08 Utvidet bilde  09 Tjenester (bento)
    10 Marquee       11 Årstider       12 Slik fungerer det
-   13 Tilbudsskjema 14 Om oss         15 Område
+   13 Tilbudsskjema 14 Om oss
    16 FAQ           17 Avslutning     18 Footer
    19 Mobil-CTA     20 Dialog/overlay 21 Animasjonstilstander
    ========================================================================== */
@@ -146,10 +146,7 @@
 /* 02 ── Base ───────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 28px); }
-@media (prefers-reduced-motion: no-preference) { html:not(.lenis) { scroll-behavior: smooth; } }
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-stopped { overflow: clip; }
-.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+[data-lenis-prevent] { overscroll-behavior: contain; }
 body {
   margin: 0;
   background: var(--paper);
@@ -182,7 +179,7 @@ figure { margin: 0; }
 [data-theme="paper"]  { background: var(--paper);   color: var(--char); }
 [data-theme="sand"]   { background: var(--paper-2); color: var(--char); }
 [data-theme="forest"] { background: var(--forest);  color: var(--paper); }
-.anim [data-theme] { background: transparent; color: inherit; }
+[data-theme="lichen"] { background: var(--lichen);  color: var(--forest-3); }
 
 /* 03 ── Typografi & knapper ───────────────────────────────────────────── */
 h1, h2, h3, h4 { margin: 0; font-weight: 500; letter-spacing: -.035em; line-height: 1; }
@@ -223,7 +220,7 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 .btn--lichen  { background: var(--lichen); color: var(--forest-3); --btn-fill: var(--paper); }
 .btn--light   { background: var(--paper); color: var(--char); --btn-fill: var(--lichen); }
 .btn--ghost   { box-shadow: inset 0 0 0 1px var(--line); --btn-fill: color-mix(in srgb, currentColor 8%, transparent); }
-.btn--glass   { color: var(--paper); background: rgba(244, 240, 232, .08); box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .38); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); --btn-fill: rgba(244, 240, 232, .16); }
+.btn--glass   { color: var(--paper); background: rgba(15, 36, 25, .34); box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .38); --btn-fill: rgba(244, 240, 232, .16); }
 .btn--sm { --h: 44px; padding: 0 1.15em; font-size: .9375rem; }
 .btn--lg { --h: 64px; padding: 0 1.9em; font-size: 1.0625rem; }
 .btn[disabled] { opacity: .5; pointer-events: none; }
@@ -235,7 +232,7 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 
 /* Ord-for-ord-oppdeling */
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
-.w__i { display: inline-block; will-change: transform; }
+.w__i { display: inline-block; }
 .scrub .w { overflow: visible; }
 
 /* 04 ── Intro-teppe ───────────────────────────────────────────────────── */
@@ -263,8 +260,7 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 }
 .nav.is-scrolled .nav__bar, .nav.is-solid .nav__bar {
   max-width: 1120px; color: var(--char);
-  background: rgba(251, 249, 244, .82);
-  -webkit-backdrop-filter: saturate(1.5) blur(18px); backdrop-filter: saturate(1.5) blur(18px);
+  background: rgba(251, 249, 244, .97);
   box-shadow: 0 18px 50px -24px rgba(15, 36, 25, .45), inset 0 0 0 1px rgba(22, 23, 20, .07);
 }
 .brand { display: inline-flex; align-items: baseline; font-size: 1.6rem; font-weight: 600; letter-spacing: -.06em; line-height: 1; padding: 6px 4px; }
@@ -300,7 +296,8 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 
 @media (max-width: 1099px) {
   .nav__links, .nav__call-wrap { display: none; }
-  .nav__burger { display: grid; }
+  .nav__bar .nav__actions { margin-left: auto; }   /* språk + meny helt til høyre */
+  .nav__burger { display: grid; margin-right: -4px; }
   .nav .nav__quote { display: none; }
 }
 @media (max-width: 420px) { .brand { font-size: 1.45rem; } }
@@ -356,11 +353,11 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 }
 
 /* 07 ── Manifest ───────────────────────────────────────────────────────── */
-.manifest { padding-block: clamp(100px, 15vw, 220px) clamp(70px, 8vw, 120px); }
+.manifest { padding-block: clamp(64px, 9vw, 130px) clamp(48px, 6vw, 90px); }
 .manifest__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 24px; }
 .manifest__grid .label { grid-column: 1 / 4; padding-top: .7em; }
 .manifest__text { grid-column: 4 / 13; font-size: clamp(1.75rem, 3.7vw, 3.75rem); line-height: 1.07; letter-spacing: -.035em; font-weight: 500; }
-.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(64px, 9vw, 130px); border-top: 1px solid var(--line); }
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(40px, 6vw, 90px); border-top: 1px solid var(--line); }
 .pillar { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding: 28px 28px 0 0; }
 .pillar + .pillar { padding-left: 28px; border-left: 1px solid var(--line); }
 .pillar__ico { grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); color: var(--lichen); }
@@ -374,9 +371,9 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 }
 
 /* 08 ── Utvidet bilde ("mer tid til livet") ────────────────────────────── */
-.expand { padding-bottom: clamp(90px, 11vw, 170px); }
-.expand__frame { position: relative; height: clamp(480px, 92vh, 1000px); margin-inline: var(--gutter); border-radius: var(--r-lg); overflow: hidden; color: var(--paper); background: #cfc6b6; }
-.anim .expand__frame { margin-inline: 0; border-radius: 0; will-change: clip-path; }
+.expand { padding-bottom: clamp(40px, 5vw, 80px); }
+.expand__frame { position: relative; height: clamp(420px, 86vh, 960px); margin-inline: var(--gutter); border-radius: var(--r-lg); overflow: hidden; color: var(--paper); background: #cfc6b6; }
+.anim .expand__frame { margin-inline: 0; will-change: transform; }
 .expand__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .expand__frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 20, 14, .62) 0%, rgba(10, 20, 14, .08) 48%, rgba(10, 20, 14, 0) 70%); }
 .expand__caption { position: absolute; z-index: 2; left: 0; right: 0; bottom: clamp(30px, 7vh, 80px); }
@@ -386,7 +383,7 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 .expand__caption p span:nth-child(3) { color: rgba(244, 240, 232, .62); }
 
 /* 09 ── Tjenester (bento) ─────────────────────────────────────────────── */
-.services { padding-block: clamp(30px, 4vw, 60px) clamp(90px, 11vw, 170px); }
+.services { padding-block: clamp(56px, 7vw, 110px); }
 .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(clamp(310px, 35vh, 390px), auto); grid-auto-flow: dense; gap: 16px; }
 .card {
   --pad: clamp(18px, 1.8vw, 26px);
@@ -436,8 +433,8 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 .card--feature .card__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 18, 13, .86) 0%, rgba(8, 18, 13, .32) 40%, rgba(8, 18, 13, 0) 62%); }
 .card--feature .card__body { justify-content: flex-end; padding: clamp(22px, 2.6vw, 38px); }
 .card--feature .card__top { order: -1; margin-bottom: auto; }
-.card--feature .card__ico { background: rgba(244, 240, 232, .14); color: var(--paper); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.card--feature .card__tag { box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .35); color: var(--paper); }
+.card--feature .card__ico { background: rgba(15, 36, 25, .55); color: var(--paper); }
+.card--feature .card__tag { background: rgba(15, 36, 25, .5); box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .35); color: var(--paper); }
 .card--feature h3 { font-size: clamp(2.4rem, 4.4vw, 4.6rem); letter-spacing: -.05em; }
 .card--feature p { color: rgba(244, 240, 232, .8); font-size: var(--fs-body); }
 .card--feature .card__add { box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .4); }
@@ -526,9 +523,8 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 }
 
 /* 10 ── Marquee ────────────────────────────────────────────────────────── */
-.marquee { overflow: hidden; padding-block: clamp(26px, 4vw, 52px); border-block: 1px solid var(--line); user-select: none; }
+.marquee { overflow: hidden; padding-block: clamp(18px, 3vw, 40px); user-select: none; }
 .marquee__track { display: flex; width: max-content; will-change: transform; animation: marquee 48s linear infinite; }
-.anim .marquee__track { animation: none; }
 .marquee__group { display: flex; align-items: center; }
 .marquee__item { display: inline-flex; align-items: center; gap: .42em; padding-right: .42em; font-size: clamp(3rem, 8.6vw, 8.8rem); font-weight: 500; letter-spacing: -.055em; line-height: 1.02; white-space: nowrap; }
 .marquee__item:nth-child(even) { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
@@ -536,7 +532,7 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* 11 ── Årstider (horisontal) ──────────────────────────────────────────── */
-.seasons { position: relative; padding-block: clamp(90px, 11vw, 150px); overflow: hidden; }
+.seasons { position: relative; padding-block: clamp(56px, 7vw, 110px); overflow: hidden; }
 .seasons__rail { display: block; }
 .seasons__intro { padding-inline: var(--gutter); max-width: var(--maxw); margin-inline: auto; margin-bottom: clamp(36px, 5vw, 64px); }
 .seasons__intro .h2 { margin-block: 18px 22px; max-width: 11ch; }
@@ -580,7 +576,7 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 .seasons__progress i { position: absolute; inset: 0; background: var(--lichen); transform: scaleX(0); transform-origin: left; }
 
 /* 12 ── Slik fungerer det ─────────────────────────────────────────────── */
-.how { padding-block: clamp(100px, 12vw, 180px); }
+.how { padding-block: clamp(60px, 8vw, 120px); }
 .how__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
 .how__visual { grid-column: 1 / 7; position: sticky; top: calc(50vh - min(34vh, 320px)); height: min(68vh, 640px); border-radius: var(--r-lg); overflow: hidden; background: var(--forest); color: var(--paper); align-self: start; }
 .how__visual::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(244, 240, 232, .12) 1px, transparent 1px); background-size: 22px 22px; mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 75%); }
@@ -616,7 +612,7 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 .ui__done .ico { width: 18px; height: 18px; stroke-width: 2.2; }
 
 .how__steps { grid-column: 8 / 13; position: relative; }
-.step { min-height: 64vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding-block: 30px; }
+.step { min-height: 46vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding-block: 30px; }
 .step__n { font-family: var(--serif); font-style: italic; font-size: clamp(3.4rem, 6vw, 6rem); line-height: .9; color: var(--forest); }
 .step h3 { font-size: clamp(1.9rem, 3vw, 3rem); letter-spacing: -.045em; line-height: 1; }
 .step p { color: var(--muted); max-width: 38ch; font-size: var(--fs-lead); line-height: 1.45; }
@@ -633,7 +629,7 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 }
 
 /* 13 ── Tilbudsskjema ──────────────────────────────────────────────────── */
-.quote { padding-block: clamp(90px, 11vw, 170px); }
+.quote { padding-block: clamp(56px, 7vw, 110px); }
 .quote__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 24px; align-items: start; }
 .quote__intro { grid-column: 1 / 6; position: sticky; top: calc(var(--nav-h) + 60px); }
 .quote__intro .h2 { margin-block: 18px 24px; }
@@ -656,15 +652,14 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
   .quote__list { display: none; }
 }
 
-.wz__progress { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 26px; }
+.wz__progress { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 22px; }
 .wz__seg { display: grid; gap: 8px; font-size: var(--fs-xs); font-weight: 500; color: var(--stone); }
 .wz__seg i { height: 3px; border-radius: 3px; background: rgba(22, 23, 20, .1); position: relative; overflow: hidden; }
 .wz__seg i::after { content: ""; position: absolute; inset: 0; background: var(--forest); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease); }
 .wz__seg.is-done i::after, .wz__seg.is-current i::after { transform: scaleX(1); }
 .wz__seg.is-current { color: var(--char); }
-@media (max-width: 520px) { .wz__seg span { display: none; } }
 .wz__body { position: relative; }
-.wz__step { display: grid; gap: 22px; }
+.wz__step { display: grid; gap: 18px; }
 .wz__kicker { font-size: var(--fs-xs); font-weight: 600; color: var(--stone); letter-spacing: .01em; }
 .wz__title { font-size: clamp(1.6rem, 2.4vw, 2.2rem); letter-spacing: -.04em; line-height: 1.05; outline: none; }
 .wz__hint { margin-top: 6px; color: var(--stone); font-size: var(--fs-sm); }
@@ -673,10 +668,10 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 @media (max-width: 560px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .tile { position: relative; display: block; cursor: pointer; }
 .tile input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.tile__box { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 108px; padding: 14px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(22, 23, 20, .12); transition: background-color .4s var(--ease), color .4s var(--ease), box-shadow .4s var(--ease), transform .4s var(--ease); }
-.tile__box .ico { width: 24px; height: 24px; color: var(--forest); transition: color .4s; }
+.tile__box { position: relative; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 10px 40px 10px 12px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(22, 23, 20, .12); transition: background-color .4s var(--ease), color .4s var(--ease), box-shadow .4s var(--ease), transform .4s var(--ease); }
+.tile__box > .ico { flex: none; width: 22px; height: 22px; color: var(--forest); transition: color .4s; }
 .tile__name { font-weight: 500; font-size: var(--fs-sm); line-height: 1.2; }
-.tile__mark { position: absolute; top: 12px; right: 12px; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(22, 23, 20, .2); display: grid; place-items: center; transition: background-color .4s, box-shadow .4s; }
+.tile__mark { position: absolute; top: 50%; right: 12px; margin-top: -11px; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(22, 23, 20, .2); display: grid; place-items: center; transition: background-color .4s, box-shadow .4s; }
 .tile__mark .ico { width: 14px; height: 14px; stroke-width: 2.4; color: var(--forest-3); transform: scale(0); transition: transform .45s var(--ease); }
 .tile:hover .tile__box { box-shadow: inset 0 0 0 1px rgba(22, 23, 20, .4); }
 .tile input:focus-visible + .tile__box { outline: 2px solid var(--forest); outline-offset: 3px; }
@@ -686,7 +681,16 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 .tile input:checked + .tile__box .tile__mark .ico { transform: scale(1); }
 .tile input:disabled { cursor: not-allowed; }
 .tile input:disabled + .tile__box { background: transparent; box-shadow: inset 0 0 0 1px rgba(22, 23, 20, .12); opacity: .62; }
-.tile__soon { font-size: 11px; font-weight: 600; color: var(--oak); }
+.tile__name { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 560px) {
+  .tiles { gap: 8px; }
+  .tile__box { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; min-height: 76px; height: 100%; padding: 12px 12px 11px; border-radius: 14px; }
+  .tile__box > .ico { width: 20px; height: 20px; }
+  .tile__name { font-size: 14px; }
+  .tile__mark { top: 11px; right: 10px; margin-top: 0; width: 20px; height: 20px; }
+  .tile__mark .ico { width: 12px; height: 12px; }
+}
+.tile__soon { display: block; font-size: 11px; font-weight: 600; color: var(--oak); }
 
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
 .fields .full { grid-column: 1 / -1; }
@@ -698,7 +702,7 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 .input::placeholder { color: #8d897f; }
 .input:hover { box-shadow: inset 0 0 0 1px rgba(22, 23, 20, .32); }
 .input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--forest), 0 0 0 5px rgba(201, 215, 155, .55); }
-textarea.input { min-height: 128px; resize: vertical; line-height: 1.5; }
+textarea.input { min-height: 84px; resize: vertical; line-height: 1.5; }
 .input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--error); }
 input[type="date"].input { min-height: 56px; }
 .err { display: flex; gap: 6px; align-items: flex-start; font-size: var(--fs-xs); font-weight: 500; color: var(--error); min-height: 0; }
@@ -715,8 +719,9 @@ input[type="date"].input { min-height: 56px; }
 .check input:focus-visible + .check__box { outline: 2px solid var(--forest); outline-offset: 3px; }
 .check input[aria-invalid="true"] + .check__box { box-shadow: inset 0 0 0 2px var(--error); }
 .check .linkish { text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+.field .check label { display: block; font-weight: 400; padding-top: 1px; }
 
-.drop { position: relative; display: grid; justify-items: center; gap: 8px; padding: 26px 18px; border-radius: 16px; text-align: center; background: #fff; box-shadow: inset 0 0 0 1px rgba(22, 23, 20, .14); cursor: pointer; transition: box-shadow .3s, background-color .3s; }
+.drop { position: relative; display: grid; justify-items: center; gap: 6px; padding: 18px 16px; border-radius: 16px; text-align: center; background: #fff; box-shadow: inset 0 0 0 1px rgba(22, 23, 20, .14); cursor: pointer; transition: box-shadow .3s, background-color .3s; }
 .drop:hover, .drop.is-over { box-shadow: inset 0 0 0 2px var(--forest); background: #f6f8ef; }
 .drop:focus-within { box-shadow: inset 0 0 0 2px var(--forest), 0 0 0 5px rgba(201, 215, 155, .55); }
 .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
@@ -731,19 +736,26 @@ input[type="date"].input { min-height: 56px; }
 .thumb button { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; background: rgba(22, 23, 20, .78); color: #fff; display: grid; place-items: center; }
 .thumb button .ico { width: 14px; height: 14px; stroke-width: 2.2; }
 
-.wz__actions { display: flex; align-items: center; gap: 10px; margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(22, 23, 20, .08); }
+/* Valgfritt: dato og bilder i en sammenleggbar boks */
+.extra { border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(22, 23, 20, .12); }
+.extra summary { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 16px; font-size: var(--fs-sm); font-weight: 500; cursor: pointer; list-style: none; }
+.extra summary::-webkit-details-marker { display: none; }
+.extra summary small { margin-left: auto; color: var(--stone); font-weight: 400; }
+.extra summary .ico { flex: none; width: 18px; height: 18px; color: var(--forest); transition: transform .4s var(--ease); }
+.extra[open] summary .ico { transform: rotate(45deg); }
+.extra summary:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; border-radius: 16px; }
+.extra__body { display: grid; gap: 14px; padding: 4px 16px 16px; }
+.extra .input, .extra .drop { background: var(--paper-3); }
+.check--flex { align-items: center; }
+.wz__actions { display: flex; align-items: center; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(22, 23, 20, .08); }
 .wz__actions .btn--primary { margin-left: auto; }
 .wz__actions .btn--ghost { color: var(--char); }
 .wz__count { font-size: var(--fs-sm); color: var(--stone); }
 @media (max-width: 520px) { .wz__actions .btn { padding: 0 1.15em; } }
-
-.sum { display: grid; gap: 10px; }
-.sum__block { padding: 16px 18px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(22, 23, 20, .1); display: grid; gap: 8px; }
-.sum__head { display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-xs); font-weight: 600; color: var(--stone); }
-.sum__edit { font-size: var(--fs-xs); font-weight: 600; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; }
-.sum__val { font-size: var(--fs-sm); white-space: pre-wrap; overflow-wrap: anywhere; }
-.sum__chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.sum__chips span { padding: 5px 11px; border-radius: 999px; background: var(--forest); color: var(--paper); font-size: var(--fs-xs); font-weight: 500; }
+@media (max-width: 400px) {
+  .wz__actions [data-wz-back] { width: var(--h, 54px); padding: 0; justify-content: center; flex: none; }
+  .wz__actions [data-wz-back] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 
 .result { display: grid; gap: 16px; text-align: left; }
 .result__ico { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--lichen); color: var(--forest-3); }
@@ -758,26 +770,30 @@ input[type="date"].input { min-height: 56px; }
 .result textarea { width: 100%; min-height: 180px; margin-top: 8px; padding: 14px; border-radius: 14px; border: 0; background: #fff; box-shadow: inset 0 0 0 1px rgba(22, 23, 20, .14); font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
 
 /* 14 ── Om oss ─────────────────────────────────────────────────────────── */
-.about { padding-block: clamp(100px, 12vw, 180px); }
+.about { padding-block: clamp(60px, 8vw, 120px); }
 .about__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 24px; align-items: start; }
 .about__top .label { grid-column: 1 / -1; }
 .about__top .h2 { grid-column: 1 / 8; }
 .about__story { grid-column: 8 / 13; display: grid; gap: 18px; font-size: var(--fs-lead); line-height: 1.5; padding-top: .6em; }
 .about__story p + p { color: var(--muted); font-size: var(--fs-body); }
-.founders { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; margin-top: clamp(60px, 8vw, 120px); align-items: start; }
-.founder { grid-column: span 4; display: grid; gap: 14px; }
-.founder:nth-child(2) { margin-top: clamp(40px, 9vw, 140px); }
-.founder__photo { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: var(--paper-2); display: grid; place-items: center; text-align: center; }
+.founders { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; margin-top: clamp(40px, 6vw, 80px); align-items: stretch; }
+.founder { grid-column: span 4; display: grid; gap: 14px; align-content: start; }
+.founder__photo { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: var(--paper); display: grid; place-items: center; text-align: center; }
 .founder__photo::before { content: ""; position: absolute; inset: 0; background-image: repeating-linear-gradient(135deg, rgba(28, 59, 46, .07) 0 1px, transparent 1px 14px); }
 .founder__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .founder__ph { position: relative; display: grid; justify-items: center; gap: 12px; color: var(--forest); font-size: var(--fs-xs); font-weight: 600; }
 .founder__ph span { width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; background: var(--paper-3); font-family: var(--serif); font-style: italic; font-size: 2.6rem; font-weight: 400; box-shadow: 0 0 0 10px rgba(251, 249, 244, .5); }
 .founder h3 { font-size: 1.5rem; letter-spacing: -.03em; }
 .founder p { color: var(--muted); font-size: var(--fs-sm); }
-.hola { grid-column: span 4; align-self: end; border-radius: var(--r); padding: clamp(22px, 2.4vw, 34px); background: var(--forest); color: var(--paper); display: grid; gap: 14px; }
+.hola { grid-column: span 4; border-radius: var(--r); padding: clamp(22px, 2.4vw, 34px); background: var(--forest); color: var(--paper); display: flex; flex-direction: column; gap: 14px; }
 .hola strong { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(2rem, 3vw, 3rem); line-height: 1; color: var(--lichen); }
-.hola p { color: rgba(244, 240, 232, .78); font-size: var(--fs-sm); }
-.values { margin-top: clamp(70px, 9vw, 140px); }
+.hola__es { font-size: var(--fs-lead); line-height: 1.4; color: var(--paper); }
+.hola__tr { color: rgba(244, 240, 232, .66); font-size: var(--fs-sm); }
+.hola__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 10px; }
+.hola__btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px 0 14px; border-radius: 999px; background: var(--lichen); color: var(--forest-3); font-weight: 600; font-size: var(--fs-sm); transition: background-color .3s; }
+.hola__btn + .hola__btn { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .35); }
+.hola__btn .ico { width: 17px; height: 17px; }
+.values { margin-top: clamp(48px, 6vw, 90px); }
 .values__title { font-size: clamp(1.6rem, 2.6vw, 2.6rem); letter-spacing: -.04em; margin-bottom: 28px; max-width: 22ch; }
 .values__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .value { position: relative; padding: 26px 26px 34px 0; display: grid; gap: 8px; border-bottom: 1px solid var(--line); }
@@ -799,53 +815,14 @@ input[type="date"].input { min-height: 56px; }
   .founders { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .founder, .hola { grid-column: span 1; }
   .hola { grid-column: 1 / -1; }
-  .founder:nth-child(2) { margin-top: 48px; }
   .founder h3 { font-size: 1.2rem; }
   .values__grid { grid-template-columns: minmax(0, 1fr); }
   .value:nth-child(2n) { padding-left: 0; border-left: 0; }
   .value { padding: 20px 0 24px; }
 }
 
-/* 15 ── Område ─────────────────────────────────────────────────────────── */
-.area { padding-block: clamp(80px, 9vw, 140px); border-top: 1px solid var(--line); }
-.area__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 24px; align-items: center; }
-.area__text { grid-column: 1 / 6; display: grid; gap: 18px; }
-.area__text h2 { font-size: clamp(2.2rem, 4vw, 4rem); letter-spacing: -.045em; line-height: .98; }
-.area__text > p { color: var(--muted); max-width: 42ch; }
-.pc { display: flex; gap: 8px; margin-top: 6px; max-width: 420px; }
-.pc .input { flex: 1; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
-.pc .btn { flex: none; }
-.pc__out { min-height: 1.5em; font-size: var(--fs-sm); font-weight: 500; display: flex; gap: 10px; align-items: flex-start; }
-.pc__out .ico { width: 20px; height: 20px; margin-top: 1px; }
-.pc__out[data-state="in"] .ico { color: var(--forest); }
-.pc__out[data-state="near"] .ico { color: var(--oak); }
-.pc__out[data-state="out"] .ico, .pc__out[data-state="invalid"] .ico { color: var(--error); }
-.zones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.zone { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-xs); font-weight: 500; }
-.zone i { width: 8px; height: 8px; border-radius: 50%; background: var(--forest); }
-.zone[data-status="request"] i { background: var(--oak); }
-.zone[data-status="planned"] i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--stone); }
-.zone small { color: var(--muted); font-weight: 400; }
-.area__note { font-size: var(--fs-xs); color: var(--muted); }
-.area__map { grid-column: 7 / 13; position: relative; aspect-ratio: 1; max-width: 560px; justify-self: end; width: 100%; }
-.area__map svg { width: 100%; height: 100%; overflow: visible; }
-.map__ring { fill: none; stroke: var(--forest); stroke-opacity: .35; }
-.map__ring--dash { stroke-dasharray: 3 7; }
-.map__core { fill: var(--forest); fill-opacity: .1; }
-.map__dot { fill: var(--forest); }
-.map__pulse { fill: none; stroke: var(--forest); transform-origin: 200px 200px; transform-box: view-box; animation: ring 3.2s var(--ease) infinite; }
-.map__fjord { fill: none; stroke: var(--forest); stroke-opacity: .55; stroke-width: 1.2; }
-.map__label { font: 500 13px var(--font); fill: var(--char); letter-spacing: -.01em; }
-.map__label--muted { fill: var(--stone); font-size: 11px; }
-.map__label--big { font-size: 22px; font-weight: 600; letter-spacing: -.04em; }
-@keyframes ring { 0% { transform: scale(.4); opacity: .8; } 100% { transform: scale(2.6); opacity: 0; } }
-@media (max-width: 899px) {
-  .area__text, .area__map { grid-column: 1 / -1; }
-  .area__map { justify-self: center; max-width: 420px; }
-}
-
 /* 16 ── FAQ ────────────────────────────────────────────────────────────── */
-.faq { padding-block: clamp(90px, 11vw, 170px); }
+.faq { padding-block: clamp(56px, 7vw, 110px); }
 .faq__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 24px; align-items: start; }
 .faq__head { grid-column: 1 / 5; position: sticky; top: calc(var(--nav-h) + 60px); display: grid; gap: 20px; }
 .faq__head .h2 { font-size: clamp(2.4rem, 4.4vw, 4.6rem); }
@@ -857,8 +834,8 @@ input[type="date"].input { min-height: 56px; }
 .qa__icon { position: relative; flex: none; width: 42px; height: 42px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); transition: background-color .5s var(--ease), box-shadow .5s, transform .6s var(--ease); }
 .qa__icon::before, .qa__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; margin: -.75px 0 0 -7px; background: currentColor; transition: transform .6s var(--ease), background-color .4s; }
 .qa__icon::after { transform: rotate(90deg); }
-.qa.is-open .qa__icon { background: var(--forest); box-shadow: none; transform: rotate(180deg); }
-.qa.is-open .qa__icon::before, .qa.is-open .qa__icon::after { background: var(--paper); }
+.qa.is-open .qa__icon { background: var(--lichen); box-shadow: none; transform: rotate(180deg); }
+.qa.is-open .qa__icon::before, .qa.is-open .qa__icon::after { background: var(--forest-3); }
 .qa.is-open .qa__icon::after { transform: rotate(0deg); }
 .qa__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .7s var(--ease); }
 .qa__a > div { overflow: hidden; visibility: hidden; transition: visibility 0s .7s; }
@@ -867,7 +844,7 @@ input[type="date"].input { min-height: 56px; }
 .no-js .qa__a { grid-template-rows: 1fr; }
 .no-js .qa__a > div { visibility: visible; }
 .qa__a p { padding: 0 64px 26px 0; color: var(--muted); max-width: 62ch; }
-.qa__a a { text-decoration: underline; text-underline-offset: 3px; color: var(--char); }
+.qa__a a { text-decoration: underline; text-underline-offset: 3px; color: inherit; }
 @media (max-width: 899px) {
   .faq__head, .faq__list { grid-column: 1 / -1; }
   .faq__head { position: static; }
@@ -875,15 +852,19 @@ input[type="date"].input { min-height: 56px; }
 }
 
 /* 17 ── Avslutning ─────────────────────────────────────────────────────── */
-.final { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; text-align: center; color: var(--paper); background: var(--char); overflow: hidden; isolation: isolate; }
+.final { position: relative; min-height: 78vh; min-height: 78svh; display: grid; place-items: center; text-align: center; color: var(--paper); background: var(--char); overflow: hidden; isolation: isolate; }
 .final__media { position: absolute; inset: -12% 0; z-index: -1; }
 .final__media img { width: 100%; height: 100%; object-fit: cover; }
 .final__media::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, rgba(10, 18, 13, .45), rgba(10, 18, 13, .82) 75%); }
-.final__inner { display: grid; justify-items: center; gap: clamp(22px, 3vw, 36px); padding-block: 120px; }
+.final__inner { display: grid; justify-items: center; gap: clamp(20px, 3vw, 32px); padding-block: clamp(72px, 10vw, 120px); }
 .final__title { font-size: clamp(3rem, 9vw, 10rem); line-height: .9; letter-spacing: -.055em; font-weight: 500; max-width: 11ch; }
 .final__inner > p { max-width: 40ch; font-size: var(--fs-lead); color: rgba(244, 240, 232, .82); }
 .final__ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .final__ctas .btn--lg { --h: 70px; }
+@media (max-width: 599px) {
+  .final__ctas { flex-direction: column; align-items: stretch; width: min(100%, 340px); }
+  .final__ctas .btn { justify-content: center; }
+}
 
 /* 18 ── Footer ─────────────────────────────────────────────────────────── */
 .footer { position: relative; background: var(--forest-3); color: var(--paper); padding: clamp(64px, 8vw, 110px) 0 calc(28px + env(safe-area-inset-bottom)); overflow: hidden; }
@@ -903,10 +884,11 @@ input[type="date"].input { min-height: 56px; }
   .footer__about { grid-column: 1 / -1; }
   .footer__col, .footer__col:first-of-type { grid-column: span 6; }
 }
+@media (min-width: 600px) and (max-width: 899px) { .footer__col, .footer__col:first-of-type { grid-column: span 4; } }
 @media (max-width: 1023px) { .footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)); } }
 
 /* 19 ── Mobil-CTA & valgt-pille ───────────────────────────────────────── */
-.mbar { position: fixed; z-index: 45; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); display: none; gap: 8px; padding: 7px; border-radius: 999px; background: rgba(15, 36, 25, .9); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .6); transform: translateY(170%); transition: transform .7s var(--ease); }
+.mbar { position: fixed; z-index: 45; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); display: none; gap: 8px; padding: 7px; border-radius: 999px; background: var(--forest-3); box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .6); transform: translateY(170%); transition: transform .7s var(--ease); }
 .mbar.is-visible { transform: none; }
 .mbar__call { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: var(--paper); background: rgba(244, 240, 232, .1); }
 .mbar__call .ico { width: 21px; height: 21px; }
@@ -935,7 +917,7 @@ input[type="date"].input { min-height: 56px; }
 .dialog h3 { font-size: 1.05rem; letter-spacing: -.02em; margin-top: 6px; }
 .dialog .round-btn { flex: none; }
 
-.curtain { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; background: var(--forest-3); color: var(--paper); pointer-events: none; visibility: hidden; clip-path: inset(100% 0 0 0); }
+.curtain { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; background: var(--forest-3); color: var(--paper); pointer-events: none; visibility: hidden; transform: translateY(100%); }
 .curtain span { font-size: clamp(2.6rem, 8vw, 7rem); font-weight: 500; letter-spacing: -.05em; }
 .curtain span em { font-family: var(--serif); font-weight: 400; }
 
@@ -1014,7 +996,6 @@ input[type="date"].input { min-height: 56px; }
       <a href="#tjenester" data-i18n="nav.services">Tjenester</a>
       <a href="#slik-fungerer-det" data-i18n="nav.how">Slik fungerer det</a>
       <a href="#om-oss" data-i18n="nav.about">Om oss</a>
-      <a href="#omrade" data-i18n="nav.area">Område</a>
       <a href="#sporsmal" data-i18n="nav.faq">Spørsmål</a>
     </nav>
     <div class="nav__actions">
@@ -1036,7 +1017,6 @@ input[type="date"].input { min-height: 56px; }
     <a href="#tjenester"><span data-i18n="nav.services">Tjenester</span><svg class="ico"><use href="#i-arrow"/></svg></a>
     <a href="#slik-fungerer-det"><span data-i18n="nav.how">Slik fungerer det</span><svg class="ico"><use href="#i-arrow"/></svg></a>
     <a href="#om-oss"><span data-i18n="nav.about">Om oss</span><svg class="ico"><use href="#i-arrow"/></svg></a>
-    <a href="#omrade"><span data-i18n="nav.area">Område</span><svg class="ico"><use href="#i-arrow"/></svg></a>
     <a href="#sporsmal"><span data-i18n="nav.faq">Spørsmål</span><svg class="ico"><use href="#i-arrow"/></svg></a>
   </nav>
   <div class="menu__foot">
@@ -1133,7 +1113,7 @@ input[type="date"].input { min-height: 56px; }
 <!-- =====================================================================
      TJENESTER – bento
      ===================================================================== -->
-<section class="services" id="tjenester" data-theme="paper" aria-labelledby="services-title">
+<section class="services" id="tjenester" data-theme="sand" aria-labelledby="services-title">
   <div class="wrap">
     <div class="section-head">
       <p class="label" data-reveal data-i18n="services.label">Tjenester</p>
@@ -1305,7 +1285,7 @@ input[type="date"].input { min-height: 56px; }
 </section>
 
 <!-- Marquee -->
-<div class="marquee" data-theme="paper" aria-hidden="true">
+<div class="marquee" data-theme="lichen" aria-hidden="true">
   <div class="marquee__track">
     <div class="marquee__group">
       <span class="marquee__item" data-i18n="svc.paint.name">Maling</span>
@@ -1401,7 +1381,7 @@ input[type="date"].input { min-height: 56px; }
 
         <div class="screen" data-screen="0">
           <div class="ui">
-            <div class="ui__head"><span data-i18n="mock.1.title">Ny forespørsel</span><small data-i18n="mock.1.step">Steg 1 av 4</small></div>
+            <div class="ui__head"><span data-i18n="mock.1.title">Ny forespørsel</span><small data-i18n="mock.1.step">Steg 1 av 2</small></div>
             <div class="ui__chips">
               <span class="ui__chip on"><svg class="ico"><use href="#i-check"/></svg><span data-i18n="svc.paint.name">Maling</span></span>
               <span class="ui__chip on"><svg class="ico"><use href="#i-check"/></svg><span data-i18n="svc.moving.name">Flyttehjelp</span></span>
@@ -1451,7 +1431,7 @@ input[type="date"].input { min-height: 56px; }
         <li class="step is-active">
           <span class="step__n" aria-hidden="true">1</span>
           <h3 data-i18n="how.1.t">Fortell oss hva du trenger</h3>
-          <p data-i18n="how.1.d">Velg tjenester, beskriv jobben og legg gjerne ved bilder. Det tar bare et par minutter.</p>
+          <p data-i18n="how.1.d">Velg tjenester og legg igjen navn og telefon. Det tar bare et minutt.</p>
         </li>
         <li class="step">
           <span class="step__n" aria-hidden="true">2</span>
@@ -1478,7 +1458,7 @@ input[type="date"].input { min-height: 56px; }
     <div class="quote__intro">
       <p class="label" data-i18n="quote.label">Gratis tilbud</p>
       <h2 class="h2" id="quote-title" data-split data-i18n="quote.title">Fortell oss hva du <em>trenger.</em></h2>
-      <p class="lead" data-i18n="quote.lead">Det tar et par minutter. Du får et personlig tilbud – gratis og helt uforpliktende.</p>
+      <p class="lead" data-i18n="quote.lead">Det tar bare et minutt. Du får et personlig tilbud – gratis og helt uforpliktende.</p>
       <ul class="quote__list">
         <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="quote.b1">Hvert tilbud tilpasses jobben din</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="quote.b2">Velg så mange tjenester du vil</span></li>
@@ -1497,17 +1477,15 @@ input[type="date"].input { min-height: 56px; }
       <form id="quote-form" novalidate>
         <div class="wz__progress" aria-hidden="true">
           <div class="wz__seg is-current"><i></i><span data-i18n="wz.s1">Tjenester</span></div>
-          <div class="wz__seg"><i></i><span data-i18n="wz.s2">Jobben</span></div>
-          <div class="wz__seg"><i></i><span data-i18n="wz.s3">Kontakt</span></div>
-          <div class="wz__seg"><i></i><span data-i18n="wz.s4">Oppsummering</span></div>
+          <div class="wz__seg"><i></i><span data-i18n="wz.s2">Kontakt</span></div>
         </div>
         <p class="sr-only" aria-live="polite" id="wz-live"></p>
 
         <div class="wz__body">
-          <!-- Steg 1 -->
+          <!-- Steg 1: tjenester -->
           <div class="wz__step" data-step="1" role="group" aria-labelledby="wz-t1">
             <div>
-              <p class="wz__kicker" data-i18n="wz.k1">Steg 1 av 4</p>
+              <p class="wz__kicker" data-i18n="wz.k1">Steg 1 av 2</p>
               <h3 class="wz__title" id="wz-t1" tabindex="-1" data-i18n="wz.t1">Hva trenger du hjelp med?</h3>
               <p class="wz__hint" data-i18n="wz.h1">Velg én eller flere tjenester.</p>
             </div>
@@ -1515,71 +1493,64 @@ input[type="date"].input { min-height: 56px; }
             <p class="err" id="err-services" data-error-for="services"></p>
           </div>
 
-          <!-- Steg 2 -->
+          <!-- Steg 2: kontakt + kort om jobben (bare det nødvendige er påkrevd) -->
           <div class="wz__step" data-step="2" hidden>
             <div>
-              <p class="wz__kicker" data-i18n="wz.k2">Steg 2 av 4</p>
-              <h3 class="wz__title" tabindex="-1" data-i18n="wz.t2">Fortell oss om jobben</h3>
+              <p class="wz__kicker" data-i18n="wz.k2">Steg 2 av 2</p>
+              <h3 class="wz__title" tabindex="-1" data-i18n="wz.t2">Hvordan når vi deg?</h3>
+              <p class="wz__hint" data-i18n="wz.h2">Vi trenger bare det viktigste – resten avklarer vi sammen.</p>
             </div>
             <div class="fields">
-              <div class="field full">
-                <label for="f-desc"><span data-i18n="f.desc">Beskriv jobben</span></label>
-                <textarea class="input" id="f-desc" name="description" rows="4" aria-describedby="err-desc" data-i18n-attr="placeholder:f.descPh" placeholder="F.eks. male stue og gang, ca. 40 m², lyse vegger. Eller: bære sofa og 20 esker fra 3. etasje uten heis."></textarea>
-                <p class="err" id="err-desc" data-error-for="desc"></p>
-              </div>
-              <div class="field full">
-                <label for="f-address"><span data-i18n="f.address">Adresse eller område</span></label>
-                <input class="input" id="f-address" name="address" type="text" autocomplete="street-address" aria-describedby="err-address" data-i18n-attr="placeholder:f.addressPh" placeholder="F.eks. Grünerløkka, 0552 Oslo">
-                <p class="err" id="err-address" data-error-for="address"></p>
-              </div>
               <div class="field">
-                <label for="f-date"><span data-i18n="f.date">Ønsket dato</span> <small data-i18n="f.optional">valgfritt</small></label>
-                <input class="input" id="f-date" name="date" type="date" aria-describedby="err-date">
-                <p class="err" id="err-date" data-error-for="date"></p>
-              </div>
-              <div class="field" style="align-content:end">
-                <label class="check" for="f-flex" style="min-height:56px;align-items:center">
-                  <input id="f-flex" name="flexible" type="checkbox">
-                  <span class="check__box"><svg class="ico"><use href="#i-check"/></svg></span>
-                  <span data-i18n="f.flex">Jeg er fleksibel på dato</span>
-                </label>
-              </div>
-              <div class="field full">
-                <span class="field__label"><span data-i18n="f.photos">Bilder av jobben</span> <small data-i18n="f.optional">valgfritt</small></span>
-                <label class="drop" id="drop">
-                  <input id="f-photos" type="file" accept="image/*,.heic,.heif" multiple aria-describedby="photos-hint err-photos">
-                  <span class="drop__ico"><svg class="ico"><use href="#i-camera"/></svg></span>
-                  <span class="drop__txt" data-i18n="f.drop"><strong>Dra bilder hit</strong> eller trykk for å velge</span>
-                  <span class="drop__hint" id="photos-hint" data-i18n="f.dropHint">Opptil 6 bilder, maks 10 MB per bilde.</span>
-                </label>
-                <div class="thumbs" id="thumbs"></div>
-                <p class="err" id="err-photos" data-error-for="photos"></p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Steg 3 -->
-          <div class="wz__step" data-step="3" hidden>
-            <div>
-              <p class="wz__kicker" data-i18n="wz.k3">Steg 3 av 4</p>
-              <h3 class="wz__title" tabindex="-1" data-i18n="wz.t3">Hvordan når vi deg?</h3>
-            </div>
-            <div class="fields">
-              <div class="field full">
                 <label for="f-name"><span data-i18n="f.name">Navn</span></label>
-                <input class="input" id="f-name" name="name" type="text" autocomplete="name" aria-describedby="err-name" data-i18n-attr="placeholder:f.namePh" placeholder="Fornavn og etternavn">
+                <input class="input" id="f-name" name="name" type="text" autocomplete="name" enterkeyhint="next" aria-describedby="err-name" data-i18n-attr="placeholder:f.namePh" placeholder="Fornavn og etternavn">
                 <p class="err" id="err-name" data-error-for="name"></p>
               </div>
               <div class="field">
                 <label for="f-phone"><span data-i18n="f.phone">Telefon</span></label>
-                <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="err-phone" placeholder="+47 000 00 000">
+                <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" aria-describedby="err-phone" placeholder="+47 000 00 000">
                 <p class="err" id="err-phone" data-error-for="phone"></p>
               </div>
               <div class="field">
-                <label for="f-email"><span data-i18n="f.email">E-post</span></label>
-                <input class="input" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="err-email" data-i18n-attr="placeholder:f.emailPh" placeholder="navn@eksempel.no">
+                <label for="f-address"><span data-i18n="f.address">Område eller adresse</span></label>
+                <input class="input" id="f-address" name="address" type="text" autocomplete="street-address" enterkeyhint="next" aria-describedby="err-address" data-i18n-attr="placeholder:f.addressPh" placeholder="F.eks. Frogner eller 0552 Oslo">
+                <p class="err" id="err-address" data-error-for="address"></p>
+              </div>
+              <div class="field">
+                <label for="f-email"><span data-i18n="f.email">E-post</span> <small data-i18n="f.optional">valgfritt</small></label>
+                <input class="input" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" aria-describedby="err-email" data-i18n-attr="placeholder:f.emailPh" placeholder="navn@eksempel.no">
                 <p class="err" id="err-email" data-error-for="email"></p>
               </div>
+              <div class="field full">
+                <label for="f-desc"><span data-i18n="f.desc">Kort om jobben</span> <small data-i18n="f.optional">valgfritt</small></label>
+                <textarea class="input" id="f-desc" name="description" rows="2" data-i18n-attr="placeholder:f.descPh" placeholder="F.eks. male stua, ca. 40 m². Eller: bære en sofa ned fra 3. etasje."></textarea>
+              </div>
+              <details class="extra full" id="extra">
+                <summary><svg class="ico"><use href="#i-plus"/></svg><span data-i18n="f.extra">Legg til ønsket dato og bilder</span> <small data-i18n="f.optional">valgfritt</small></summary>
+                <div class="extra__body">
+                  <div class="field">
+                    <label for="f-date"><span data-i18n="f.date">Ønsket dato</span></label>
+                    <input class="input" id="f-date" name="date" type="date" aria-describedby="err-date">
+                    <p class="err" id="err-date" data-error-for="date"></p>
+                  </div>
+                  <label class="check check--flex" for="f-flex">
+                    <input id="f-flex" name="flexible" type="checkbox">
+                    <span class="check__box"><svg class="ico"><use href="#i-check"/></svg></span>
+                    <span data-i18n="f.flex">Jeg er fleksibel på dato</span>
+                  </label>
+                  <div class="field">
+                    <span class="field__label"><span data-i18n="f.photos">Bilder av jobben</span></span>
+                    <label class="drop" id="drop">
+                      <input id="f-photos" type="file" accept="image/*,.heic,.heif" multiple aria-describedby="photos-hint err-photos">
+                      <span class="drop__ico"><svg class="ico"><use href="#i-camera"/></svg></span>
+                      <span class="drop__txt" data-i18n="f.drop"><strong>Legg ved bilder</strong> – trykk for å velge</span>
+                      <span class="drop__hint" id="photos-hint" data-i18n="f.dropHint">Opptil 6 bilder, maks 10 MB per bilde.</span>
+                    </label>
+                    <div class="thumbs" id="thumbs"></div>
+                    <p class="err" id="err-photos" data-error-for="photos"></p>
+                  </div>
+                </div>
+              </details>
               <div class="field full">
                 <div class="check">
                   <input id="f-consent" name="consent" type="checkbox" aria-describedby="err-consent">
@@ -1589,16 +1560,6 @@ input[type="date"].input { min-height: 56px; }
                 <p class="err" id="err-consent" data-error-for="consent"></p>
               </div>
             </div>
-          </div>
-
-          <!-- Steg 4 -->
-          <div class="wz__step" data-step="4" hidden>
-            <div>
-              <p class="wz__kicker" data-i18n="wz.k4">Steg 4 av 4</p>
-              <h3 class="wz__title" tabindex="-1" data-i18n="wz.t4">Se over forespørselen</h3>
-              <p class="wz__hint" data-i18n="wz.h4">Alt riktig? Da er du ett klikk unna et gratis tilbud.</p>
-            </div>
-            <div class="sum" id="summary"></div>
           </div>
 
           <!-- Resultat (vises etter innsending) -->
@@ -1621,7 +1582,7 @@ input[type="date"].input { min-height: 56px; }
 <!-- =====================================================================
      OM OSS
      ===================================================================== -->
-<section class="about" id="om-oss" data-theme="paper" aria-labelledby="about-title">
+<section class="about" id="om-oss" data-theme="sand" aria-labelledby="about-title">
   <div class="wrap">
     <div class="about__top">
       <p class="label" data-reveal data-i18n="about.label">Om oss</p>
@@ -1652,9 +1613,15 @@ input[type="date"].input { min-height: 56px; }
           <p data-i18n="about.role">Medgründer · Fra Argentina, bosatt i Norge</p>
         </figcaption>
       </figure>
+      <!-- Alltid på spansk (for spansktalende kunder); oversettelsen under følger valgt språk -->
       <aside class="hola" data-reveal>
-        <strong>¡Hablamos español!</strong>
-        <p data-i18n="about.hola">Spansk er morsmålet vårt – ta gjerne kontakt på spansk også.</p>
+        <strong lang="es">¡Hablamos español!</strong>
+        <p class="hola__es" lang="es">Somos argentinos. También podés contactarnos en español: escribinos o llamanos cuando quieras.</p>
+        <p class="hola__tr" data-i18n="about.hola">Spansk er morsmålet vårt – du kan også kontakte oss på spansk.</p>
+        <div class="hola__actions" lang="es">
+          <a class="hola__btn" href="tel:+4700000000" data-contact="tel"><svg class="ico"><use href="#i-phone"/></svg>Llamar</a>
+          <a class="hola__btn" href="mailto:kontakt@example.com" data-contact="mail"><svg class="ico"><use href="#i-mail"/></svg>Escribir</a>
+        </div>
       </aside>
     </div>
 
@@ -1673,46 +1640,9 @@ input[type="date"].input { min-height: 56px; }
 </section>
 
 <!-- =====================================================================
-     OMRÅDE
-     ===================================================================== -->
-<section class="area" id="omrade" data-theme="paper" aria-labelledby="area-title">
-  <div class="wrap area__grid">
-    <div class="area__text">
-      <p class="label" data-i18n="area.label">Område</p>
-      <h2 id="area-title" data-split data-i18n="area.title">Oslo og omegn.</h2>
-      <p data-i18n="area.text">Vi tar oppdrag i Oslo og nærområdene rundt, etter tilgjengelighet. Usikker på om vi kommer til deg? Sjekk postnummeret.</p>
-      <form class="pc" id="pc-form" novalidate>
-        <label class="sr-only" for="pc-input" data-i18n="area.pcLabel">Postnummer</label>
-        <input class="input" id="pc-input" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="4" pattern="[0-9]{4}" placeholder="0150" aria-describedby="pc-out">
-        <button class="btn btn--primary" type="submit"><span class="btn__txt"><span class="btn__label" data-i18n="area.pcBtn">Sjekk</span></span></button>
-      </form>
-      <p class="pc__out" id="pc-out" aria-live="polite"></p>
-      <ul class="zones" id="zones"><!-- fylles av JS fra CONFIG.coverage --></ul>
-      <p class="area__note" data-i18n="area.note">Postnummersjekken er veiledende. Ta kontakt hvis du er i tvil.</p>
-    </div>
-
-    <div class="area__map" aria-hidden="true">
-      <svg viewBox="0 0 400 400" role="presentation">
-        <circle class="map__ring map__ring--dash" cx="200" cy="200" r="190"/>
-        <circle class="map__ring map__ring--dash" cx="200" cy="200" r="130"/>
-        <circle class="map__core" cx="200" cy="200" r="72"/>
-        <circle class="map__ring" cx="200" cy="200" r="72"/>
-        <path class="map__fjord" d="M200 236c-6 18-22 30-20 52 2 24 18 34 14 58-3 20-16 30-18 52M200 236c10 10 30 14 40 32 8 14 4 30 14 44"/>
-        <circle class="map__pulse" cx="200" cy="200" r="20"/>
-        <circle class="map__dot" cx="200" cy="200" r="7"/>
-        <text class="map__label map__label--big" x="214" y="192">Oslo</text>
-        <text class="map__label map__label--muted" x="200" y="62" text-anchor="middle" data-i18n="area.ring1">Omegn · etter tilgjengelighet</text>
-        <text class="map__label map__label--muted" x="200" y="22" text-anchor="middle">N</text>
-        <text class="map__label map__label--muted" x="200" y="296" text-anchor="middle" data-i18n="area.fjord">Oslofjorden</text>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<!-- =====================================================================
      FAQ
      ===================================================================== -->
-<section class="faq" id="sporsmal" data-theme="sand" aria-labelledby="faq-title">
+<section class="faq" id="sporsmal" data-theme="forest" aria-labelledby="faq-title">
   <div class="wrap faq__grid">
     <div class="faq__head">
       <p class="label" data-i18n="faq.label">Spørsmål og svar</p>
@@ -1728,7 +1658,7 @@ input[type="date"].input { min-height: 56px; }
       <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-3" id="qa-3-q"><span data-i18n="faq.3.q">Må jeg skaffe materialer selv?</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
         <div class="qa__a" id="qa-3" role="region" aria-labelledby="qa-3-q"><div><p data-i18n="faq.3.a">Det kommer an på jobben. Du kan kjøpe materialer selv, eller vi kan avtale at vi tar med det som trengs. Dette avklarer vi sammen før tilbudet er klart.</p></div></div></div>
       <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-4" id="qa-4-q"><span data-i18n="faq.4.q">Hvilke områder dekker dere?</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
-        <div class="qa__a" id="qa-4" role="region" aria-labelledby="qa-4-q"><div><p data-i18n="faq.4.a">Vi jobber i Oslo og omegn, etter tilgjengelighet. Sjekk postnummeret ditt i områdeseksjonen, eller spør oss direkte.</p></div></div></div>
+        <div class="qa__a" id="qa-4" role="region" aria-labelledby="qa-4-q"><div><p data-i18n="faq.4.a">Vi jobber i Oslo og omegn, etter tilgjengelighet. Er du usikker på om vi kommer til deg, er det bare å spørre.</p></div></div></div>
       <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-5" id="qa-5-q"><span data-i18n="faq.5.q">Hvordan kontakter jeg dere?</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
         <div class="qa__a" id="qa-5" role="region" aria-labelledby="qa-5-q"><div><p data-i18n="faq.5.a">Enklest via skjemaet på denne siden. Du kan også ringe oss på <span data-contact-text="phone">+47 000 00 000</span> eller sende e-post til <span data-contact-text="email">kontakt@example.com</span>.</p></div></div></div>
       <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-6" id="qa-6-q"><span data-i18n="faq.6.q">Hvor lang tid i forveien bør jeg bestille?</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
@@ -1784,7 +1714,6 @@ input[type="date"].input { min-height: 56px; }
         <h4 data-i18n="footer.company">Selskapet</h4>
         <a href="#om-oss" data-i18n="nav.about">Om oss</a>
         <a href="#slik-fungerer-det" data-i18n="nav.how">Slik fungerer det</a>
-        <a href="#omrade" data-i18n="nav.area">Område</a>
         <a href="#sporsmal" data-i18n="nav.faq">Spørsmål</a>
       </nav>
       <div class="footer__col">
@@ -1835,11 +1764,10 @@ input[type="date"].input { min-height: 56px; }
   </div>
 </dialog>
 
-<!-- Biblioteker: GSAP + ScrollTrigger (animasjon) og Lenis (myk scrolling).
+<!-- Biblioteker: GSAP + ScrollTrigger (animasjon).
      Siden fungerer fullt ut uten dem – da vises alt innhold uten animasjoner. -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
 
 <script>
 (() => {
@@ -1868,16 +1796,7 @@ const CONFIG = {
     cleaning: 'soon'
   },
   founders: ['Navn Etternavn', 'Navn Etternavn'],   // TODO: navnene deres
-  company: { orgNumber: '' },                        // Vises i footer når den er fylt ut
-  coverage: {
-    // Postnummerområder (veiledende). Legg til nye soner her når dere utvider.
-    // status: 'active' | 'request' (etter avtale) | 'planned' (kommer)
-    zones: [
-      { id: 'oslo',  status: 'active',  label: { no: 'Oslo', en: 'Oslo' }, ranges: [[1, 1299]] },
-      { id: 'omegn', status: 'request', label: { no: 'Omegn av Oslo', en: 'Around Oslo' }, ranges: [[1300, 1499], [2000, 2029]] }
-      // { id: 'drammen', status: 'planned', label: { no: 'Drammen', en: 'Drammen' }, ranges: [[3000, 3049]] }
-    ]
-  }
+  company: { orgNumber: '' }                         // Vises i footer når den er fylt ut
 };
 
 /* Tjenestene i skjemaet (rekkefølge = visningsrekkefølge). Tekster ligger i I18N under svc.<id>. */
@@ -1914,28 +1833,19 @@ const I18N = {
     'wz.sending': 'Sender …',
     'f.remove': 'Fjern {file}',
     'err.services': 'Velg minst én tjeneste.',
-    'err.desc': 'Beskriv jobben med noen ord (minst 10 tegn).',
     'err.address': 'Skriv inn adresse eller område.',
     'err.date': 'Velg en dato fra i dag og fremover.',
     'err.name': 'Skriv inn navnet ditt.',
     'err.phone': 'Skriv inn et gyldig telefonnummer (minst 8 sifre).',
-    'err.email': 'Skriv inn en gyldig e-postadresse.',
+    'err.email': 'Skriv inn en gyldig e-postadresse, eller la feltet stå tomt.',
     'err.consent': 'Du må samtykke for å sende forespørselen.',
     'err.fileType': '«{file}» er ikke et bilde.',
     'err.fileSize': '«{file}» er større enn {mb} MB.',
     'err.fileCount': 'Du kan legge ved maks {max} bilder.',
     'err.summary': 'Sjekk feltene som er markert.',
-    'live.step': 'Steg {n} av 4: {name}',
+    'live.step': 'Steg {n} av 2: {name}',
     'live.added': '{name} lagt til i forespørselen',
     'live.removed': '{name} fjernet fra forespørselen',
-    'sum.services': 'Tjenester',
-    'sum.job': 'Jobben',
-    'sum.contact': 'Kontakt',
-    'sum.edit': 'Endre',
-    'sum.photos': '{n} bilde(r) lagt ved',
-    'sum.noPhotos': 'Ingen bilder',
-    'sum.noDate': 'Ingen ønsket dato',
-    'sum.flexible': 'fleksibel på dato',
     'res.off.title': 'Nesten i mål!',
     'res.off.text': 'Nettskjemaet er ikke aktivert ennå, så ingenting er sendt. Send forespørselen på e-post i stedet – vi har skrevet den ferdig for deg.',
     'res.off.mail': 'Åpne e-post',
@@ -1951,7 +1861,7 @@ const I18N = {
     'res.err.title': 'Noe gikk galt',
     'res.err.text': 'Forespørselen ble ikke sendt. Prøv igjen, eller send den på e-post til {email}.',
     'res.err.retry': 'Prøv igjen',
-    'res.back': 'Tilbake til oppsummeringen',
+    'res.back': 'Tilbake til skjemaet',
     'mail.subject': 'Forespørsel om tilbud – {services}',
     'mail.intro': 'Hei! Jeg ønsker et gratis tilbud.',
     'mail.services': 'Tjenester',
@@ -1963,15 +1873,7 @@ const I18N = {
     'mail.phone': 'Telefon',
     'mail.email': 'E-post',
     'mail.photos': 'Bilder: {n} (legges ved manuelt)',
-    'mail.yes': 'Ja',
-    'pc.in': 'Ja! {code} er i Oslo – her jobber vi. Send en forespørsel, så finner vi et tidspunkt.',
-    'pc.near': '{code} ligger i omegn av Oslo. Her tar vi oppdrag etter tilgjengelighet – send en forespørsel, så svarer vi.',
-    'pc.planned': '{code} er et område vi planlegger å dekke. Spør oss gjerne!',
-    'pc.out': '{code} er utenfor området vårt foreløpig, men spør oss gjerne likevel.',
-    'pc.invalid': 'Skriv inn et gyldig postnummer med fire sifre.',
-    'zone.active': 'Aktivt',
-    'zone.request': 'Etter tilgjengelighet',
-    'zone.planned': 'Kommer'
+    'mail.yes': 'Ja'
   },
 
   en: {
@@ -1980,7 +1882,7 @@ const I18N = {
     'lang.name': 'English',
     'skip': 'Skip to content',
     'nav.home': '{brand} – back to top', 'nav.aria': 'Main menu', 'nav.services': 'Services', 'nav.how': 'How it works',
-    'nav.about': 'About us', 'nav.area': 'Area', 'nav.faq': 'FAQ', 'nav.lang': 'Language', 'nav.call': 'Call us',
+    'nav.about': 'About us', 'nav.faq': 'FAQ', 'nav.lang': 'Language', 'nav.call': 'Call us',
     'nav.menu': 'Menu', 'nav.close': 'Close',
     'cta.quote': 'Free quote', 'cta.quoteLong': 'Get a free quote', 'cta.explore': 'Explore services',
     'cta.start': 'Start your request', 'cta.call': 'Call us',
@@ -2048,30 +1950,30 @@ const I18N = {
     'how.label': 'How it works',
     'how.title': 'Three steps. <em>Zero</em> stress.',
     'how.lead': 'From first message to finished job – simple, quick and with no obligation.',
-    'how.1.t': 'Tell us what you need', 'how.1.d': 'Choose services, describe the job and attach photos if you like. It only takes a couple of minutes.',
+    'how.1.t': 'Tell us what you need', 'how.1.d': 'Choose services and leave your name and phone number. It only takes a minute.',
     'how.2.t': 'Get a free quote', 'how.2.d': 'We review your request and send you a personal quote – free and with no obligation.',
     'how.3.t': 'We take care of the job', 'how.3.d': 'We arrive at the agreed time, do the job properly and clean up after ourselves. You get your time back.',
-    'mock.1.title': 'New request', 'mock.1.step': 'Step 1 of 4', 'mock.1.send': 'Send request',
+    'mock.1.title': 'New request', 'mock.1.step': 'Step 1 of 2', 'mock.1.send': 'Send request',
     'mock.2.title': 'Your quote is ready', 'mock.2.free': 'Free', 'mock.2.r1': 'Scope and time needed', 'mock.2.r2': 'Suggested date',
     'mock.2.r3': 'Personal follow-up', 'mock.2.badge': 'Free, no obligation', 'mock.2.accept': 'Yes, please', 'mock.2.ask': 'Ask a question',
     'mock.3.title': 'Booked', 'mock.3.when': 'Saturday · 10:00', 'mock.3.done': 'All sorted.',
 
     'quote.label': 'Free quote',
     'quote.title': 'Tell us what you <em>need.</em>',
-    'quote.lead': 'It takes a couple of minutes. You’ll get a personal quote – free and with no obligation.',
+    'quote.lead': 'It only takes a minute. You’ll get a personal quote – free and with no obligation.',
     'quote.b1': 'Every quote is tailored to your job', 'quote.b2': 'Choose as many services as you like', 'quote.b3': 'Attach photos for a more accurate quote',
     'quote.direct': 'Prefer to talk to us directly?',
-    'wz.s1': 'Services', 'wz.s2': 'The job', 'wz.s3': 'Contact', 'wz.s4': 'Review',
-    'wz.k1': 'Step 1 of 4', 'wz.k2': 'Step 2 of 4', 'wz.k3': 'Step 3 of 4', 'wz.k4': 'Step 4 of 4',
+    'wz.s1': 'Services', 'wz.s2': 'Contact',
+    'wz.k1': 'Step 1 of 2', 'wz.k2': 'Step 2 of 2',
     'wz.t1': 'What do you need help with?', 'wz.h1': 'Choose one or more services.',
-    'wz.t2': 'Tell us about the job', 'wz.t3': 'How can we reach you?', 'wz.t4': 'Review your request',
-    'wz.h4': 'All correct? You’re one click away from a free quote.',
+    'wz.t2': 'How can we reach you?', 'wz.h2': 'We only need the essentials – the rest we’ll sort out together.',
     'wz.back': 'Back', 'wz.next': 'Next', 'wz.submit': 'Send request', 'wz.sending': 'Sending…', 'wz.selected': '{n} selected',
-    'f.desc': 'Describe the job',
-    'f.descPh': 'E.g. paint the living room and hallway, approx. 40 m², light walls. Or: carry a sofa and 20 boxes down from the 3rd floor, no lift.',
-    'f.address': 'Address or area', 'f.addressPh': 'E.g. Grünerløkka, 0552 Oslo',
+    'f.desc': 'About the job',
+    'f.descPh': 'E.g. paint the living room, approx. 40 m². Or: carry a sofa down from the 3rd floor.',
+    'f.address': 'Area or address', 'f.addressPh': 'E.g. Frogner or 0552 Oslo',
+    'f.extra': 'Add a preferred date and photos',
     'f.date': 'Preferred date', 'f.optional': 'optional', 'f.flex': 'I’m flexible on the date',
-    'f.photos': 'Photos of the job', 'f.drop': '<strong>Drag photos here</strong> or tap to choose', 'f.dropHint': 'Up to 6 photos, max 10 MB each.',
+    'f.photos': 'Photos of the job', 'f.drop': '<strong>Attach photos</strong> – tap to choose', 'f.dropHint': 'Up to 6 photos, max 10 MB each.',
     'f.name': 'Name', 'f.namePh': 'First and last name', 'f.phone': 'Phone', 'f.email': 'Email', 'f.emailPh': 'name@example.com',
     'f.consent': 'I agree that {brand} may use my details to respond to this request.', 'f.privacyLink': 'Read the privacy notice',
     'f.remove': 'Remove {file}',
@@ -2082,7 +1984,7 @@ const I18N = {
     'about.p2': 'We’re new – which means every single job counts. That’s why we show up when we said we would, keep our promises and treat your home like our own. The goal is simple: to build a name people recommend to others.',
     'about.photoSr': 'Space for a photo of a founder', 'about.photo': 'Photo coming soon',
     'about.role': 'Co-founder · From Argentina, living in Norway',
-    'about.hola': 'Spanish is our native language – feel free to get in touch in Spanish too.',
+    'about.hola': 'Spanish is our native language – you can also contact us in Spanish.',
     'values.title': 'What you can expect from us',
     'values.1.t': 'Responsibility', 'values.1.d': 'We take ownership of the job from start to finish.',
     'values.2.t': 'Punctuality', 'values.2.d': 'An agreed time is an agreed time. If anything is delayed, we let you know.',
@@ -2091,18 +1993,13 @@ const I18N = {
     'values.5.t': 'Attention to detail', 'values.5.d': 'Clean edges, tidy surfaces and nothing left behind.',
     'values.6.t': 'A good reputation', 'values.6.d': 'We’re building our name one happy customer at a time.',
 
-    'area.label': 'Area', 'area.title': 'Oslo and surroundings.',
-    'area.text': 'We take on jobs in Oslo and the nearby areas, subject to availability. Not sure if we come to you? Check your postcode.',
-    'area.pcLabel': 'Postcode', 'area.pcBtn': 'Check',
-    'area.note': 'The postcode check is a guide. Get in touch if you’re unsure.',
-    'area.ring1': 'Surrounding area · subject to availability', 'area.fjord': 'Oslofjord',
 
     'faq.label': 'Questions & answers', 'faq.title': 'Wondering about <em>something?</em>',
     'faq.lead': 'Can’t find the answer? Get in touch and we’ll help.', 'faq.cta': 'Ask a question',
     'faq.1.q': 'Is the quote free?', 'faq.1.a': 'Yes. Every quote is free and with no obligation. It’s entirely up to you whether to go ahead.',
     'faq.2.q': 'Can I request several services at once?', 'faq.2.a': 'Absolutely. Choose as many services as you like in the form and you’ll get one combined quote.',
     'faq.3.q': 'Do I need to provide the materials?', 'faq.3.a': 'It depends on the job. You can buy the materials yourself, or we can agree that we bring what’s needed. We’ll sort this out together before the quote is final.',
-    'faq.4.q': 'Which areas do you cover?', 'faq.4.a': 'We work in Oslo and the surrounding area, subject to availability. Check your postcode in the area section, or just ask us.',
+    'faq.4.q': 'Which areas do you cover?', 'faq.4.a': 'We work in Oslo and the surrounding area, subject to availability. Not sure if we cover your address? Just ask.',
     'faq.5.q': 'How can I contact you?', 'faq.5.a': 'The easiest way is the form on this page. You can also call us on {phone} or email {email}.',
     'faq.6.q': 'How far in advance should I book?', 'faq.6.a': 'The sooner the better – especially in busy periods like the summer moving season and after heavy snowfall. Send a request and we’ll find a time that suits you.',
     'faq.7.q': 'Can I send photos of the job?', 'faq.7.a': 'Yes, please! You can upload photos directly in the form. Photos help us understand the task and give a more accurate quote.',
@@ -2126,22 +2023,19 @@ const I18N = {
     'privacy.p4': 'This site uses no tracking cookies. Your language choice and a draft of the form are stored only locally in your browser.',
 
     'err.services': 'Please choose at least one service.',
-    'err.desc': 'Describe the job in a few words (at least 10 characters).',
     'err.address': 'Please enter an address or area.',
     'err.date': 'Choose a date from today onwards.',
     'err.name': 'Please enter your name.',
     'err.phone': 'Please enter a valid phone number (at least 8 digits).',
-    'err.email': 'Please enter a valid email address.',
+    'err.email': 'Please enter a valid email address, or leave the field empty.',
     'err.consent': 'You need to agree before sending the request.',
     'err.fileType': '“{file}” is not an image.',
     'err.fileSize': '“{file}” is larger than {mb} MB.',
     'err.fileCount': 'You can attach up to {max} photos.',
     'err.summary': 'Please check the highlighted fields.',
-    'live.step': 'Step {n} of 4: {name}',
+    'live.step': 'Step {n} of 2: {name}',
     'live.added': '{name} added to your request',
     'live.removed': '{name} removed from your request',
-    'sum.services': 'Services', 'sum.job': 'The job', 'sum.contact': 'Contact', 'sum.edit': 'Edit',
-    'sum.photos': '{n} photo(s) attached', 'sum.noPhotos': 'No photos', 'sum.noDate': 'No preferred date', 'sum.flexible': 'flexible on date',
     'res.off.title': 'Almost there!',
     'res.off.text': 'The online form isn’t activated yet, so nothing has been sent. Send your request by email instead – we’ve written it for you.',
     'res.off.mail': 'Open email', 'res.off.copy': 'Copy the text', 'res.off.copied': 'Copied!',
@@ -2155,18 +2049,12 @@ const I18N = {
     'res.err.title': 'Something went wrong',
     'res.err.text': 'Your request wasn’t sent. Please try again, or email it to {email}.',
     'res.err.retry': 'Try again',
-    'res.back': 'Back to the review',
+    'res.back': 'Back to the form',
     'mail.subject': 'Quote request – {services}',
     'mail.intro': 'Hi! I would like a free quote.',
     'mail.services': 'Services', 'mail.desc': 'Description', 'mail.address': 'Address/area', 'mail.date': 'Preferred date',
     'mail.flex': 'Flexible on date', 'mail.name': 'Name', 'mail.phone': 'Phone', 'mail.email': 'Email',
     'mail.photos': 'Photos: {n} (attached manually)', 'mail.yes': 'Yes',
-    'pc.in': 'Yes! {code} is in Oslo – we work here. Send a request and we’ll find a time.',
-    'pc.near': '{code} is just outside Oslo. We take jobs here subject to availability – send a request and we’ll let you know.',
-    'pc.planned': '{code} is an area we plan to cover. Feel free to ask!',
-    'pc.out': '{code} is outside our area for now, but feel free to ask anyway.',
-    'pc.invalid': 'Please enter a valid four-digit postcode.',
-    'zone.active': 'Active', 'zone.request': 'Subject to availability', 'zone.planned': 'Coming'
   }
 };
 
@@ -2193,7 +2081,6 @@ const MOTION = REDUCED || !HAS_GSAP ? 'none' : (LOW_END ? 'lite' : 'full');
 const ANIM = MOTION !== 'none';
 
 const state = { lang: 'no', selected: new Set() };
-let lenis = null;
 
 const TOKENS = () => ({ brand: CONFIG.brand, phone: CONFIG.contact.phoneDisplay, email: CONFIG.contact.email });
 function t(key, vars) {
@@ -2249,10 +2136,8 @@ function setLang(lang, { silent = false } = {}) {
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
   store.set('ordna-lang', state.lang);
   // Oppdater alt som tegnes av skript
-  renderZones();
   syncSelectionUI();
   Wizard.relocalize();
-  Coverage.relocalize();
   Split.refresh();
   fitFooterWord();
   if (!silent) saveDraft();
@@ -2265,11 +2150,11 @@ function switchLang(lang) {
   label.innerHTML = '<em>' + esc(I18N[lang]['lang.name'] || I18N.no['lang.name']) + '</em>';
   gsap.timeline()
     .set(c, { visibility: 'visible' })
-    .fromTo(c, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .55, ease: 'expo.inOut' })
-    .fromTo(label, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .45, ease: 'expo.out' }, '-=.2')
+    .fromTo(c, { yPercent: 100 }, { yPercent: 0, duration: .45, ease: 'expo.inOut' })
+    .fromTo(label, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .35, ease: 'expo.out' }, '-=.15')
     .add(() => { setLang(lang); ScrollTrigger.refresh(); })
-    .to(label, { yPercent: -50, opacity: 0, duration: .3, ease: 'power2.in' }, '+=.2')
-    .to(c, { clipPath: 'inset(0% 0% 100% 0%)', duration: .65, ease: 'expo.inOut' }, '-=.1')
+    .to(label, { yPercent: -50, opacity: 0, duration: .25, ease: 'power2.in' }, '+=.1')
+    .to(c, { yPercent: -100, duration: .5, ease: 'expo.inOut' }, '-=.1')
     .set(c, { visibility: 'hidden' });
 }
 
@@ -2416,11 +2301,18 @@ function initServiceControls() {
 
   // «Spotlight» som følger pekeren på kortene
   if (FINE) {
-    $$('.card').forEach(card => card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    }));
+    $$('.card').forEach(card => {
+      let raf = 0, ev = null;
+      card.addEventListener('pointermove', e => {
+        ev = e; if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+        });
+      });
+    });
   }
 }
 
@@ -2431,8 +2323,7 @@ function scrollToTarget(target, offset) {
   const el = typeof target === 'string' ? $(target) : target;
   if (!el) return;
   const off = offset == null ? navOffset() : offset;
-  if (lenis) lenis.scrollTo(el, { offset: off, duration: 1.4, easing: x => 1 - Math.pow(1 - x, 4) });
-  else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + off, behavior: REDUCED ? 'auto' : 'smooth' });
+  window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + off, behavior: REDUCED ? 'auto' : 'smooth' });
 }
 function scrollToQuote() {
   const target = innerWidth < 1024 ? $('.quote__panel') : $('#tilbud');
@@ -2467,7 +2358,7 @@ const Chrome = {
         links.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + en.target.id)));
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['tjenester', 'slik-fungerer-det', 'om-oss', 'omrade', 'sporsmal', 'tilbud', 'top'].forEach(id => { const s = document.getElementById(id); if (s) secIO.observe(s); });
+    ['tjenester', 'slik-fungerer-det', 'om-oss', 'sporsmal', 'tilbud', 'top'].forEach(id => { const s = document.getElementById(id); if (s) secIO.observe(s); });
     this.update();
   },
   update() {
@@ -2513,10 +2404,10 @@ const Menu = {
     this.burger.setAttribute('aria-expanded', 'true');
     this.burger.setAttribute('aria-label', t('nav.close'));
     $('#nav').classList.remove('is-hidden');
-    if (lenis) lenis.stop(); document.body.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
     if (ANIM) {
-      gsap.fromTo(this.el, { clipPath: 'circle(0% at 92% 4%)' }, { clipPath: 'circle(150% at 92% 4%)', duration: .9, ease: 'expo.inOut' });
-      gsap.fromTo($$('.menu__links a, .menu__foot > *', this.el), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .8, stagger: .05, ease: 'expo.out', delay: .25 });
+      gsap.fromTo(this.el, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power2.out' });
+      gsap.fromTo($$('.menu__links a, .menu__foot > *', this.el), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .04, ease: 'power3.out', delay: .08 });
     }
     const first = $('a', this.el); if (first) setTimeout(() => first.focus({ preventScroll: true }), 50);
     Chrome.update();
@@ -2528,11 +2419,11 @@ const Menu = {
     this.burger.setAttribute('aria-label', t('nav.menu'));
     const done = () => {
       this.el.hidden = true; root.classList.remove('menu-open');
-      if (lenis) lenis.start(); document.body.style.overflow = '';
+      document.body.style.overflow = '';
       if (restoreFocus && this.burger) this.burger.focus({ preventScroll: true });
       Chrome.update();
     };
-    if (ANIM) gsap.to(this.el, { clipPath: 'circle(0% at 92% 4%)', duration: .6, ease: 'expo.inOut', onComplete: done });
+    if (ANIM) gsap.to(this.el, { opacity: 0, duration: .22, ease: 'power2.in', onComplete: () => { gsap.set(this.el, { clearProps: 'opacity' }); done(); } });
     else done();
   }
 };
@@ -2549,7 +2440,7 @@ function initLinks() {
     if (id === '#tilbud') { Wizard.ensureEditable(); scrollToQuote(); }
     else scrollToTarget(target, id === '#top' ? 0 : undefined);
     const heading = $('h1, h2', target);
-    if (heading) { heading.setAttribute('tabindex', '-1'); setTimeout(() => heading.focus({ preventScroll: true }), lenis ? 1100 : 400); }
+    if (heading) { heading.setAttribute('tabindex', '-1'); setTimeout(() => heading.focus({ preventScroll: true }), 700); }
   });
   $$('.lang button').forEach(b => b.addEventListener('click', () => switchLang(b.dataset.lang)));
 }
@@ -2571,7 +2462,6 @@ const Wizard = {
 
     this.rules = {
       services: () => (state.selected.size ? null : 'err.services'),
-      desc: () => (this.f.desc.value.trim().length >= 10 ? null : 'err.desc'),
       address: () => (this.f.address.value.trim().length >= 2 ? null : 'err.address'),
       date: () => (!this.f.date.value || this.f.date.value >= Wizard.today() ? null : 'err.date'),
       name: () => (this.f.name.value.trim().length >= 2 ? null : 'err.name'),
@@ -2579,11 +2469,16 @@ const Wizard = {
         const v = this.f.phone.value.trim(), digits = v.replace(/\D/g, '');
         return /^\+?[\d\s().-]+$/.test(v) && digits.length >= 8 && digits.length <= 15 ? null : 'err.phone';
       },
-      email: () => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(this.f.email.value.trim()) ? null : 'err.email'),
+      email: () => {   // valgfritt, men må være gyldig hvis den fylles ut
+        const v = this.f.email.value.trim();
+        return !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? null : 'err.email';
+      },
       consent: () => (this.f.consent.checked ? null : 'err.consent')
     };
-    this.stepRules = { 1: ['services'], 2: ['desc', 'address', 'date'], 3: ['name', 'phone', 'email', 'consent'] };
-    this.fieldFor = { desc: this.f.desc, address: this.f.address, date: this.f.date, name: this.f.name, phone: this.f.phone, email: this.f.email, consent: this.f.consent };
+    // To steg: 1) tjenester, 2) kontakt. Beskrivelse, e-post, dato og bilder er valgfrie.
+    this.LAST = 2;
+    this.stepRules = { 1: ['services'], 2: ['name', 'phone', 'address', 'email', 'date', 'consent'] };
+    this.fieldFor = { name: this.f.name, phone: this.f.phone, address: this.f.address, email: this.f.email, date: this.f.date, consent: this.f.consent };
 
     $('#tiles').addEventListener('change', e => {
       const i = e.target.closest('input'); if (!i) return;
@@ -2591,7 +2486,7 @@ const Wizard = {
     });
     $('[data-wz-next]', this.form).addEventListener('click', () => this.next());
     $('[data-wz-back]', this.form).addEventListener('click', () => this.go(this.step - 1));
-    this.form.addEventListener('submit', e => { e.preventDefault(); if (this.step === 4) this.submit(); else this.next(); });
+    this.form.addEventListener('submit', e => { e.preventDefault(); if (this.step === this.LAST) this.submit(); else this.next(); });
     this.form.addEventListener('input', e => {
       const name = Object.keys(this.fieldFor).find(k => this.fieldFor[k] === e.target);
       if (name && this.tried.has(this.step)) this.setError(name, this.rules[name]());
@@ -2602,7 +2497,6 @@ const Wizard = {
       if (name && this.tried.has(this.step)) this.setError(name, this.rules[name]());
       saveDraftSoon();
     });
-    $('#summary').addEventListener('click', e => { const b = e.target.closest('[data-goto]'); if (b) this.go(+b.dataset.goto); });
 
     // Bilder: velg eller dra og slipp
     const drop = $('#drop');
@@ -2629,7 +2523,7 @@ const Wizard = {
       return `<label class="tile"><input type="checkbox" name="services" value="${s.id}"${soon ? ' disabled' : ''}>` +
         `<span class="tile__box"><svg class="ico"><use href="#${s.icon}"/></svg>` +
         `<span><span class="tile__name" data-i18n="svc.${s.id}.name">${esc(svcName(s.id))}</span>` +
-        (soon ? `<br><span class="tile__soon" data-i18n="services.soon">${esc(t('services.soon'))}</span>` : '') +
+        (soon ? `<span class="tile__soon" data-i18n="services.soon">${esc(t('services.soon'))}</span>` : '') +
         `</span><span class="tile__mark"><svg class="ico"><use href="#i-check"/></svg></span></span></label>`;
     }).join('');
   },
@@ -2655,6 +2549,7 @@ const Wizard = {
     return first;
   },
   focusField(name) {
+    if (name === 'date') $('#extra').open = true;
     const el = name === 'services' ? $('#tiles input:not(:disabled)') : this.fieldFor[name];
     if (el) el.focus({ preventScroll: false });
   },
@@ -2675,13 +2570,12 @@ const Wizard = {
     if (target === this.step || this.busy) return;
     if (typeof target === 'number') {
       // Kan ikke hoppe forbi et ugyldig steg
-      for (let s = 1; s < target && s <= 3; s++) {
+      for (let s = 1; s < target && s < this.LAST; s++) {
         const bad = this.validate(s, false);
         if (bad) { target = s; this.validate(s); this.tried.add(s); break; }
       }
-      target = Math.max(1, Math.min(4, target));
+      target = Math.max(1, Math.min(this.LAST, target));
     }
-    if (target === 4) this.renderSummary();
     const body = $('.wz__body', this.form);
     const cur = $(`.wz__step[data-step="${this.step}"]`, this.form);
     const nxt = $(`.wz__step[data-step="${target}"]`, this.form);
@@ -2701,30 +2595,25 @@ const Wizard = {
     };
 
     if (!ANIM || !cur) { if (cur) cur.hidden = true; nxt.hidden = false; finish(); return; }
+    // Kort, lett overgang (kun opacity/transform) – ingen høydeanimasjon
     this.busy = true;
-    const h0 = body.offsetHeight;
     gsap.to(cur, {
-      opacity: 0, x: -36 * dir, duration: .28, ease: 'power2.in',
+      opacity: 0, x: -24 * dir, duration: .18, ease: 'power2.in',
       onComplete: () => {
-        cur.hidden = true; gsap.set(cur, { clearProps: 'all' });
+        cur.hidden = true; gsap.set(cur, { clearProps: 'opacity,transform' });
         nxt.hidden = false;
-        const h1 = body.offsetHeight;
-        gsap.fromTo(body, { height: h0 }, { height: h1, duration: .5, ease: 'expo.out', clearProps: 'height', overflow: 'hidden' });
-        gsap.fromTo(nxt, { opacity: 0, x: 36 * dir }, { opacity: 1, x: 0, duration: .55, ease: 'expo.out', clearProps: 'all' });
-        gsap.fromTo(nxt.children, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .6, stagger: .05, ease: 'expo.out', clearProps: 'all', onComplete: () => { this.busy = false; } });
-        gsap.set(body, { clearProps: 'overflow', delay: .55 });
+        gsap.fromTo(nxt, { opacity: 0, x: 24 * dir }, { opacity: 1, x: 0, duration: .38, ease: 'power3.out', clearProps: 'opacity,transform', onComplete: () => { this.busy = false; } });
         finish();
-        setTimeout(() => { this.busy = false; }, 700);
       }
     });
-    void prev;
+    void prev; void body;
   },
 
   updateUI() {
     const s = this.step, isRes = s === 'result';
     $('[data-wz-back]', this.form).hidden = isRes || s === 1;
-    $('[data-wz-next]', this.form).hidden = isRes || s === 4;
-    $('[data-wz-submit]', this.form).hidden = s !== 4;
+    $('[data-wz-next]', this.form).hidden = isRes || s === this.LAST;
+    $('[data-wz-submit]', this.form).hidden = s !== this.LAST;
     $('#wz-actions').hidden = isRes;
     $$('.wz__seg', this.form).forEach((seg, i) => {
       seg.classList.toggle('is-done', isRes || i + 1 < s);
@@ -2783,38 +2672,30 @@ const Wizard = {
     const [y, m, d] = iso.split('-').map(Number);
     return new Intl.DateTimeFormat(state.lang === 'en' ? 'en-GB' : 'nb-NO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(y, m - 1, d));
   },
-  renderSummary() {
-    const d = this.collect();
-    const when = (d.date ? this.fmtDate(d.date) : t('sum.noDate')) + (d.flexible ? ' · ' + t('sum.flexible') : '');
-    const block = (title, step, html) =>
-      `<div class="sum__block"><div class="sum__head"><span>${esc(t(title))}</span><button type="button" class="sum__edit" data-goto="${step}">${esc(t('sum.edit'))}</button></div>${html}</div>`;
-    $('#summary').innerHTML =
-      block('sum.services', 1, `<div class="sum__chips">${d.services.map(id => `<span>${esc(svcName(id))}</span>`).join('')}</div>`) +
-      block('sum.job', 2, `<p class="sum__val">${esc(d.description)}</p><p class="sum__val">${esc(d.address)} · ${esc(when)}</p><p class="sum__val">${esc(d.photos ? t('sum.photos', { n: d.photos }) : t('sum.noPhotos'))}</p>`) +
-      block('sum.contact', 3, `<p class="sum__val">${esc(d.name)}<br>${esc(d.phone)} · ${esc(d.email)}</p>`);
-  },
   buildText(d) {
     const L = k => t('mail.' + k);
-    const lines = [
-      L('intro'), '',
-      `${L('services')}: ${d.services.map(svcName).join(', ')}`,
-      `${L('desc')}: ${d.description}`,
-      `${L('address')}: ${d.address}`,
-      `${L('date')}: ${d.date ? this.fmtDate(d.date) : '–'}${d.flexible ? ` (${L('flex').toLowerCase()})` : ''}`,
-      '',
-      `${L('name')}: ${d.name}`,
-      `${L('phone')}: ${d.phone}`,
-      `${L('email')}: ${d.email}`
-    ];
+    // Valgfrie felt tas bare med når de er fylt ut
+    const lines = [L('intro'), '', `${L('services')}: ${d.services.map(svcName).join(', ')}`];
+    if (d.description) lines.push(`${L('desc')}: ${d.description}`);
+    lines.push(`${L('address')}: ${d.address}`);
+    if (d.date) lines.push(`${L('date')}: ${this.fmtDate(d.date)}${d.flexible ? ` (${L('flex').toLowerCase()})` : ''}`);
+    else if (d.flexible) lines.push(L('flex'));
+    lines.push('', `${L('name')}: ${d.name}`, `${L('phone')}: ${d.phone}`);
+    if (d.email) lines.push(`${L('email')}: ${d.email}`);
     if (d.photos) lines.push('', t('mail.photos', { n: d.photos }));
     return lines.join('\n');
   },
 
   /* ---- Innsending ---- */
   async submit() {
-    for (let s = 1; s <= 3; s++) {
+    for (let s = 1; s <= this.LAST; s++) {
       const bad = this.validate(s);
-      if (bad) { this.tried.add(s); this.go(s); setTimeout(() => this.focusField(bad), 700); return; }
+      if (bad) {
+        this.tried.add(s);
+        if (s !== this.step) { this.go(s); setTimeout(() => this.focusField(bad), 450); }
+        else { this.focusField(bad); this.shake(); this.announce(t('err.summary')); }
+        return;
+      }
     }
     const d = this.collect();
     if (!CONFIG.form.endpoint) { this.showResult('offline', d); return; }   // Ingen server konfigurert: ingen falsk «sendt»-melding
@@ -2870,7 +2751,7 @@ const Wizard = {
   async onResultClick(e) {
     const b = e.target.closest('[data-res]'); if (!b) return;
     const act = b.dataset.res;
-    if (act === 'back') this.go(4);
+    if (act === 'back') this.go(this.LAST);
     else if (act === 'retry') this.submit();
     else if (act === 'new') this.reset();
     else if (act === 'copy') {
@@ -2902,7 +2783,6 @@ const Wizard = {
     $$('[data-error-for]').forEach(box => {
       if (box.dataset.errKey) box.textContent = t(box.dataset.errKey, box.dataset.errVars ? JSON.parse(box.dataset.errVars) : undefined);
     });
-    if (this.step === 4) this.renderSummary();
     if (this.step === 'result') this.renderResult();
     this.renderThumbs();
     this.updateCount();
@@ -2915,7 +2795,7 @@ function getDraft() {
   if (!W.f) return { lang: state.lang };
   return {
     lang: state.lang,
-    step: typeof W.step === 'number' ? W.step : 4,
+    step: typeof W.step === 'number' ? W.step : W.LAST,
     selected: [...state.selected],
     fields: { desc: W.f.desc.value, address: W.f.address.value, date: W.f.date.value, flex: W.f.flex.checked, name: W.f.name.value, phone: W.f.phone.value, email: W.f.email.value }
   };
@@ -2931,44 +2811,6 @@ function restoreDraft(d) {
     W.f.flex.checked = !!d.fields.flex;
   }
   syncSelectionUI();
-}
-
-/* ==========================================================================
-   9. OMRÅDE – postnummersjekk og soner
-   ========================================================================== */
-const Coverage = {
-  last: null,
-  init() {
-    const form = $('#pc-form'); if (!form) return;
-    const input = $('#pc-input');
-    input.addEventListener('input', () => { input.value = input.value.replace(/\D/g, '').slice(0, 4); });
-    form.addEventListener('submit', e => { e.preventDefault(); this.check(input.value.trim()); });
-  },
-  check(code) {
-    let res = { key: 'pc.invalid', state: 'invalid' };
-    if (/^\d{4}$/.test(code)) {
-      const n = parseInt(code, 10);
-      const zone = CONFIG.coverage.zones.find(z => z.ranges.some(([a, b]) => n >= a && n <= b));
-      if (!zone) res = { key: 'pc.out', state: 'out' };
-      else res = { key: zone.status === 'active' ? 'pc.in' : zone.status === 'planned' ? 'pc.planned' : 'pc.near', state: zone.status === 'active' ? 'in' : 'near' };
-    }
-    this.last = { code, ...res };
-    this.render();
-    $('#pc-input').setAttribute('aria-invalid', String(res.state === 'invalid'));
-  },
-  render() {
-    const out = $('#pc-out'); if (!out || !this.last) return;
-    const icon = this.last.state === 'in' ? 'i-check' : this.last.state === 'near' ? 'i-pin' : 'i-alert';
-    out.dataset.state = this.last.state;
-    out.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#${icon}"/></svg><span>${esc(t(this.last.key, { code: this.last.code }))}</span>`;
-    if (ANIM) gsap.from(out, { y: 8, opacity: 0, duration: .5, ease: 'expo.out' });
-  },
-  relocalize() { if (this.last) this.render(); }
-};
-function renderZones() {
-  const ul = $('#zones'); if (!ul) return;
-  ul.innerHTML = CONFIG.coverage.zones.map(z =>
-    `<li class="zone" data-status="${esc(z.status)}"><i aria-hidden="true"></i>${esc(z.label[state.lang] || z.label.no)} <small>· ${esc(t('zone.' + z.status))}</small></li>`).join('');
 }
 
 /* ==========================================================================
@@ -2993,12 +2835,10 @@ function initDialog() {
     if (e.target.closest('[data-open-privacy]')) {
       e.preventDefault();
       if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
-      if (lenis) lenis.stop();
     }
     if (e.target.closest('[data-close-dialog]')) dlg.close ? dlg.close() : dlg.removeAttribute('open');
   });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener('close', () => { if (lenis) lenis.start(); });
 }
 function initClock() {
   const el = $('[data-clock]'); if (!el) return;
@@ -3052,15 +2892,20 @@ function initHowFallback() {
   }), { rootMargin: '-45% 0px -45% 0px' });
   steps.forEach(s => io.observe(s));
 }
-function initMarqueeClone() {
+/* Løpende tekstbånd: ren CSS-animasjon, settes på pause når det ikke er synlig */
+function initMarquee() {
   const track = $('.marquee__track'), g = $('.marquee__group');
-  if (track && g && track.children.length === 1) track.appendChild(g.cloneNode(true));
+  if (!track || !g) return;
+  if (track.children.length === 1) track.appendChild(g.cloneNode(true));
+  new IntersectionObserver(([en]) => { track.style.animationPlayState = en.isIntersecting ? 'running' : 'paused'; }).observe(track);
 }
 
 /* ==========================================================================
-   12. ANIMASJONER (GSAP + ScrollTrigger + Lenis)
+   12. ANIMASJONER (GSAP + ScrollTrigger)
+   Ytelse: vanlig (innebygd) scrolling, kun transform/opacity animeres,
+   ingen animerte clip-path-masker eller fargeskift på hele siden.
    ========================================================================== */
-const refreshSoon = debounce(() => { if (HAS_GSAP) ScrollTrigger.refresh(); }, 700);
+const refreshSoon = debounce(() => { if (HAS_GSAP) ScrollTrigger.refresh(); }, 500);
 
 const Anim = {
   init() {
@@ -3068,22 +2913,13 @@ const Anim = {
     ScrollTrigger.config({ ignoreMobileResize: true });
     root.classList.add('anim');
 
-    if (MOTION === 'full' && window.Lenis) {
-      lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add(time => lenis.raf(time * 1000));
-      gsap.ticker.lagSmoothing(0);
-    }
-
     this.hero();
     this.expand();
     this.seasons();      // festet seksjon: må opprettes før triggere lenger ned
-    this.themes();
     this.reveals();
     this.splitHeadings();
     this.buildScrub();
     this.how();
-    this.marquee();
     this.parallax();
     this.magnetic();
 
@@ -3091,13 +2927,13 @@ const Anim = {
     addEventListener('load', () => ScrollTrigger.refresh());
   },
 
-  /* Hero: intro, kamerabevegelse og overgang ut */
+  /* Hero: kort intro, innzoomet bilde og myk overgang ut */
   hero() {
     const hero = $('.hero'), img = $('.hero__cam img'), cam = $('.hero__cam'), title = $('.hero__title');
     const words = Split.splitWords(title);
     title.dataset.revealed = '1';
     gsap.set(words, { yPercent: 115 });
-    gsap.set('[data-hero-fade]', { opacity: 0, y: 18 });
+    gsap.set('[data-hero-fade]', { opacity: 0, y: 14 });
     root.classList.remove('anim-pending');
 
     const firstVisit = root.classList.contains('is-loading');
@@ -3105,58 +2941,47 @@ const Anim = {
 
     if (firstVisit) {
       const intro = $('.intro'), letters = $('.intro__letters');
-      const chars = Array.from(letters.textContent).map(ch => `<span>${esc(ch)}</span>`).join('');
-      letters.innerHTML = chars;
-      const spans = $$('.intro__letters span');
-      tl.to(spans, { y: 0, yPercent: 0, duration: .9, stagger: .05 }, .1)
-        .to('.intro__dot', { scale: 1, duration: .6, ease: 'back.out(3)' }, .45)
-        .to('.intro__line i', { scaleX: 1, duration: 1, ease: 'power2.inOut' }, .1)
-        .fromTo(intro, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1, ease: 'expo.inOut' }, 1.15)
-        .add(() => { root.classList.remove('is-loading'); store.set('ordna-intro', '1', 'session'); }, 2.15);
+      letters.innerHTML = Array.from(letters.textContent).map(ch => `<span>${esc(ch)}</span>`).join('');
+      tl.to($$('.intro__letters span'), { y: 0, yPercent: 0, duration: .7, stagger: .035 }, .05)
+        .to('.intro__dot', { scale: 1, duration: .45, ease: 'back.out(3)' }, .3)
+        .to('.intro__line i', { scaleX: 1, duration: .7, ease: 'power2.inOut' }, .05)
+        .to(intro, { yPercent: -100, duration: .7, ease: 'expo.inOut' }, .8)
+        .add(() => { root.classList.remove('is-loading'); gsap.set(intro, { clearProps: 'transform' }); store.set('ordna-intro', '1', 'session'); }, 1.5);
     }
-    const t0 = firstVisit ? 1.35 : .05;
-    tl.fromTo(img, { scale: 1.22 }, { scale: 1.06, duration: 2.6, ease: 'expo.out' }, t0 - .2)
-      .to(words, { yPercent: 0, duration: 1.25, stagger: .06 }, t0 + .15)
-      .to('[data-hero-fade]', { opacity: 1, y: 0, duration: 1.1, stagger: .09 }, t0 + .55)
-      .from('#nav .nav__bar', { y: -24, opacity: 0, duration: 1 }, t0 + .4);
+    const t0 = firstVisit ? .95 : .05;
+    tl.fromTo(img, { scale: 1.16 }, { scale: 1.04, duration: 2, ease: 'expo.out' }, t0 - .2)
+      .to(words, { yPercent: 0, duration: 1, stagger: .05 }, t0 + .05)
+      .to('[data-hero-fade]', { opacity: 1, y: 0, duration: .8, stagger: .07 }, t0 + .35)
+      .from('#nav .nav__bar', { y: -20, opacity: 0, duration: .8 }, t0 + .25);
 
-    // Langsom «kamerakjøring» mens hero er synlig
-    const drift = gsap.to(img, { scale: 1.14, xPercent: -1.5, duration: 18, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true, delay: 0 });
-    tl.add(() => drift.play(), t0 + 2.4);
-    ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom top', onToggle: s => (s.isActive ? drift.play() : drift.pause()) });
-
-    // Pekerstyrt parallakse (kun mus)
+    // Pekerstyrt parallakse (kun mus, kraftige enheter)
     if (FINE && MOTION === 'full') {
-      const xTo = gsap.quickTo(cam, 'x', { duration: 1.8, ease: 'power3' });
-      const yTo = gsap.quickTo(cam, 'y', { duration: 1.8, ease: 'power3' });
+      const xTo = gsap.quickTo(cam, 'x', { duration: 1.6, ease: 'power3' });
+      const yTo = gsap.quickTo(cam, 'y', { duration: 1.6, ease: 'power3' });
       hero.addEventListener('pointermove', e => {
         const r = hero.getBoundingClientRect();
-        xTo(((e.clientX - r.left) / r.width - .5) * -24);
-        yTo(((e.clientY - r.top) / r.height - .5) * -14);
+        xTo(((e.clientX - r.left) / r.width - .5) * -20);
+        yTo(((e.clientY - r.top) / r.height - .5) * -12);
       });
     }
 
-    // Scroll ut: bildet faller bakover, teksten løftes, hjørnene rundes
-    gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
-      .fromTo(hero, { clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)' }, { clipPath: 'inset(0% 2.5% 0% 2.5% round 0px 0px 44px 44px)', ease: 'none' }, 0)
-      .to('.hero__media', { yPercent: 24, ease: 'none' }, 0)
-      .to('.hero__inner', { yPercent: -18, opacity: 0, ease: 'none' }, 0)
+    // Scroll ut: bildet glir saktere enn teksten (bare transform/opacity)
+    gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .4 } })
+      .to('.hero__media', { yPercent: 22, ease: 'none' }, 0)
+      .to('.hero__inner', { yPercent: -14, opacity: 0, ease: 'none' }, 0)
       .to('.hero__meta, .hero__scroll', { opacity: 0, ease: 'none', duration: .3 }, 0);
   },
 
-  /* Bilde som åpner seg til full bredde */
+  /* Bilde som vokser til full bredde (skalering i stedet for maske) */
   expand() {
     const frame = $('.expand__frame'); if (!frame) return;
-    const mm = gsap.matchMedia();
-    mm.add({ wide: '(min-width: 700px)', narrow: '(max-width: 699px)' }, ctx => {
-      const from = ctx.conditions.wide ? 'inset(10% 15% 10% 15% round 40px)' : 'inset(6% 5% 6% 5% round 24px)';
-      gsap.timeline({ scrollTrigger: { trigger: frame, start: 'top 92%', end: 'top 8%', scrub: true } })
-        .fromTo(frame, { clipPath: from }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none' }, 0)
-        .fromTo($('img', frame), { scale: 1.3 }, { scale: 1, ease: 'none' }, 0);
-      gsap.fromTo($$('.expand__caption span', frame), { yPercent: 70, opacity: 0 }, {
-        yPercent: 0, opacity: 1, stagger: .2, ease: 'none',
-        scrollTrigger: { trigger: frame, start: 'top 45%', end: 'top 0%', scrub: true }
-      });
+    const narrow = innerWidth < 700;
+    gsap.timeline({ scrollTrigger: { trigger: frame, start: 'top 95%', end: 'top 15%', scrub: .4 } })
+      .fromTo(frame, { scale: narrow ? .9 : .78 }, { scale: 1, ease: 'none' }, 0)
+      .fromTo($('img', frame), { scale: 1.18 }, { scale: 1, ease: 'none' }, 0);
+    gsap.fromTo($$('.expand__caption span', frame), { yPercent: 60, opacity: 0 }, {
+      yPercent: 0, opacity: 1, stagger: .15, duration: .9, ease: 'expo.out',
+      scrollTrigger: { trigger: frame, start: 'top 40%', once: true }
     });
   },
 
@@ -3169,63 +2994,44 @@ const Anim = {
       sec.classList.add('is-pinned');
       const rail = $('.seasons__rail', sec), bar = $('.seasons__progress i', sec);
       const dist = () => Math.max(0, rail.scrollWidth - innerWidth);
-      const tween = gsap.to(rail, {
+      gsap.to(rail, {
         x: () => -dist(), ease: 'none',
         scrollTrigger: {
-          trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8,
+          trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .5,
           invalidateOnRefresh: true, anticipatePin: 1,
           onUpdate: self => gsap.set(bar, { scaleX: self.progress })
         }
-      });
-      $$('.season', sec).forEach(card => {
-        const img = $('img', card);
-        gsap.fromTo(img, { xPercent: 6 }, { xPercent: -6, ease: 'none', scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } });
-        gsap.from($('.season__body', card), { opacity: 0, y: 30, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left 80%' } });
       });
       return () => { sec.classList.remove('is-pinned'); gsap.set(rail, { clearProps: 'transform' }); };
     });
   },
 
-  /* Myke fargeoverganger mellom seksjoner */
-  themes() {
-    const T = { paper: ['#F4F0E8', '#161714'], sand: ['#E9E2D5', '#161714'], forest: ['#1C3B2E', '#F4F0E8'] };
-    let cur = 'paper';
-    const set = name => {
-      if (!T[name] || name === cur) return; cur = name;
-      gsap.to(document.body, { backgroundColor: T[name][0], color: T[name][1], duration: .9, ease: 'power2.inOut', overwrite: 'auto' });
-    };
-    $$('main [data-theme]').forEach(sec => ScrollTrigger.create({
-      trigger: sec, start: 'top 62%', end: 'bottom 62%',
-      onEnter: () => set(sec.dataset.theme), onEnterBack: () => set(sec.dataset.theme)
-    }));
-  },
-
-  /* Inntoning ved scroll + maskerte bilder */
+  /* Lett inntoning ved scroll */
   reveals() {
-    gsap.set('[data-reveal]', { opacity: 0, y: 40 });
-    ScrollTrigger.batch('[data-reveal]', { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1.2, stagger: .1, ease: 'expo.out', overwrite: true }) });
+    gsap.set('[data-reveal]', { opacity: 0, y: 24 });
+    ScrollTrigger.batch('[data-reveal]', { start: 'top 94%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: .8, stagger: .06, ease: 'power3.out', overwrite: true }) });
 
     $$('[data-stagger]').forEach(list => {
       const items = Array.from(list.children);
-      gsap.set(items, { opacity: 0, y: 36 });
-      ScrollTrigger.create({ trigger: list, start: 'top 88%', once: true, onEnter: () => gsap.to(items, { opacity: 1, y: 0, duration: 1.1, stagger: .09, ease: 'expo.out' }) });
+      gsap.set(items, { opacity: 0, y: 22 });
+      ScrollTrigger.create({ trigger: list, start: 'top 92%', once: true, onEnter: () => gsap.to(items, { opacity: 1, y: 0, duration: .7, stagger: .06, ease: 'power3.out' }) });
     });
 
+    // Bilder: tones inn med lett zoom (billig for GPU-en)
     $$('[data-reveal-img]').forEach(fig => {
       const img = $('img', fig);
-      gsap.set(fig, { clipPath: 'inset(100% 0% 0% 0%)' });
-      gsap.set(img, { scale: 1.28 });
+      gsap.set(fig, { opacity: 0, y: 30 });
+      if (img) gsap.set(img, { scale: 1.12 });
       ScrollTrigger.create({
-        trigger: fig, start: 'top 92%', once: true,
+        trigger: fig, start: 'top 94%', once: true,
         onEnter: () => {
-          gsap.to(fig, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', clearProps: 'clipPath' });
-          gsap.to(img, { scale: 1, duration: 1.9, ease: 'expo.out', clearProps: 'transform' });
+          gsap.to(fig, { opacity: 1, y: 0, duration: .9, ease: 'power3.out', clearProps: 'opacity,transform' });
+          if (img) gsap.to(img, { scale: 1, duration: 1.3, ease: 'expo.out', clearProps: 'transform' });
         }
       });
     });
 
-    // Bento-kort: lett forskjøvet innkomst
-    ScrollTrigger.batch('.bento .card', { start: 'top 92%', once: true, onEnter: els => gsap.from(els, { y: 60, duration: 1.2, stagger: .08, ease: 'expo.out' }) });
+    ScrollTrigger.batch('.bento .card', { start: 'top 94%', once: true, onEnter: els => gsap.from(els, { y: 36, opacity: 0, duration: .8, stagger: .06, ease: 'power3.out', clearProps: 'opacity,transform' }) });
   },
 
   /* Overskrifter: ord for ord */
@@ -3235,8 +3041,8 @@ const Anim = {
       const words = Split.splitWords(el);
       gsap.set(words, { yPercent: 115 });
       ScrollTrigger.create({
-        trigger: el, start: 'top 88%', once: true,
-        onEnter: () => { el.dataset.revealed = '1'; gsap.to($$('.w__i', el), { yPercent: 0, duration: 1.15, stagger: .05, ease: 'expo.out' }); }
+        trigger: el, start: 'top 92%', once: true,
+        onEnter: () => { el.dataset.revealed = '1'; gsap.to($$('.w__i', el), { yPercent: 0, duration: .9, stagger: .04, ease: 'expo.out' }); }
       });
     });
   },
@@ -3247,7 +3053,7 @@ const Anim = {
     Anim.scrubTriggers.forEach(s => s.kill()); Anim.scrubTriggers = [];
     $$('[data-scrub-words]').forEach(el => {
       const words = $$('.w__i', el).length ? $$('.w__i', el) : Split.splitWords(el);
-      const tw = gsap.fromTo(words, { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 52%', scrub: true } });
+      const tw = gsap.fromTo(words, { opacity: .18 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 60%', scrub: .3 } });
       Anim.scrubTriggers.push(tw.scrollTrigger);
     });
   },
@@ -3262,8 +3068,8 @@ const Anim = {
       dots.forEach((d, k) => d.classList.toggle('is-on', k <= i));
       if (count) count.textContent = (i + 1) + '/3';
       screens.forEach((s, k) => {
-        if (k === i) gsap.fromTo(s, { autoAlpha: 0, y: 40, scale: .96 }, { autoAlpha: 1, y: 0, scale: 1, duration: .8, ease: 'expo.out', overwrite: true });
-        else gsap.to(s, { autoAlpha: 0, y: -30, scale: .97, duration: .4, ease: 'power2.in', overwrite: true });
+        if (k === i) gsap.fromTo(s, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: .6, ease: 'power3.out', overwrite: true });
+        else gsap.to(s, { autoAlpha: 0, y: -20, duration: .3, ease: 'power2.in', overwrite: true });
       });
     };
     const mm = gsap.matchMedia();
@@ -3272,35 +3078,15 @@ const Anim = {
       return () => trig.forEach(x => x.kill());
     });
     mm.add('(max-width: 1023px)', () => {
-      const tw = gsap.fromTo('.how__line i', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.how__steps', start: 'top 75%', end: 'bottom 65%', scrub: true } });
+      const tw = gsap.fromTo('.how__line i', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.how__steps', start: 'top 75%', end: 'bottom 65%', scrub: .3 } });
       return () => tw.kill();
-    });
-  },
-
-  /* Løpende tekstbånd som reagerer på scrollhastighet */
-  marquee() {
-    const track = $('.marquee__track'); if (!track) return;
-    const loop = gsap.to(track, { xPercent: -50, duration: 50, ease: 'none', repeat: -1 });
-    loop.totalTime(loop.duration() * 50);
-    if (MOTION !== 'full') return;
-    let dir = 1;
-    ScrollTrigger.create({
-      trigger: '.marquee', start: 'top bottom', end: 'bottom top',
-      onToggle: s => (s.isActive ? loop.play() : loop.pause()),
-      onUpdate: s => {
-        dir = s.direction;
-        const boost = 1 + Math.min(Math.abs(s.getVelocity()) / 350, 6);
-        gsap.to(loop, { timeScale: dir * boost, duration: .2, overwrite: true, onComplete: () => gsap.to(loop, { timeScale: dir, duration: 1.4, ease: 'power2.out' }) });
-      }
     });
   },
 
   /* Parallakse på avslutningsbildet */
   parallax() {
     const bg = $('[data-parallax-bg]');
-    if (bg) gsap.fromTo(bg, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.final', start: 'top bottom', end: 'bottom top', scrub: true } });
-    const ab = $('.founders');
-    if (ab && MOTION === 'full') gsap.to('.founder:nth-child(2)', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: ab, start: 'top bottom', end: 'bottom top', scrub: true } });
+    if (bg) gsap.fromTo(bg, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.final', start: 'top bottom', end: 'bottom top', scrub: .4 } });
   },
 
   /* Magnetiske knapper (kun mus, full bevegelse) */
@@ -3311,8 +3097,8 @@ const Anim = {
       const yTo = gsap.quickTo(el, 'y', { duration: .6, ease: 'power3' });
       el.addEventListener('pointermove', e => {
         const r = el.getBoundingClientRect();
-        xTo((e.clientX - (r.left + r.width / 2)) * .28);
-        yTo((e.clientY - (r.top + r.height / 2)) * .38);
+        xTo((e.clientX - (r.left + r.width / 2)) * .25);
+        yTo((e.clientY - (r.top + r.height / 2)) * .35);
       });
       el.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
     });
@@ -3325,11 +3111,9 @@ const Anim = {
 function boot() {
   harvestNorwegian();              // 1) les norsk tekst før noe endres
   fillStatic();
-  initMarqueeClone();
+  initMarquee();
   initServiceControls();
   Wizard.init();
-  Coverage.init();
-  renderZones();
   Chrome.init();
   Menu.init();
   initLinks();

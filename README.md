@@ -33,6 +33,10 @@ Textos: el noruego está directamente en el HTML (`data-i18n="clave"`); el ingl�
 - La foto fija (`assets/img/hero-winter-*.webp`) se muestra primero y queda sola si el visitante prefiere menos movimiento, tiene el ahorro de datos activado o el navegador bloquea la reproducción automática.
 - Para cambiar el video: reemplazar los archivos con el mismo nombre (y las fotos fijas con el primer fotograma), o cambiar las rutas en `CONFIG.heroVideo`.
 
+## Fundadores («Kort fortalt»)
+
+- `assets/img/founders-600.webp`, `-900.webp` y `-1160.webp`: la ilustración de ustedes dos, con fondo transparente. Para cambiarla, reemplazar los tres archivos con una imagen PNG/WebP transparente de proporción parecida (≈ 0,88 : 1), recortada a la altura de las piernas: la parte de abajo se apoya sobre la línea de los beneficios.
+
 ## Publicar
 
 La web está conectada a Cloudflare Pages: cada push a `main` se publica solo. Configuración recomendada: preset `None`, build command `exit 0`, output directory `/`.

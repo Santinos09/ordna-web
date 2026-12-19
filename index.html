@@ -181,7 +181,7 @@ figure { margin: 0; }
 
 /* 03 ── Typografi & knapper ───────────────────────────────────────────── */
 h1, h2, h3, h4 { margin: 0; font-weight: 500; letter-spacing: -.035em; line-height: 1; }
-h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
+h1 em, h2 em, h3 em, .final__title em {
   font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; font-size: 1.07em;
 }
 .h2 { font-size: var(--fs-h2); line-height: .96; letter-spacing: -.045em; }
@@ -343,12 +343,18 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
   .hero__scroll { display: none; }
 }
 
-/* 07 ── Manifest ───────────────────────────────────────────────────────── */
-.manifest { padding-block: clamp(64px, 9vw, 130px) clamp(48px, 6vw, 90px); }
-.manifest__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 24px; }
-.manifest__grid .label { grid-column: 1 / 4; padding-top: .7em; }
-.manifest__text { grid-column: 4 / 13; font-size: clamp(1.75rem, 3.7vw, 3.75rem); line-height: 1.07; letter-spacing: -.035em; font-weight: 500; }
-.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(40px, 6vw, 90px); border-top: 1px solid var(--line); }
+/* 07 ── Kort fortalt: tekst til venstre, grunnleggerne til høyre ────────── */
+.manifest { padding-block: clamp(56px, 7vw, 110px) clamp(48px, 6vw, 90px); }
+.manifest__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px; align-items: end; }
+.manifest__copy { grid-column: 1 / 7; align-self: center; padding-block: clamp(24px, 4vw, 64px); }
+.manifest__copy .label { margin-bottom: clamp(18px, 2.4vw, 30px); }
+.manifest__title { font-size: clamp(2.3rem, 4.6vw, 5rem); line-height: 1.06; }
+.manifest__title .w { padding-top: .16em; margin-top: -.16em; }   /* plass til aksenten i «Én» under ord-animasjonen */
+.manifest__lead { margin-top: clamp(18px, 2.2vw, 30px); max-width: 36ch; font-size: clamp(1.06rem, 1.3vw, 1.28rem); line-height: 1.55; color: color-mix(in srgb, currentColor 78%, transparent); }
+/* Ingen ramme eller bakgrunn: bildet klippes kun i bunnen, så de «stiger opp» fra linjen */
+.manifest__fig { grid-column: 7 / 13; justify-self: end; width: min(100%, 600px); margin: 0; clip-path: inset(-20% -20% 0 -20%); }
+.manifest__fig img { display: block; width: 100%; height: auto; }
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .pillar { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding: 28px 28px 0 0; }
 .pillar + .pillar { padding-left: 28px; border-left: 1px solid var(--line); }
 .pillar__ico { grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); color: var(--lichen); }
@@ -356,7 +362,9 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 .pillar h3 { font-size: 1.3rem; letter-spacing: -.02em; line-height: 1.2; }
 .pillar p { color: var(--muted); font-size: var(--fs-sm); }
 @media (max-width: 899px) {
-  .manifest__grid .label, .manifest__text { grid-column: 1 / -1; }
+  .manifest__copy, .manifest__fig { grid-column: 1 / -1; }
+  .manifest__copy { padding-block: 0 clamp(28px, 6vw, 44px); }
+  .manifest__fig { justify-self: center; width: min(86%, 420px); }
   .pillars { grid-template-columns: 1fr; }
   .pillar, .pillar + .pillar { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); }
 }
@@ -924,8 +932,15 @@ input[type="date"].input { min-height: 56px; }
      ===================================================================== -->
 <section class="manifest" data-theme="paper" aria-labelledby="manifest-label">
   <div class="wrap manifest__grid">
-    <p class="label" id="manifest-label" data-reveal data-i18n="manifest.label">Kort fortalt</p>
-    <p class="manifest__text scrub" data-scrub-words data-i18n="manifest.text">Vi er to unge gründere fra Argentina, bosatt i Norge. Vi tar oss av de praktiske oppgavene i hjemmet ditt – grundig, punktlig og med et smil – så du kan bruke tiden på det som <em>betyr noe.</em></p>
+    <div class="manifest__copy">
+      <p class="label" id="manifest-label" data-reveal data-i18n="manifest.label">Kort fortalt</p>
+      <h2 class="h2 manifest__title" data-split data-i18n="manifest.title">To personer.<br> Én enkel <em>løsning.</em></h2>
+      <p class="manifest__lead" data-split="soft" data-i18n="manifest.text">Vi er to fettere fra Argentina, bosatt i Oslo. Vi hjelper deg med hverdagens praktiske oppgaver, slik at du får mer tid til det som virkelig betyr noe.</p>
+    </div>
+    <!-- Grunnleggerne (illustrasjon med gjennomsiktig bakgrunn) – de «står» på linjen over fordelene -->
+    <figure class="manifest__fig" data-founders>
+      <img src="assets/img/founders-900.webp" srcset="assets/img/founders-600.webp 600w, assets/img/founders-900.webp 900w, assets/img/founders-1160.webp 1160w" sizes="(min-width: 900px) min(46vw, 600px), min(86vw, 420px)" width="1160" height="1312" loading="lazy" decoding="async" alt="Illustrasjon av de to fetterne bak Ordna, i grønne jakker, med armen rundt hverandre" data-i18n-attr="alt:manifest.alt">
+    </figure>
   </div>
   <div class="wrap">
     <ul class="pillars" data-stagger>
@@ -1554,7 +1569,9 @@ const I18N = {
     'hero.lead': 'Painting, furniture assembly, snow removal, gardening, decluttering and small jobs – all with one local contact.',
     'hero.leadClean': 'Painting, cleaning, furniture assembly, snow removal, gardening and decluttering – all with one local contact.',
     'manifest.label': 'In short',
-    'manifest.text': 'We’re two young entrepreneurs from Argentina, living in Norway. We take care of the practical jobs around your home – thoroughly, on time and with a smile – so you can spend your time on what <em>really matters.</em>',
+    'manifest.title': 'Two people.<br> One simple <em>solution.</em>',
+    'manifest.text': 'We’re two cousins from Argentina, living in Oslo. We help you with the practical tasks of everyday life, so you have more time for what really matters.',
+    'manifest.alt': 'Illustration of the two cousins behind Ordna, in green jackets, with their arms around each other',
     'pillar.1.t': 'Free quotes', 'pillar.1.d': 'Always free and with no obligation – tailored to your job.',
     'pillar.2.t': 'One contact', 'pillar.2.d': 'Many tasks, one arrangement. You talk directly to us.',
     'pillar.3.t': 'Local in Oslo', 'pillar.3.d': 'We work in Oslo and the surrounding area, subject to availability.',
@@ -2484,6 +2501,7 @@ const Anim = {
     this.seasons();      // festet seksjon: må opprettes før triggere lenger ned
     this.reveals();
     this.splitHeadings();
+    this.founders();
     this.buildScrub();
     this.parallax();
     this.magnetic();
@@ -2614,17 +2632,38 @@ const Anim = {
   /* Overskrifter: ord for ord */
   splitHeadings() {
     $$('[data-split]').forEach(el => {
-      if (el.dataset.split === 'hero') return;
+      if (el.closest('.hero')) return;           // hero har sin egen tidslinje
+      const soft = el.dataset.split === 'soft';  // brødtekst: roligere, ord for ord
       const words = Split.splitWords(el);
-      gsap.set(words, { yPercent: 115 });
+      gsap.set(words, soft ? { yPercent: 100, opacity: 0 } : { yPercent: 115 });
       ScrollTrigger.create({
-        trigger: el, start: 'top 92%', once: true,
-        onEnter: () => { el.dataset.revealed = '1'; gsap.to($$('.w__i', el), { yPercent: 0, duration: .9, stagger: .04, ease: 'expo.out' }); }
+        trigger: el, start: soft ? 'top 88%' : 'top 92%', once: true,
+        onEnter: () => {
+          el.dataset.revealed = '1';
+          gsap.to($$('.w__i', el), soft
+            ? { yPercent: 0, opacity: 1, duration: .8, stagger: .014, ease: 'power3.out', delay: .2 }
+            : { yPercent: 0, duration: .9, stagger: .04, ease: 'expo.out' });
+        }
       });
     });
   },
 
-  /* Manifest-teksten lyser opp ord for ord mens du scroller */
+  /* Kort fortalt: grunnleggerne stiger opp fra linjen og kommer litt nærmere mens du scroller */
+  founders() {
+    const fig = $('[data-founders]'); if (!fig) return;
+    const img = $('img', fig);
+    gsap.set(img, { yPercent: 18, opacity: 0 });
+    ScrollTrigger.create({
+      trigger: fig, start: 'top 78%', once: true,
+      onEnter: () => gsap.to(img, { yPercent: 0, opacity: 1, duration: 1.5, ease: 'expo.out' })
+    });
+    if (MOTION === 'full') {
+      gsap.fromTo(fig, { scale: .94 }, { scale: 1, transformOrigin: '50% 100%', ease: 'none',
+        scrollTrigger: { trigger: '.manifest', start: 'top bottom', end: 'center 55%', scrub: .6 } });
+    }
+  },
+
+  /* Ord som lyser opp mens du scroller ([data-scrub-words]) */
   scrubTriggers: [],
   buildScrub() {
     Anim.scrubTriggers.forEach(s => s.kill()); Anim.scrubTriggers = [];

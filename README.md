@@ -1,6 +1,6 @@
-# Ordna – hjemmetjenester i Oslo
+# Husivo – hjemmetjenester i Oslo
 
-Primera versión de la web (nombre provisional **Ordna**). Página estática: `index.html` contiene todo el HTML, CSS y JavaScript; las imágenes están en `assets/img/` y el video de la portada en `assets/video/`.
+Web de **Husivo**. Página estática: `index.html` contiene todo el HTML, CSS y JavaScript; las imágenes están en `assets/img/` y el video de la portada en `assets/video/`.
 
 ## Ver en local
 
@@ -18,7 +18,7 @@ Todo lo configurable está en el bloque `CONFIG` al inicio del último `<script>
 
 | Campo | Para qué |
 | --- | --- |
-| `brand` | Nombre de la marca (también buscar «Ordna» en `<head>`: title, meta, JSON-LD) |
+| `brand` | Nombre de la marca (también buscar «Husivo» en `<head>`: title, meta, JSON-LD, y la palabra grande del pie) |
 | `contact.phone` / `phoneDisplay` / `email` | Teléfono y email (hoy son de relleno) |
 | `form.endpoint` | URL que recibe el formulario (p. ej. Formspree). Vacío = no se envía nada y se ofrece un email ya redactado |
 | `features.cleaning` | Rengjøring (limpieza). Hoy está en `'hidden'`: no se muestra en ninguna parte. `'active'` la habilita para pedidos y la suma al texto de la portada; `'soon'` la muestra como «Kommer snart» |
@@ -36,6 +36,11 @@ Textos: el noruego está directamente en el HTML (`data-i18n="clave"`); el ingl�
 ## Fundadores («Kort fortalt»)
 
 - `assets/img/founders-600.webp`, `-900.webp` y `-1160.webp`: la ilustración de ustedes dos, con fondo transparente. Para cambiarla, reemplazar los tres archivos con una imagen PNG/WebP transparente de proporción parecida (≈ 0,88 : 1), recortada a la altura de las piernas: la parte de abajo se apoya sobre la línea de los beneficios.
+
+## Sección «Mer tid til livet»
+
+- `assets/img/life-room-1280.webp` y `-1860.webp`: la ilustración completa (escritorio).
+- `assets/img/life-room-tall-720.webp` y `-1060.webp`: recorte con los dos personajes, para móviles y tablets en vertical.
 
 ## Publicar
 

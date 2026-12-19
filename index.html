@@ -2,10 +2,10 @@
 <html lang="nb" class="no-js">
 <head>
 <meta charset="utf-8">
-<title>Ordna – Hjemmetjenester i Oslo | Maling, møbelmontering, snømåking og mer</title>
+<title>Husivo – Hjemmetjenester i Oslo | Maling, møbelmontering, snømåking og mer</title>
 <meta name="claude:search" content="One-page website for a new home-services brand in Oslo: painting, furniture assembly, snow removal, gardening, decluttering and small jobs. Visitors explore services in an editorial bento grid and request a free quote in a two-step form with optional photo upload. Scandinavian look with deep forest green, warm white and full-bleed photography; Norwegian and English.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Ordna hjelper deg med maling, møbelmontering, snømåking, hagearbeid og rydding i Oslo og omegn. Få et gratis og uforpliktende tilbud.">
+<meta name="description" content="Husivo hjelper deg med maling, møbelmontering, snømåking, hagearbeid og rydding i Oslo og omegn. Få et gratis og uforpliktende tilbud.">
 <meta name="theme-color" content="#0F2419">
 <meta name="format-detection" content="telephone=no">
 <meta name="geo.region" content="NO-03">
@@ -19,8 +19,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nb_NO">
 <meta property="og:locale:alternate" content="en_GB">
-<meta property="og:site_name" content="Ordna">
-<meta property="og:title" content="Ordna – Mer tid til livet. Vi tar oss av resten.">
+<meta property="og:site_name" content="Husivo">
+<meta property="og:title" content="Husivo – Mer tid til livet. Vi tar oss av resten.">
 <meta property="og:description" content="Hjemmetjenester i Oslo og omegn: maling, møbelmontering, snømåking, hagearbeid og rydding. Gratis og uforpliktende tilbud.">
 <meta property="og:image" content="assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
 {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
-  "name": "Ordna",
+  "name": "Husivo",
   "description": "Hjemmetjenester i Oslo og omegn: maling innendørs, møbelmontering, snømåking, hagearbeid, rydding og småjobber.",
   "image": "assets/img/og.jpg",
   "areaServed": [{ "@type": "City", "name": "Oslo" }],
@@ -74,7 +74,7 @@
 <link rel="preload" as="image" href="assets/img/hero-winter-tall-1080.webp" imagesrcset="assets/img/hero-winter-tall-720.webp 720w, assets/img/hero-winter-tall-1080.webp 1080w, assets/img/hero-winter-tall-1530.webp 1530w" imagesizes="100vw" media="(max-aspect-ratio: 3/4)">
 
 <script>
-  /* Tidlig oppsett før første tegning: JS-flagg, bevegelsesnivå og intro.
+  /* Tidlig oppsett før første tegning: JS-flagg og bevegelsesnivå.
      Inneholder en sikkerhetsventil hvis animasjonsbibliotekene ikke laster. */
   (function () {
     var d = document.documentElement;
@@ -82,15 +82,14 @@
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduce) {
       d.classList.add('anim-pending');
-      try { if (!sessionStorage.getItem('ordna-intro')) d.classList.add('is-loading'); } catch (e) {}
-      setTimeout(function () { d.classList.remove('anim-pending', 'is-loading'); }, 4500);
+      setTimeout(function () { d.classList.remove('anim-pending'); }, 4500);
     }
   })();
 </script>
 
 <style>
 /* ==========================================================================
-   ORDNA – stilark
+   HUSIVO – stilark
    Innhold:
    01 Tokens        02 Base           03 Typografi & knapper
    04 Intro         05 Navigasjon     06 Hero
@@ -185,6 +184,8 @@ h1 em, h2 em, h3 em, .final__title em {
   font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; font-size: 1.07em;
 }
 .h2 { font-size: var(--fs-h2); line-height: .96; letter-spacing: -.045em; }
+/* Jevne linjeskift i overskrifter: ingen enslige ord på siste linje */
+.h2, .final__title, .hero__eyebrow, .hero__title .line { text-wrap: balance; }
 .lead { font-size: var(--fs-lead); line-height: 1.45; color: var(--muted); max-width: 38ch; }
 .label { display: inline-flex; align-items: center; gap: .65em; font-size: var(--fs-sm); font-weight: 500; letter-spacing: -.005em; color: var(--muted); }
 .label::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: currentColor; }
@@ -229,19 +230,11 @@ h1 em, h2 em, h3 em, .final__title em {
 .link-u:hover::after { transform: scaleX(1); }
 
 /* Ord-for-ord-oppdeling */
-.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: .14em .12em .2em 0; margin: -.14em -.12em -.2em 0; }
+/* Når ordene er på plass fjernes masken helt, så kursiv, aksenter og descendere aldri kuttes (også etter språkbytte) */
+.is-split-done .w { overflow: visible; }
 .w__i { display: inline-block; }
 .scrub .w { overflow: visible; }
-
-/* 04 ── Intro-teppe ───────────────────────────────────────────────────── */
-.intro { position: fixed; inset: 0; z-index: 120; display: none; place-items: center; background: var(--forest-3); color: var(--paper); }
-.is-loading .intro { display: grid; }
-.intro__word { display: flex; align-items: baseline; font-size: clamp(3.4rem, 13vw, 11rem); font-weight: 500; letter-spacing: -.06em; line-height: 1; overflow: hidden; padding-bottom: .1em; }
-.intro__letters { display: inline-block; }
-.intro__letters span { display: inline-block; transform: translateY(110%); }
-.intro__dot { width: .17em; height: .17em; border-radius: 50%; background: var(--lichen); margin-left: .05em; transform: scale(0); }
-.intro__line { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(28px, 6vh, 56px); height: 1px; background: rgba(244, 240, 232, .18); overflow: hidden; }
-.intro__line i { position: absolute; inset: 0; background: var(--lichen); transform: scaleX(0); transform-origin: left; }
 
 /* 05 ── Navigasjon ─────────────────────────────────────────────────────── */
 .nav {
@@ -299,6 +292,10 @@ h1 em, h2 em, h3 em, .final__title em {
 }
 .hero__video { opacity: 0; transition: opacity 1.4s var(--ease); }
 .hero.has-video .hero__video { opacity: 1; }
+/* Nesten umerkelig kamerabevegelse (ren CSS = kompositoren, ingen arbeid på hovedtråden) */
+.hero.is-drifting .hero__cam > picture, .hero.is-drifting .hero__video { animation: hero-drift 24s ease-in-out infinite alternate; }
+.hero.is-still .hero__cam > picture, .hero.is-still .hero__video { animation-play-state: paused; }
+@keyframes hero-drift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.04) translate3d(-1.2%, 0, 0); } }
 .hero__shade {
   position: absolute; inset: 0; pointer-events: none;
   background:
@@ -349,7 +346,6 @@ h1 em, h2 em, h3 em, .final__title em {
 .manifest__copy { grid-column: 1 / 7; align-self: center; padding-block: clamp(24px, 4vw, 64px); }
 .manifest__copy .label { margin-bottom: clamp(18px, 2.4vw, 30px); }
 .manifest__title { font-size: clamp(2.3rem, 4.6vw, 5rem); line-height: 1.06; }
-.manifest__title .w { padding-top: .16em; margin-top: -.16em; }   /* plass til aksenten i «Én» under ord-animasjonen */
 .manifest__lead { margin-top: clamp(18px, 2.2vw, 30px); max-width: 36ch; font-size: clamp(1.06rem, 1.3vw, 1.28rem); line-height: 1.55; color: color-mix(in srgb, currentColor 78%, transparent); }
 /* Ingen ramme eller bakgrunn: bildet klippes kun i bunnen, så de «stiger opp» fra linjen */
 .manifest__fig { grid-column: 7 / 13; justify-self: end; width: min(100%, 600px); margin: 0; clip-path: inset(-20% -20% 0 -20%); }
@@ -369,17 +365,31 @@ h1 em, h2 em, h3 em, .final__title em {
   .pillar, .pillar + .pillar { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); }
 }
 
-/* 08 ── Utvidet bilde ("mer tid til livet") ────────────────────────────── */
-.expand { padding-bottom: clamp(40px, 5vw, 80px); }
-.expand__frame { position: relative; height: clamp(420px, 86vh, 960px); margin-inline: var(--gutter); border-radius: var(--r-lg); overflow: hidden; color: var(--paper); background: #cfc6b6; }
-.anim .expand__frame { margin-inline: 0; will-change: transform; }
-.expand__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.expand__frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 20, 14, .62) 0%, rgba(10, 20, 14, .08) 48%, rgba(10, 20, 14, 0) 70%); }
-.expand__caption { position: absolute; z-index: 2; left: 0; right: 0; bottom: clamp(30px, 7vh, 80px); }
-.expand__caption p { font-size: clamp(2rem, 5vw, 5.4rem); line-height: .98; letter-spacing: -.045em; font-weight: 500; }
-.expand__caption p span { display: block; }
-.expand__caption p span:nth-child(2) { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
-.expand__caption p span:nth-child(3) { color: rgba(244, 240, 232, .62); }
+/* 08 ── Mer tid til livet (helbilde) ─────────────────────────────────── */
+/* Bildet vises i sitt eget format (2,2 : 1) over hele bredden, så ingen av gutta kuttes.
+   Teksten står på den ledige veggen til venstre og skalerer med bildet. Mørk tekst: kontrast ≈ 8 : 1 mot veggen. */
+.life { --wall: #dcb08f; position: relative; overflow: hidden; background: var(--wall); color: var(--char); }
+.life__media { position: absolute; inset: 0; }
+.life__media picture { display: block; width: 100%; height: 100%; }
+.life__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 88% 42%; transform-origin: 100% 50%; }
+.life__copy { position: relative; z-index: 1; }
+.life__lines { font-weight: 500; letter-spacing: -.04em; line-height: 1.02; text-wrap: balance; }
+.life__line { display: block; }
+.life__line + .life__line { margin-top: .14em; }
+.life__line:nth-child(2) { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--forest); }
+.life__line:nth-child(3) { color: color-mix(in srgb, var(--char) 74%, transparent); }
+@media (min-width: 900px) {
+  .life { height: clamp(420px, calc(100vw * 845 / 1860), 100svh); }
+  .life__copy { position: absolute; top: 8.5%; left: var(--gutter); width: 29vw; }   /* samme venstrekant som resten av siden */
+  .life__lines { font-size: max(1.5rem, 2.5vw); }
+}
+/* Mobil og nettbrett på høykant: teksten får sin egen flate, bildet beskjæres rundt de to gutta */
+@media (max-width: 899px) {
+  .life__copy { padding: clamp(52px, 13vw, 88px) var(--gutter) clamp(30px, 8vw, 48px); }
+  .life__lines { font-size: clamp(1.9rem, 8.6vw, 3.4rem); max-width: 15ch; }
+  .life__media { position: relative; inset: auto; aspect-ratio: 1060 / 845; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%); mask-image: linear-gradient(180deg, transparent 0, #000 7%); }
+  .life__img { object-position: 50% 50%; transform-origin: 55% 60%; }
+}
 
 /* 09 ── Tjenester (bento) ─────────────────────────────────────────────── */
 .services { padding-block: clamp(56px, 7vw, 110px); }
@@ -829,18 +839,12 @@ input[type="date"].input { min-height: 56px; }
 
 <a class="skip" href="#main" data-i18n="skip">Hopp til innhold</a>
 
-<!-- Intro (vises én gang per økt) -->
-<div class="intro" aria-hidden="true">
-  <div class="intro__word"><span class="intro__letters" data-brand>Ordna</span><i class="intro__dot"></i></div>
-  <div class="intro__line"><i></i></div>
-</div>
-
 <!-- =====================================================================
      NAVIGASJON
      ===================================================================== -->
 <header class="nav" id="nav">
   <div class="nav__bar">
-    <a class="brand" href="#top" data-i18n-attr="aria-label:nav.home" aria-label="Ordna – til toppen"><span data-brand>Ordna</span><i class="brand__dot"></i></a>
+    <a class="brand" href="#top" data-i18n-attr="aria-label:nav.home" aria-label="Husivo – til toppen"><span data-brand>Husivo</span><i class="brand__dot"></i></a>
     <div class="nav__actions">
       <div class="lang" role="group" data-i18n-attr="aria-label:nav.lang" aria-label="Språk">
         <button type="button" data-lang="no" aria-pressed="true" lang="nb"><span>NO</span></button>
@@ -900,7 +904,7 @@ input[type="date"].input { min-height: 56px; }
     </div>
     <!-- Grunnleggerne (illustrasjon med gjennomsiktig bakgrunn) – de «står» på linjen over fordelene -->
     <figure class="manifest__fig" data-founders>
-      <img src="assets/img/founders-900.webp" srcset="assets/img/founders-600.webp 600w, assets/img/founders-900.webp 900w, assets/img/founders-1160.webp 1160w" sizes="(min-width: 900px) min(46vw, 600px), min(86vw, 420px)" width="1160" height="1312" loading="lazy" decoding="async" alt="Illustrasjon av de to fetterne bak Ordna, i grønne jakker, med armen rundt hverandre" data-i18n-attr="alt:manifest.alt">
+      <img src="assets/img/founders-900.webp" srcset="assets/img/founders-600.webp 600w, assets/img/founders-900.webp 900w, assets/img/founders-1160.webp 1160w" sizes="(min-width: 900px) min(46vw, 600px), min(86vw, 420px)" width="1160" height="1312" loading="lazy" decoding="async" alt="Illustrasjon av de to fetterne bak Husivo, i grønne jakker, med armen rundt hverandre" data-i18n-attr="alt:manifest.alt">
     </figure>
   </div>
   <div class="wrap">
@@ -924,17 +928,20 @@ input[type="date"].input { min-height: 56px; }
   </div>
 </section>
 
-<!-- Bilde som utvides med scroll -->
-<section class="expand" data-theme="paper" aria-label="Mer tid til livet" data-i18n-attr="aria-label:life.aria">
-  <div class="expand__frame">
-    <img class="lazy" src="assets/img/life-1920.webp" srcset="assets/img/life-1280.webp 1280w, assets/img/life-1920.webp 1920w, assets/img/life-2560.webp 2560w" sizes="100vw" width="2560" height="1440" loading="lazy" decoding="async" alt="Rolig skandinavisk stue en søndag morgen, med sofa, kaffekopp og bok i morgenlyset" data-i18n-attr="alt:life.alt">
-    <div class="expand__caption wrap">
-      <p>
-        <span data-i18n="life.l1">Mer tid til søndagsfrokosten.</span>
-        <span data-i18n="life.l2">Til en tur i marka.</span>
-        <span data-i18n="life.l3">Til dem du er glad i.</span>
-      </p>
-    </div>
+<!-- Mer tid til livet: de to gutta i stua en vinterdag (helbilde, tekst på veggen til venstre) -->
+<section class="life" aria-label="Mer tid til livet" data-i18n-attr="aria-label:life.aria">
+  <div class="life__copy">
+    <p class="life__lines">
+      <span class="life__line" data-i18n="life.l1">Mer tid til søndagsfrokosten.</span>
+      <span class="life__line" data-i18n="life.l2">Til en tur i marka.</span>
+      <span class="life__line" data-i18n="life.l3">Til dem du er glad i.</span>
+    </p>
+  </div>
+  <div class="life__media" data-life-media>
+    <picture>
+      <source media="(max-width: 899px)" type="image/webp" srcset="assets/img/life-room-tall-720.webp 720w, assets/img/life-room-tall-1060.webp 1060w" sizes="100vw">
+      <img class="life__img lazy" src="assets/img/life-room-1860.webp" srcset="assets/img/life-room-1280.webp 1280w, assets/img/life-room-1860.webp 1860w" sizes="100vw" width="1860" height="845" loading="lazy" decoding="async" alt="Illustrasjon av de to gutta bak Husivo som slapper av i en lun stue med kaffe og en bok, mens snøen faller ute" data-i18n-attr="alt:life.alt">
+    </picture>
   </div>
 </section>
 
@@ -1197,7 +1204,7 @@ input[type="date"].input { min-height: 56px; }
                 <div class="check">
                   <input id="f-consent" name="consent" type="checkbox" aria-describedby="err-consent">
                   <span class="check__box"><svg class="ico"><use href="#i-check"/></svg></span>
-                  <label for="f-consent" style="cursor:pointer"><span data-i18n="f.consent">Jeg samtykker til at <span data-brand>Ordna</span> bruker opplysningene mine for å svare på forespørselen.</span> <button type="button" class="linkish" data-open-privacy data-i18n="f.privacyLink">Les personvernerklæringen</button></label>
+                  <label for="f-consent" style="cursor:pointer"><span data-i18n="f.consent">Jeg samtykker til at <span data-brand>Husivo</span> bruker opplysningene mine for å svare på forespørselen.</span> <button type="button" class="linkish" data-open-privacy data-i18n="f.privacyLink">Les personvernerklæringen</button></label>
                 </div>
                 <p class="err" id="err-consent" data-error-for="consent"></p>
               </div>
@@ -1280,7 +1287,7 @@ input[type="date"].input { min-height: 56px; }
   <div class="wrap">
     <div class="footer__grid">
       <div class="footer__about">
-        <a class="brand" href="#top" style="font-size:2rem;color:var(--paper)"><span data-brand>Ordna</span><i class="brand__dot"></i></a>
+        <a class="brand" href="#top" style="font-size:2rem;color:var(--paper)"><span data-brand>Husivo</span><i class="brand__dot"></i></a>
         <p data-i18n="footer.tag">Hjemmetjenester i Oslo og omegn. Mer tid til livet – vi tar oss av resten.</p>
       </div>
       <nav class="footer__col" data-i18n-attr="aria-label:footer.services" aria-label="Tjenester">
@@ -1300,10 +1307,10 @@ input[type="date"].input { min-height: 56px; }
       </div>
     </div>
 
-    <div class="footer__word" aria-hidden="true"><span data-brand="lower">ordna</span><i></i></div>
+    <div class="footer__word" aria-hidden="true"><span data-brand="lower">husivo</span><i></i></div>
 
     <div class="footer__legal">
-      <span>© <span data-year>2026</span> <span data-brand>Ordna</span><span data-org hidden> · Org.nr. <span data-org-number></span></span></span>
+      <span>© <span data-year>2026</span> <span data-brand>Husivo</span><span data-org hidden> · Org.nr. <span data-org-number></span></span></span>
       <button type="button" data-open-privacy data-i18n="footer.privacy">Personvern</button>
       <span data-i18n="footer.made">Laget med omtanke i Oslo.</span>
     </div>
@@ -1353,7 +1360,7 @@ input[type="date"].input { min-height: 56px; }
    1. KONFIGURASJON – alt som skal tilpasses ligger her
    ========================================================================== */
 const CONFIG = {
-  brand: 'Ordna',                       // Midlertidig navn. Søk også etter «Ordna» i <head> (title, meta, JSON-LD).
+  brand: 'Husivo',                       // Merkenavn. Søk også etter «Husivo» i <head> (title, meta, JSON-LD).
   contact: {
     phone: '+4700000000',               // TODO: ekte nummer i formatet +47XXXXXXXX (brukes i tel:-lenker)
     phoneDisplay: '+47 000 00 000',     // TODO: slik nummeret vises på siden
@@ -1468,13 +1475,13 @@ const I18N = {
     'hero.leadClean': 'Painting, cleaning, furniture assembly, snow removal, gardening and decluttering – all with one local contact.',
     'manifest.label': 'In short',
     'manifest.title': 'Two people.<br> One simple <em>solution.</em>',
-    'manifest.text': 'We’re two cousins from Argentina, living in Oslo. We help you with the practical tasks of everyday life, so you have more time for what really matters.',
-    'manifest.alt': 'Illustration of the two cousins behind Ordna, in green jackets, with their arms around each other',
+    'manifest.text': 'We’re two guys from Argentina, living in Oslo. We help you with the practical tasks of everyday life, so you have more time for what really matters.',
+    'manifest.alt': 'Illustration of the two guys behind Husivo, in green jackets, with their arms around each other',
     'pillar.1.t': 'Free quotes', 'pillar.1.d': 'Always free and with no obligation – tailored to your job.',
     'pillar.2.t': 'One contact', 'pillar.2.d': 'Many tasks, one arrangement. You talk directly to us.',
     'pillar.3.t': 'Local in Oslo', 'pillar.3.d': 'We work in Oslo and the surrounding area, subject to availability.',
     'life.aria': 'More time for life',
-    'life.alt': 'Calm Scandinavian living room on a Sunday morning, with a sofa, a coffee cup and a book in the morning light',
+    'life.alt': 'Illustration of the two guys behind Husivo relaxing in a cosy living room with coffee and a book while the snow falls outside',
     'life.l1': 'More time for Sunday breakfast.', 'life.l2': 'For a walk in the woods.', 'life.l3': 'For the people you love.',
     'services.label': 'Services',
     'services.title': 'What can we <em>help</em> you with?',
@@ -1656,7 +1663,7 @@ function setLang(lang, { silent = false } = {}) {
   root.lang = state.lang === 'en' ? 'en' : 'nb';
   applyTexts();
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
-  store.set('ordna-lang', state.lang);
+  store.set('husivo-lang', state.lang);
   // Oppdater alt som tegnes av skript
   syncSelectionUI();
   Wizard.relocalize();
@@ -2226,7 +2233,7 @@ const Wizard = {
     state.selected.clear(); syncSelectionUI();
     this.tried.clear(); Object.keys(this.fieldFor).forEach(k => this.setError(k, null)); this.setError('services', null);
     this.lastResult = null;
-    store.del('ordna-draft', 'session');
+    store.del('husivo-draft', 'session');
     this.go(1);
   },
   relocalize() {
@@ -2251,7 +2258,7 @@ function getDraft() {
     fields: { desc: W.f.desc.value, address: W.f.address.value, date: W.f.date.value, flex: W.f.flex.checked, name: W.f.name.value, phone: W.f.phone.value, email: W.f.email.value }
   };
 }
-function saveDraft() { store.set('ordna-draft', JSON.stringify(getDraft()), 'session'); }
+function saveDraft() { store.set('husivo-draft', JSON.stringify(getDraft()), 'session'); }
 const saveDraftSoon = debounce(saveDraft, 400);
 function restoreDraft(d) {
   if (!d || typeof d !== 'object') return;
@@ -2315,7 +2322,7 @@ function initHeroVideo() {
     if (visible) play(); else v.pause();
   }).observe(hero);
   if (tall.addEventListener) tall.addEventListener('change', load); else if (tall.addListener) tall.addListener(load);
-  const start = () => setTimeout(load, 250);
+  const start = () => setTimeout(load, ANIM ? 2200 : 400);   // etter inngangsanimasjonen
   if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
 }
 function fitFooterWord() {
@@ -2357,19 +2364,24 @@ const Anim = {
     root.classList.add('anim');
 
     this.hero();
-    this.expand();
-    this.reveals();
-    this.splitHeadings();
-    this.founders();
-    this.buildScrub();
-    this.parallax();
-    this.magnetic();
+    // Resten av siden klargjøres når nettleseren har en ledig stund (eller senest etter 300 ms)
+    const rest = () => {
+      this.life();
+      this.reveals();
+      this.splitHeadings();
+      this.founders();
+      this.buildScrub();
+      this.parallax();
+      this.magnetic();
+      ScrollTrigger.refresh();
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(rest, { timeout: 300 }); else setTimeout(rest, 60);
 
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitFooterWord(); ScrollTrigger.refresh(); });
     addEventListener('load', () => ScrollTrigger.refresh());
   },
 
-  /* Hero: kort intro, innzoomet bilde og myk overgang ut */
+  /* Hero: trinnvis inngang, innzoomet bilde og myk overgang ut */
   hero() {
     const hero = $('.hero'), cam = $('.hero__cam'), title = $('.hero__title'), lead = $('#hero-lead');
     const words = Split.splitWords(title);
@@ -2381,32 +2393,24 @@ const Anim = {
     gsap.set('[data-hero-btn]', { opacity: 0, y: 22, scale: .97 });
     root.classList.remove('anim-pending');
 
-    const firstVisit = root.classList.contains('is-loading');
-    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-
-    if (firstVisit) {
-      const intro = $('.intro'), letters = $('.intro__letters');
-      letters.innerHTML = Array.from(letters.textContent).map(ch => `<span>${esc(ch)}</span>`).join('');
-      tl.to($$('.intro__letters span'), { y: 0, yPercent: 0, duration: .7, stagger: .035 }, .05)
-        .to('.intro__dot', { scale: 1, duration: .45, ease: 'back.out(3)' }, .3)
-        .to('.intro__line i', { scaleX: 1, duration: .7, ease: 'power2.inOut' }, .05)
-        .to(intro, { yPercent: -100, duration: .7, ease: 'expo.inOut' }, .8)
-        .add(() => { root.classList.remove('is-loading'); gsap.set(intro, { clearProps: 'transform' }); store.set('ordna-intro', '1', 'session'); }, 1.5);
-    }
-    // Inngang i trinn: bakgrunn → overlinje → tittel → tekst → knapper
-    const t0 = firstVisit ? .95 : .05;
-    tl.fromTo(cam, { scale: 1.1 }, { scale: 1.02, duration: 3, ease: 'power2.out' }, t0 - .3)
+    // Inngang i trinn: bakgrunn → overlinje → tittel → tekst → knapper.
+    // Starter på neste bilde, så oppstartsarbeidet ikke spiser de første bildene i animasjonen.
+    const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+    const t0 = .05;
+    tl.fromTo(cam, { scale: 1.1 }, { scale: 1.02, duration: 3, ease: 'power2.out' }, 0)
       .to('[data-hero-fade]', { opacity: 1, y: 0, duration: .9 }, t0)
       .to(words, { yPercent: 0, opacity: 1, duration: 1.3, stagger: .06 }, t0 + .1)
       .to(leadWords, { yPercent: 0, opacity: 1, duration: .9, stagger: .016, ease: 'power3.out' }, t0 + .62)
       .to('[data-hero-btn]', { opacity: 1, y: 0, scale: 1, duration: 1.1, stagger: .1 }, t0 + .95)
-      .from('#nav .nav__bar', { y: -20, opacity: 0, duration: .8 }, t0 + .3);
+      .from('#nav .nav__bar', { y: -20, opacity: 0, duration: .8 }, t0 + .3)
+      .add(() => { title.classList.add('is-split-done'); if (lead) lead.classList.add('is-split-done'); }, t0 + 2.2);
+    requestAnimationFrame(() => requestAnimationFrame(() => tl.play()));
 
-    // Rolig «kamera» i bakgrunnen (nesten umerkelig), pauses når hero er ute av bildet
+    // Rolig «kamera» i bakgrunnen: CSS-animasjon (går på kompositoren, ikke hovedtråden),
+    // settes på pause når hero er ute av bildet
     if (MOTION === 'full') {
-      const drift = gsap.to(cam, { scale: 1.06, xPercent: -1.2, duration: 22, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true, delay: 0 });
-      tl.add(() => drift.play(), t0 + 2.7);
-      ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom top', onLeave: () => drift.pause(), onEnterBack: () => drift.play() });
+      tl.add(() => hero.classList.add('is-drifting'), t0 + 2.6);
+      ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom top', onToggle: self => hero.classList.toggle('is-still', !self.isActive) });
     }
 
     // Pekerstyrt dybde (kun mus, kraftige enheter)
@@ -2426,17 +2430,25 @@ const Anim = {
       .to('.hero__scroll', { opacity: 0, ease: 'none', duration: .15 }, 0);
   },
 
-  /* Bilde som vokser til full bredde (skalering i stedet for maske) */
-  expand() {
-    const frame = $('.expand__frame'); if (!frame) return;
-    const narrow = innerWidth < 700;
-    gsap.timeline({ scrollTrigger: { trigger: frame, start: 'top 95%', end: 'top 15%', scrub: .4 } })
-      .fromTo(frame, { scale: narrow ? .9 : .78 }, { scale: 1, ease: 'none' }, 0)
-      .fromTo($('img', frame), { scale: 1.18 }, { scale: 1, ease: 'none' }, 0);
-    gsap.fromTo($$('.expand__caption span', frame), { yPercent: 60, opacity: 0 }, {
-      yPercent: 0, opacity: 1, stagger: .15, duration: .9, ease: 'expo.out',
-      scrollTrigger: { trigger: frame, start: 'top 40%', once: true }
+  /* Mer tid til livet: rolig filmzoom, svak parallakse og setningene kommer én etter én */
+  life() {
+    const sec = $('.life'); if (!sec) return;
+    const img = $('.life__img', sec), media = $('[data-life-media]', sec), lines = $$('.life__line', sec);
+    const wide = matchMedia('(min-width: 900px)').matches;
+
+    gsap.set(lines, { opacity: 0, y: 26 });
+    ScrollTrigger.create({
+      trigger: wide ? sec : $('.life__copy', sec), start: wide ? 'top 62%' : 'top 82%', once: true,
+      onEnter: () => gsap.to(lines, { opacity: 1, y: 0, duration: 1.2, stagger: .32, ease: 'expo.out', clearProps: 'transform' })
     });
+
+    if (wide) {
+      // Bildet ligger litt forstørret (1,06) med origo i høyre kant, så gutta til høyre alltid er hele
+      gsap.fromTo(img, { scale: 1.14 }, { scale: 1.06, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 15%', scrub: .6 } });
+      if (MOTION === 'full') gsap.fromTo(media, { yPercent: -2.5 }, { yPercent: 2.5, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+    } else {
+      gsap.fromTo(img, { scale: 1.1 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: media, start: 'top bottom', end: 'center 55%', scrub: .6 } });
+    }
   },
 
   /* Lett inntoning ved scroll */
@@ -2478,9 +2490,10 @@ const Anim = {
         trigger: el, start: soft ? 'top 88%' : 'top 92%', once: true,
         onEnter: () => {
           el.dataset.revealed = '1';
+          const done = () => el.classList.add('is-split-done');
           gsap.to($$('.w__i', el), soft
-            ? { yPercent: 0, opacity: 1, duration: .8, stagger: .014, ease: 'power3.out', delay: .2 }
-            : { yPercent: 0, duration: .9, stagger: .04, ease: 'expo.out' });
+            ? { yPercent: 0, opacity: 1, duration: .8, stagger: .014, ease: 'power3.out', delay: .2, onComplete: done }
+            : { yPercent: 0, duration: .9, stagger: .04, ease: 'expo.out', onComplete: done });
         }
       });
     });
@@ -2552,15 +2565,15 @@ function boot() {
 
   // Språk: ?lang=en, lagret valg eller norsk
   const qp = new URLSearchParams(location.search).get('lang');
-  const startLang = qp === 'en' || qp === 'no' ? qp : (store.get('ordna-lang') || 'no');
+  const startLang = qp === 'en' || qp === 'no' ? qp : (store.get('husivo-lang') || 'no');
 
   // Gjenopprett utkast (økt) – og ev. tilstand fra forhåndsvisningsverten
-  let draft = null; try { draft = JSON.parse(store.get('ordna-draft', 'session') || 'null'); } catch (e) {}
+  let draft = null; try { draft = JSON.parse(store.get('husivo-draft', 'session') || 'null'); } catch (e) {}
   restoreDraft(draft);
   setLang(startLang, { silent: true });
 
   if (ANIM) Anim.init();
-  else root.classList.remove('anim-pending', 'is-loading');
+  else root.classList.remove('anim-pending');
 
   fitFooterWord();
   addEventListener('resize', debounce(fitFooterWord, 200));
@@ -2578,7 +2591,7 @@ try { boot(); }
 catch (err) {
   // Sikkerhetsnett: vis alltid innholdet
   console.error(err);
-  root.classList.remove('anim-pending', 'is-loading');
+  root.classList.remove('anim-pending');
 }
 })();
 </script>

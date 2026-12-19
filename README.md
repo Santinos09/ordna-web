@@ -19,8 +19,8 @@ Todo lo configurable está en el bloque `CONFIG` al inicio del último `<script>
 | Campo | Para qué |
 | --- | --- |
 | `brand` | Nombre de la marca (también buscar «Husivo» en `<head>`: title, meta, JSON-LD, y la palabra grande del pie) |
-| `contact.phone` / `phoneDisplay` / `email` | Teléfono y email (hoy son de relleno) |
-| `form.endpoint` | URL que recibe el formulario (p. ej. Formspree). Vacío = no se envía nada y se ofrece un email ya redactado |
+| `contact.phone` / `phoneDisplay` / `email` | Teléfono (+47 969 61 926, para llamadas y SMS) y email (husivono@gmail.com). Se usan en todos los enlaces de la página |
+| `form.endpoint` | URL que recibe el formulario. Hoy: FormSubmit hacia husivono@gmail.com. Vacío = no se envía nada y se ofrece un email ya redactado |
 | `features.cleaning` | Rengjøring (limpieza). Hoy está en `'hidden'`: no se muestra en ninguna parte. `'active'` la habilita para pedidos y la suma al texto de la portada; `'soon'` la muestra como «Kommer snart» |
 | `heroVideo.wide` / `heroVideo.tall` | Video de la portada (horizontal y vertical para móviles). Vacío = solo la foto fija |
 | `company.orgNumber` | Número de organización (aparece en el pie si se completa) |
@@ -42,15 +42,21 @@ Textos: el noruego está directamente en el HTML (`data-i18n="clave"`); el ingl�
 - `assets/img/life-room-1280.webp` y `-1860.webp`: la ilustración completa (escritorio).
 - `assets/img/life-room-tall-720.webp` y `-1060.webp`: recorte con los dos personajes, para móviles y tablets en vertical.
 
+## Formulario (FormSubmit)
+
+- Las consultas llegan a husivono@gmail.com a través de [FormSubmit](https://formsubmit.co), sin cuenta ni servidor propio.
+- **Activación (una sola vez):** con la web ya publicada, enviar una consulta de prueba desde el formulario. FormSubmit manda a husivono@gmail.com un email con el botón «Activate Form»; hasta hacer clic ahí no llega ninguna consulta y el visitante ve un aviso con el email como alternativa.
+- Opcional: FormSubmit ofrece un alias aleatorio para no mostrar el email en el código; si lo usan, reemplazar la dirección en `form.endpoint` por ese alias.
+- Las fotos adjuntas se intentan enviar con la consulta; si el servicio las rechaza, la consulta llega igual sin fotos y se le pide al cliente que las mande por SMS o email.
+
 ## Publicar
 
 La web está conectada a Cloudflare Pages: cada push a `main` se publica solo. Configuración recomendada: preset `None`, build command `exit 0`, output directory `/`.
 
 ## Pendiente antes del lanzamiento
 
-- Teléfono y email reales.
-- Endpoint del formulario.
-- Revisar el texto de privacidad (es un borrador).
+- Activar FormSubmit (ver arriba) y probar que llegan las consultas, también con fotos.
+- Revisar el texto de privacidad (es un borrador; ya menciona que el formulario pasa por FormSubmit).
 - Cambiar las URLs de Open Graph a absolutas con el dominio definitivo.
 - Considerar alojar las fuentes localmente (GDPR).
 - Limpieza: activar solo con la aprobación de Arbeidstilsynet (Renholdsregisteret).

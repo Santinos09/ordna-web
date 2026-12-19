@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231C3B2E'/%3E%3Ccircle cx='27' cy='34' r='12' fill='none' stroke='%23F4F0E8' stroke-width='6'/%3E%3Ccircle cx='46' cy='44' r='4.5' fill='%23C9D79B'/%3E%3C/svg%3E">
 
-<!-- Strukturerte data (lokal SEO). Legg til telefon/adresse når de er klare. -->
+<!-- Strukturerte data (lokal SEO). Legg til adresse når den er klar. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,6 +37,8 @@
   "name": "Husivo",
   "description": "Hjemmetjenester i Oslo og omegn: maling innendørs, møbelmontering, snømåking, hagearbeid, rydding og småjobber.",
   "image": "assets/img/og.jpg",
+  "telephone": "+4796961926",
+  "email": "husivono@gmail.com",
   "areaServed": [{ "@type": "City", "name": "Oslo" }],
   "knowsLanguage": ["nb", "en", "es"],
   "hasOfferCatalog": {
@@ -365,10 +367,13 @@ h1 em, h2 em, h3 em, .final__title em {
   .pillar, .pillar + .pillar { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); }
 }
 
+/* Felle for spam-roboter (usynlig) */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
 /* 08 ── Mer tid til livet (helbilde) ─────────────────────────────────── */
 /* Bildet vises i sitt eget format (2,2 : 1) over hele bredden, så ingen av gutta kuttes.
    Teksten står på den ledige veggen til venstre og skalerer med bildet. Mørk tekst: kontrast ≈ 8 : 1 mot veggen. */
-.life { --wall: #dcb08f; position: relative; overflow: hidden; background: var(--wall); color: var(--char); }
+.life { --wall: #dcb08f; position: relative; overflow: hidden; background: var(--paper); color: var(--char); }
 .life__media { position: absolute; inset: 0; }
 .life__media picture { display: block; width: 100%; height: 100%; }
 .life__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 88% 42%; transform-origin: 100% 50%; }
@@ -379,15 +384,16 @@ h1 em, h2 em, h3 em, .final__title em {
 .life__line:nth-child(2) { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--forest); }
 .life__line:nth-child(3) { color: color-mix(in srgb, var(--char) 74%, transparent); }
 @media (min-width: 900px) {
-  .life { height: clamp(420px, calc(100vw * 845 / 1860), 100svh); }
+  .life { height: clamp(420px, calc(100vw * 845 / 1860), 100svh); background: var(--wall); }
   .life__copy { position: absolute; top: 8.5%; left: var(--gutter); width: 29vw; }   /* samme venstrekant som resten av siden */
   .life__lines { font-size: max(1.5rem, 2.5vw); }
 }
-/* Mobil og nettbrett på høykant: teksten får sin egen flate, bildet beskjæres rundt de to gutta */
+/* Mobil og nettbrett på høykant: bildet (beskåret rundt de to gutta) over hele bredden, teksten under på sidens lyse bakgrunn */
 @media (max-width: 899px) {
-  .life__copy { padding: clamp(52px, 13vw, 88px) var(--gutter) clamp(30px, 8vw, 48px); }
+  .life { display: flex; flex-direction: column; }
+  .life__media { order: -1; position: relative; inset: auto; aspect-ratio: 1060 / 845; }
+  .life__copy { padding: clamp(32px, 9vw, 52px) var(--gutter) clamp(56px, 15vw, 96px); }
   .life__lines { font-size: clamp(1.9rem, 8.6vw, 3.4rem); max-width: 15ch; }
-  .life__media { position: relative; inset: auto; aspect-ratio: 1060 / 845; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%); mask-image: linear-gradient(180deg, transparent 0, #000 7%); }
   .life__img { object-position: 50% 50%; transform-origin: 55% 60%; }
 }
 
@@ -850,7 +856,7 @@ input[type="date"].input { min-height: 56px; }
         <button type="button" data-lang="no" aria-pressed="true" lang="nb"><span>NO</span></button>
         <button type="button" data-lang="en" aria-pressed="false" lang="en"><span>EN</span></button>
       </div>
-      <span class="nav__call-wrap"><a class="nav__call" href="tel:+4700000000" data-contact="tel" data-i18n-attr="aria-label:nav.call" aria-label="Ring oss"><svg class="ico"><use href="#i-phone"/></svg></a></span>
+      <span class="nav__call-wrap"><a class="nav__call" href="tel:+4796961926" data-contact="tel" data-i18n-attr="aria-label:nav.call" aria-label="Ring oss"><svg class="ico"><use href="#i-phone"/></svg></a></span>
       <a class="btn btn--primary btn--sm nav__quote magnetic" href="#tilbud"><span class="btn__txt"><span class="btn__label" data-i18n="cta.quote">Gratis tilbud</span></span></a>
     </div>
     <div class="nav__progress" aria-hidden="true"><i></i></div>
@@ -1116,14 +1122,16 @@ input[type="date"].input { min-height: 56px; }
       <div class="quote__direct">
         <p data-i18n="quote.direct">Foretrekker du å snakke med oss direkte?</p>
         <div class="row">
-          <a class="contact-pill" href="tel:+4700000000" data-contact="tel"><svg class="ico"><use href="#i-phone"/></svg><span data-contact-text="phone">+47 000 00 000</span></a>
-          <a class="contact-pill" href="mailto:kontakt@example.com" data-contact="mail"><svg class="ico"><use href="#i-mail"/></svg><span data-contact-text="email">kontakt@example.com</span></a>
+          <a class="contact-pill" href="tel:+4796961926" data-contact="tel"><svg class="ico"><use href="#i-phone"/></svg><span data-contact-text="phone">+47 969 61 926</span></a>
+          <a class="contact-pill" href="sms:+4796961926" data-contact="sms"><svg class="ico"><use href="#i-chat"/></svg><span data-i18n="contact.sms">Send SMS</span></a>
+          <a class="contact-pill" href="mailto:husivono@gmail.com" data-contact="mail"><svg class="ico"><use href="#i-mail"/></svg><span data-contact-text="email">husivono@gmail.com</span></a>
         </div>
       </div>
     </div>
 
     <div class="quote__panel">
       <form id="quote-form" novalidate>
+        <input class="hp" type="text" name="_honey" id="f-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="wz__progress" aria-hidden="true">
           <div class="wz__seg is-current"><i></i><span data-i18n="wz.s1">Tjenester</span></div>
           <div class="wz__seg"><i></i><span data-i18n="wz.s2">Kontakt</span></div>
@@ -1157,7 +1165,7 @@ input[type="date"].input { min-height: 56px; }
               </div>
               <div class="field">
                 <label for="f-phone"><span data-i18n="f.phone">Telefon</span></label>
-                <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" aria-describedby="err-phone" placeholder="+47 000 00 000">
+                <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" aria-describedby="err-phone" placeholder="+47 969 61 926">
                 <p class="err" id="err-phone" data-error-for="phone"></p>
               </div>
               <div class="field">
@@ -1249,7 +1257,7 @@ input[type="date"].input { min-height: 56px; }
       <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-4" id="qa-4-q"><span data-i18n="faq.4.q">Hvilke områder dekker dere?</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
         <div class="qa__a" id="qa-4" role="region" aria-labelledby="qa-4-q"><div><p data-i18n="faq.4.a">Vi jobber i Oslo og omegn, etter tilgjengelighet. Er du usikker på om vi kommer til deg, er det bare å spørre.</p></div></div></div>
       <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-5" id="qa-5-q"><span data-i18n="faq.5.q">Hvordan kontakter jeg dere?</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
-        <div class="qa__a" id="qa-5" role="region" aria-labelledby="qa-5-q"><div><p data-i18n="faq.5.a">Enklest via skjemaet på denne siden. Du kan også ringe oss på <span data-contact-text="phone">+47 000 00 000</span> eller sende e-post til <span data-contact-text="email">kontakt@example.com</span>.</p></div></div></div>
+        <div class="qa__a" id="qa-5" role="region" aria-labelledby="qa-5-q"><div><p data-i18n="faq.5.a">Enklest via skjemaet på denne siden. Du kan også ringe eller sende SMS til <span data-contact-text="phone">+47 969 61 926</span>, eller sende e-post til <span data-contact-text="email">husivono@gmail.com</span>.</p></div></div></div>
       <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-6" id="qa-6-q"><span data-i18n="faq.6.q">Hvor lang tid i forveien bør jeg bestille?</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
         <div class="qa__a" id="qa-6" role="region" aria-labelledby="qa-6-q"><div><p data-i18n="faq.6.a">Jo før, jo bedre – særlig i travle perioder, som etter kraftig snøfall og når hagesesongen starter. Send en forespørsel, så finner vi et tidspunkt som passer.</p></div></div></div>
       <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-7" id="qa-7-q"><span data-i18n="faq.7.q">Kan jeg sende bilder av jobben?</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
@@ -1273,7 +1281,7 @@ input[type="date"].input { min-height: 56px; }
     <p data-reveal data-i18n="final.text">Fortell oss hva du trenger, så kommer vi tilbake med et gratis tilbud.</p>
     <div class="final__ctas" data-reveal>
       <a class="btn btn--lichen btn--lg magnetic" href="#tilbud"><span class="btn__txt"><span class="btn__label" data-i18n="cta.quoteLong">Få gratis tilbud</span></span><svg class="ico ico--arrow"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn--glass btn--lg" href="tel:+4700000000" data-contact="tel"><svg class="ico"><use href="#i-phone"/></svg><span class="btn__txt"><span class="btn__label" data-i18n="cta.call">Ring oss</span></span></a>
+      <a class="btn btn--glass btn--lg" href="tel:+4796961926" data-contact="tel"><svg class="ico"><use href="#i-phone"/></svg><span class="btn__txt"><span class="btn__label" data-i18n="cta.call">Ring oss</span></span></a>
     </div>
   </div>
 </section>
@@ -1300,8 +1308,9 @@ input[type="date"].input { min-height: 56px; }
       </nav>
       <div class="footer__col">
         <h4 data-i18n="footer.contact">Kontakt</h4>
-        <a href="tel:+4700000000" data-contact="tel"><span data-contact-text="phone">+47 000 00 000</span></a>
-        <a href="mailto:kontakt@example.com" data-contact="mail"><span data-contact-text="email">kontakt@example.com</span></a>
+        <a href="tel:+4796961926" data-contact="tel"><span data-contact-text="phone">+47 969 61 926</span></a>
+        <a href="sms:+4796961926" data-contact="sms" data-i18n="contact.sms">Send SMS</a>
+        <a href="mailto:husivono@gmail.com" data-contact="mail"><span data-contact-text="email">husivono@gmail.com</span></a>
         <a href="#tilbud" data-i18n="cta.quoteLong">Få gratis tilbud</a>
         <a href="#sporsmal" data-i18n="nav.faq">Spørsmål</a>
       </div>
@@ -1319,7 +1328,7 @@ input[type="date"].input { min-height: 56px; }
 
 <!-- Mobil: fast CTA nederst -->
 <div class="mbar" id="mbar">
-  <a class="mbar__call" href="tel:+4700000000" data-contact="tel" data-i18n-attr="aria-label:nav.call" aria-label="Ring oss"><svg class="ico"><use href="#i-phone"/></svg></a>
+  <a class="mbar__call" href="tel:+4796961926" data-contact="tel" data-i18n-attr="aria-label:nav.call" aria-label="Ring oss"><svg class="ico"><use href="#i-phone"/></svg></a>
   <a class="mbar__cta" href="#tilbud"><span data-i18n="cta.quoteLong">Få gratis tilbud</span><span class="count" data-count data-n="0"></span><svg class="ico"><use href="#i-arrow"/></svg></a>
 </div>
 
@@ -1339,9 +1348,9 @@ input[type="date"].input { min-height: 56px; }
     <!-- UTKAST – bør gjennomgås før lansering (GDPR / personopplysningsloven). -->
     <p data-i18n="privacy.p1">Når du sender en forespørsel, bruker vi opplysningene du oppgir – navn, telefon, e-post, adresse eller område, beskrivelse og eventuelle bilder – kun for å svare deg og lage et tilbud.</p>
     <h3 data-i18n="privacy.h2">Deling og lagring</h3>
-    <p data-i18n="privacy.p2">Vi selger eller deler ikke opplysningene dine med andre for markedsføring. Vi sletter dem når de ikke lenger trengs for å besvare forespørselen eller utføre jobben.</p>
+    <p data-i18n="privacy.p2">Skjemaet sendes til e-posten vår gjennom tjenesten FormSubmit (formsubmit.co). Vi selger eller deler ikke opplysningene dine med andre for markedsføring. Vi sletter dem når de ikke lenger trengs for å besvare forespørselen eller utføre jobben.</p>
     <h3 data-i18n="privacy.h3">Dine rettigheter</h3>
-    <p data-i18n="privacy.p3">Du kan når som helst be om innsyn, retting eller sletting ved å kontakte oss på <span data-contact-text="email">kontakt@example.com</span>.</p>
+    <p data-i18n="privacy.p3">Du kan når som helst be om innsyn, retting eller sletting ved å kontakte oss på <span data-contact-text="email">husivono@gmail.com</span>.</p>
     <h3 data-i18n="privacy.h4">Informasjonskapsler</h3>
     <p data-i18n="privacy.p4">Denne siden bruker ingen sporingscookies. Språkvalget ditt og et utkast av skjemaet lagres kun lokalt i nettleseren din.</p>
   </div>
@@ -1362,14 +1371,15 @@ input[type="date"].input { min-height: 56px; }
 const CONFIG = {
   brand: 'Husivo',                       // Merkenavn. Søk også etter «Husivo» i <head> (title, meta, JSON-LD).
   contact: {
-    phone: '+4700000000',               // TODO: ekte nummer i formatet +47XXXXXXXX (brukes i tel:-lenker)
-    phoneDisplay: '+47 000 00 000',     // TODO: slik nummeret vises på siden
-    email: 'kontakt@example.com'        // TODO: ekte e-postadresse
+    phone: '+4796961926',                 // brukes i tel:- og sms:-lenker
+    phoneDisplay: '+47 969 61 926',     // slik nummeret vises på siden
+    email: 'husivono@gmail.com'          // kontakt-e-post (skjemaet sendes også hit)
   },
   form: {
-    // Når endpoint er tomt sendes ingenting: den besøkende får en ferdig skrevet e-post i stedet.
-    // Sett f.eks. en Formspree-/Basin-/egen API-URL som tar imot multipart/form-data (POST).
-    endpoint: '',
+    // Forespørsler sendes til e-posten via FormSubmit (ingen konto nødvendig).
+    // Første innsending utløser en aktiverings-e-post til adressen: klikk «Activate Form» én gang.
+    // Tom streng = ingenting sendes; den besøkende får en ferdig skrevet e-post i stedet.
+    endpoint: 'https://formsubmit.co/ajax/husivono@gmail.com',
     maxFiles: 6,
     maxFileMB: 10
   },
@@ -1438,7 +1448,9 @@ const I18N = {
     'res.off.copied': 'Kopiert!',
     'res.off.copyFail': 'Kunne ikke kopiere automatisk – merk teksten under og kopier den.',
     'res.off.photos': 'Husk å legge ved bildene manuelt i e-posten.',
-    'res.off.call': 'Du kan også ringe oss på {phone} eller skrive til {email}.',
+    'res.off.call': 'Du kan også ringe eller sende SMS til {phone}, eller skrive til {email}.',
+    'res.ok.noPhotos': 'Bildene kom dessverre ikke med. Send dem gjerne på SMS til {phone} eller e-post til {email}.',
+    'contact.sms': 'Send SMS',
     'res.off.show': 'Vis teksten',
     'res.ok.title': 'Takk! Forespørselen er sendt.',
     'res.ok.text': 'Vi går gjennom den og kontakter deg med et gratis tilbud.',
@@ -1532,7 +1544,7 @@ const I18N = {
     'faq.2.q': 'Can I request several services at once?', 'faq.2.a': 'Absolutely. Choose as many services as you like in the form and you’ll get one combined quote.',
     'faq.3.q': 'Do I need to provide the materials?', 'faq.3.a': 'It depends on the job. You can buy the materials yourself, or we can agree that we bring what’s needed. We’ll sort this out together before the quote is final.',
     'faq.4.q': 'Which areas do you cover?', 'faq.4.a': 'We work in Oslo and the surrounding area, subject to availability. Not sure if we cover your address? Just ask.',
-    'faq.5.q': 'How can I contact you?', 'faq.5.a': 'The easiest way is the form on this page. You can also call us on {phone} or email {email}.',
+    'faq.5.q': 'How can I contact you?', 'faq.5.a': 'The easiest way is the form on this page. You can also call or text us on {phone}, or email {email}.',
     'faq.6.q': 'How far in advance should I book?', 'faq.6.a': 'The sooner the better – especially in busy periods, like after heavy snowfall and when garden season starts. Send a request and we’ll find a time that suits you.',
     'faq.7.q': 'Can I send photos of the job?', 'faq.7.a': 'Yes, please! You can upload photos directly in the form. Photos help us understand the task and give a more accurate quote.',
     'faq.8.q': 'Are there jobs you don’t do?', 'faq.8.a': 'Yes. We don’t do work that requires authorisation or a trade certificate, such as electrical work, gas installation or plumbing.',
@@ -1546,7 +1558,7 @@ const I18N = {
     'privacy.title': 'Privacy',
     'privacy.p1': 'When you send a request, we use the details you provide – name, phone, email, address or area, description and any photos – only to reply to you and prepare a quote.',
     'privacy.h2': 'Sharing and storage',
-    'privacy.p2': 'We do not sell your details or share them with others for marketing. We delete them when they are no longer needed to answer your request or carry out the job.',
+    'privacy.p2': 'The form is delivered to our email through the FormSubmit service (formsubmit.co). We do not sell your details or share them with others for marketing. We delete them when they are no longer needed to answer your request or carry out the job.',
     'privacy.h3': 'Your rights',
     'privacy.p3': 'You can request access, correction or deletion at any time by contacting us at {email}.',
     'privacy.h4': 'Cookies',
@@ -1570,7 +1582,9 @@ const I18N = {
     'res.off.mail': 'Open email', 'res.off.copy': 'Copy the text', 'res.off.copied': 'Copied!',
     'res.off.copyFail': 'Couldn’t copy automatically – select the text below and copy it.',
     'res.off.photos': 'Remember to attach your photos to the email manually.',
-    'res.off.call': 'You can also call us on {phone} or write to {email}.',
+    'res.off.call': 'You can also call or text us on {phone}, or write to {email}.',
+    'res.ok.noPhotos': 'Unfortunately the photos didn’t come through. Feel free to text them to {phone} or email them to {email}.',
+    'contact.sms': 'Send a text',
     'res.off.show': 'Show the text',
     'res.ok.title': 'Thank you! Your request has been sent.',
     'res.ok.text': 'We’ll review it and get in touch with a free quote.',
@@ -1692,6 +1706,7 @@ function fillBrand() {
 function fillContacts() {
   $$('[data-contact="tel"]').forEach(a => a.setAttribute('href', 'tel:' + CONFIG.contact.phone));
   $$('[data-contact="mail"]').forEach(a => a.setAttribute('href', 'mailto:' + CONFIG.contact.email));
+  $$('[data-contact="sms"]').forEach(a => a.setAttribute('href', 'sms:' + CONFIG.contact.phone));
   $$('[data-contact-text="phone"]').forEach(s => { s.textContent = CONFIG.contact.phoneDisplay; });
   $$('[data-contact-text="email"]').forEach(s => { s.textContent = CONFIG.contact.email; });
 }
@@ -1912,6 +1927,7 @@ const Wizard = {
     this.form = $('#quote-form');
     if (!this.form) return;
     this.f = {
+      honey: $('#f-honey'),
       desc: $('#f-desc'), address: $('#f-address'), date: $('#f-date'), flex: $('#f-flex'),
       name: $('#f-name'), phone: $('#f-phone'), email: $('#f-email'), consent: $('#f-consent'), photos: $('#f-photos')
     };
@@ -2161,13 +2177,21 @@ const Wizard = {
     const btn = $('[data-wz-submit]', this.form), lbl = $('.btn__label', btn);
     btn.disabled = true; lbl.textContent = t('wz.sending');
     try {
-      const fd = new FormData();
-      Object.entries(d).forEach(([k, v]) => fd.append(k, Array.isArray(v) ? v.map(svcName).join(', ') : String(v)));
-      fd.append('message', this.buildText(d));
-      this.files.forEach(f => fd.append('photos', f, f.name));
-      const res = await fetch(CONFIG.form.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      this.showResult('ok', d);
+      const fields = this.payload(d);
+      // Med bilder prøver vi først som vedlegg (multipart). Tar tjenesten ikke imot dem,
+      // sendes teksten alene, og den besøkende får beskjed om å sende bildene på annen måte.
+      let r, photosDropped = false;
+      if (this.files.length) {
+        r = await this.post(fields, true).catch(() => ({ ok: false }));
+        if (!r.ok && !r.activation) {
+          r = await this.post({ ...fields, 'Antall bilder': fields['Antall bilder'] + ' (kom ikke med – be kunden sende dem)' }, false);
+          photosDropped = r.ok;
+        }
+      } else {
+        r = await this.post(fields, false);
+      }
+      if (!r.ok) throw new Error(r.message || ('HTTP ' + r.status));
+      this.showResult('ok', d, { photosDropped });   // kun når tjenesten bekrefter mottak
     } catch (err) {
       console.error('[skjema] innsending feilet:', err);
       this.showResult('error', d);
@@ -2175,14 +2199,52 @@ const Wizard = {
       btn.disabled = false; lbl.textContent = t('wz.submit');
     }
   },
-  showResult(kind, d) {
-    this.lastResult = { kind, d };
+  /* Feltene slik de kommer fram i e-posten (norske etiketter) + FormSubmit-innstillinger */
+  payload(d) {
+    const svc = d.services.map(id => (I18N.no['svc.' + id + '.name'] || svcName(id))).join(', ');
+    const p = {
+      _subject: `Ny forespørsel (${CONFIG.brand}): ${svc} – ${d.name}`,
+      _template: 'table',
+      _captcha: 'false',
+      _honey: this.f.honey ? this.f.honey.value : '',
+      'Navn': d.name,
+      'Telefon': d.phone,
+      'E-post': d.email || '–',
+      'Adresse / område': d.address,
+      'Tjenester': svc,
+      'Beskrivelse': d.description || '–',
+      'Ønsket dato': d.date ? this.fmtDate(d.date) + (d.flexible ? ' (fleksibel)' : '') : (d.flexible ? 'Fleksibel' : '–'),
+      'Antall bilder': String(d.photos),
+      'Språk på siden': d.language === 'en' ? 'Engelsk' : 'Norsk'
+    };
+    if (d.email) p._replyto = d.email;
+    return p;
+  },
+  async post(fields, withFiles) {
+    const headers = { Accept: 'application/json' };
+    let body;
+    if (withFiles) {
+      body = new FormData();
+      Object.entries(fields).forEach(([k, v]) => body.append(k, v));
+      this.files.forEach(f => body.append('attachment', f, f.name));
+    } else {
+      headers['Content-Type'] = 'application/json';
+      body = JSON.stringify(fields);
+    }
+    const res = await fetch(CONFIG.form.endpoint, { method: 'POST', headers, body });
+    let json = null; try { json = await res.json(); } catch (e) {}
+    const refused = json && (json.success === false || json.success === 'false');
+    const message = json && json.message ? String(json.message) : '';
+    return { ok: res.ok && !refused, status: res.status, message, activation: /activat/i.test(message) };
+  },
+  showResult(kind, d, extra = {}) {
+    this.lastResult = { kind, d, extra };
     this.renderResult();
     this.go('result');
   },
   renderResult() {
     if (!this.lastResult) return;
-    const { kind, d } = this.lastResult;
+    const { kind, d, extra = {} } = this.lastResult;
     const r = $('#result');
     const text = this.buildText(d);
     const mailto = 'mailto:' + CONFIG.contact.email + '?subject=' + encodeURIComponent(t('mail.subject', { services: d.services.map(svcName).join(', ') })) + '&body=' + encodeURIComponent(text);
@@ -2190,6 +2252,7 @@ const Wizard = {
     if (kind === 'ok') {
       r.className = 'result';
       r.innerHTML = `${ico('i-check')}<h3 tabindex="-1">${esc(t('res.ok.title'))}</h3><p>${esc(t('res.ok.text'))}</p>` +
+        (extra.photosDropped ? `<p class="result__note">${esc(t('res.ok.noPhotos'))}</p>` : '') +
         `<div class="result__actions"><button type="button" class="btn btn--ghost" data-res="new"><span class="btn__txt"><span class="btn__label">${esc(t('res.ok.new'))}</span></span></button></div>`;
     } else {
       const off = kind === 'offline';

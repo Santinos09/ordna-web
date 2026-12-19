@@ -1348,7 +1348,7 @@ input[type="date"].input { min-height: 56px; }
     <!-- UTKAST – bør gjennomgås før lansering (GDPR / personopplysningsloven). -->
     <p data-i18n="privacy.p1">Når du sender en forespørsel, bruker vi opplysningene du oppgir – navn, telefon, e-post, adresse eller område, beskrivelse og eventuelle bilder – kun for å svare deg og lage et tilbud.</p>
     <h3 data-i18n="privacy.h2">Deling og lagring</h3>
-    <p data-i18n="privacy.p2">Skjemaet sendes til e-posten vår gjennom tjenesten FormSubmit (formsubmit.co). Vi selger eller deler ikke opplysningene dine med andre for markedsføring. Vi sletter dem når de ikke lenger trengs for å besvare forespørselen eller utføre jobben.</p>
+    <p data-i18n="privacy.p2">Skjemaet sendes rett til e-posten vår gjennom vår egen Google-konto (Gmail). Vi selger eller deler ikke opplysningene dine med andre for markedsføring. Vi sletter dem når de ikke lenger trengs for å besvare forespørselen eller utføre jobben.</p>
     <h3 data-i18n="privacy.h3">Dine rettigheter</h3>
     <p data-i18n="privacy.p3">Du kan når som helst be om innsyn, retting eller sletting ved å kontakte oss på <span data-contact-text="email">husivono@gmail.com</span>.</p>
     <h3 data-i18n="privacy.h4">Informasjonskapsler</h3>
@@ -1376,10 +1376,11 @@ const CONFIG = {
     email: 'husivono@gmail.com'          // kontakt-e-post (skjemaet sendes også hit)
   },
   form: {
-    // Forespørsler sendes til e-posten via FormSubmit (ingen konto nødvendig).
-    // Første innsending utløser en aktiverings-e-post til adressen: klikk «Activate Form» én gang.
+    // Forespørsler sendes til husivono@gmail.com gjennom et Google Apps Script i den kontoen
+    // (koden ligger i formulario-google/Codigo.gs, se README). Lim inn nettapp-adressen her (slutter på /exec).
     // Tom streng = ingenting sendes; den besøkende får en ferdig skrevet e-post i stedet.
-    endpoint: 'https://formsubmit.co/ajax/husivono@gmail.com',
+    endpoint: '',
+    timeoutSec: 25,          // gir opp etter så mange sekunder (45 med bilder), så skjemaet aldri henger
     maxFiles: 6,
     maxFileMB: 10
   },
@@ -1558,7 +1559,7 @@ const I18N = {
     'privacy.title': 'Privacy',
     'privacy.p1': 'When you send a request, we use the details you provide – name, phone, email, address or area, description and any photos – only to reply to you and prepare a quote.',
     'privacy.h2': 'Sharing and storage',
-    'privacy.p2': 'The form is delivered to our email through the FormSubmit service (formsubmit.co). We do not sell your details or share them with others for marketing. We delete them when they are no longer needed to answer your request or carry out the job.',
+    'privacy.p2': 'The form is delivered straight to our email through our own Google account (Gmail). We do not sell your details or share them with others for marketing. We delete them when they are no longer needed to answer your request or carry out the job.',
     'privacy.h3': 'Your rights',
     'privacy.p3': 'You can request access, correction or deletion at any time by contacting us at {email}.',
     'privacy.h4': 'Cookies',
@@ -1921,6 +1922,29 @@ function initLinks() {
 /* ==========================================================================
    8. TILBUDSVEIVISER (flertrinns skjema med validering)
    ========================================================================== */
+/* Bilder til e-post: krymper til JPEG (maks 1600 px, ~200–600 kB) og gjør dem om til base64.
+   Kan ikke nettleseren lese bildet (f.eks. HEIC i noen nettlesere), sendes originalen hvis den er under 4 MB. */
+function encodeImages(files, max = 1600, quality = .82) {
+  const asDataURL = blob => new Promise((ok, fail) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = fail; r.readAsDataURL(blob); });
+  const b64 = url => url.slice(url.indexOf(',') + 1);
+  const shrink = file => new Promise((ok, fail) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ok({ name: file.name.replace(/\.[^.]+$/, '') + '.jpg', type: 'image/jpeg', data: b64(c.toDataURL('image/jpeg', quality)) });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); fail(new Error('decode')); };
+    img.src = url;
+  });
+  return Promise.all(files.map(f => shrink(f).catch(async () =>
+    f.size < 4 * 1024 * 1024 ? { name: f.name, type: f.type || 'image/jpeg', data: b64(await asDataURL(f)) } : null
+  ))).then(list => list.filter(Boolean));
+}
+
 const Wizard = {
   step: 1, files: [], tried: new Set(), lastResult: null, busy: false,
   init() {
@@ -2177,18 +2201,20 @@ const Wizard = {
     const btn = $('[data-wz-submit]', this.form), lbl = $('.btn__label', btn);
     btn.disabled = true; lbl.textContent = t('wz.sending');
     try {
-      const fields = this.payload(d);
-      // Med bilder prøver vi først som vedlegg (multipart). Tar tjenesten ikke imot dem,
+      const data = this.payload(d);
+      // Bildene krympes til JPEG (maks 1600 px) og sendes med. Kommer de ikke fram,
       // sendes teksten alene, og den besøkende får beskjed om å sende bildene på annen måte.
       let r, photosDropped = false;
       if (this.files.length) {
-        r = await this.post(fields, true).catch(() => ({ ok: false }));
-        if (!r.ok && !r.activation) {
-          r = await this.post({ ...fields, 'Antall bilder': fields['Antall bilder'] + ' (kom ikke med – be kunden sende dem)' }, false);
+        const files = await encodeImages(this.files).catch(() => []);
+        r = files.length ? await this.post({ ...data, files }) : { ok: false };
+        if (!r.ok && !r.timeout) {
+          data.fields = data.fields.map(([k, v]) => k === 'Antall bilder' ? [k, v + ' (kom ikke med – be kunden sende dem)'] : [k, v]);
+          r = await this.post(data);
           photosDropped = r.ok;
         }
       } else {
-        r = await this.post(fields, false);
+        r = await this.post(data);
       }
       if (!r.ok) throw new Error(r.message || ('HTTP ' + r.status));
       this.showResult('ok', d, { photosDropped });   // kun når tjenesten bekrefter mottak
@@ -2199,43 +2225,42 @@ const Wizard = {
       btn.disabled = false; lbl.textContent = t('wz.submit');
     }
   },
-  /* Feltene slik de kommer fram i e-posten (norske etiketter) + FormSubmit-innstillinger */
+  /* Det som sendes til Apps Script: emne, svar-til-adresse og feltene i fast rekkefølge (norske etiketter) */
   payload(d) {
     const svc = d.services.map(id => (I18N.no['svc.' + id + '.name'] || svcName(id))).join(', ');
-    const p = {
-      _subject: `Ny forespørsel (${CONFIG.brand}): ${svc} – ${d.name}`,
-      _template: 'table',
-      _captcha: 'false',
-      _honey: this.f.honey ? this.f.honey.value : '',
-      'Navn': d.name,
-      'Telefon': d.phone,
-      'E-post': d.email || '–',
-      'Adresse / område': d.address,
-      'Tjenester': svc,
-      'Beskrivelse': d.description || '–',
-      'Ønsket dato': d.date ? this.fmtDate(d.date) + (d.flexible ? ' (fleksibel)' : '') : (d.flexible ? 'Fleksibel' : '–'),
-      'Antall bilder': String(d.photos),
-      'Språk på siden': d.language === 'en' ? 'Engelsk' : 'Norsk'
+    return {
+      subject: `Ny forespørsel (${CONFIG.brand}): ${svc} – ${d.name}`,
+      replyTo: d.email || '',
+      honey: this.f.honey ? this.f.honey.value : '',
+      fields: [
+        ['Navn', d.name],
+        ['Telefon', d.phone],
+        ['E-post', d.email || '–'],
+        ['Adresse / område', d.address],
+        ['Tjenester', svc],
+        ['Beskrivelse', d.description || '–'],
+        ['Ønsket dato', d.date ? this.fmtDate(d.date) + (d.flexible ? ' (fleksibel)' : '') : (d.flexible ? 'Fleksibel' : '–')],
+        ['Antall bilder', String(d.photos)],
+        ['Språk på siden', d.language === 'en' ? 'Engelsk' : 'Norsk']
+      ]
     };
-    if (d.email) p._replyto = d.email;
-    return p;
   },
-  async post(fields, withFiles) {
-    const headers = { Accept: 'application/json' };
-    let body;
-    if (withFiles) {
-      body = new FormData();
-      Object.entries(fields).forEach(([k, v]) => body.append(k, v));
-      this.files.forEach(f => body.append('attachment', f, f.name));
-    } else {
-      headers['Content-Type'] = 'application/json';
-      body = JSON.stringify(fields);
+  /* Én innsending med tidsgrense. «Sendt» vises bare når skriptet svarer { ok: true }. */
+  async post(data) {
+    const secs = (data.files && data.files.length ? 45 : (CONFIG.form.timeoutSec || 25));
+    const ctrl = 'AbortController' in window ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), secs * 1000) : 0;
+    try {
+      // Uten Content-Type-header sendes teksten som text/plain: en «enkel» forespørsel uten
+      // CORS-preflight, som Google Apps Script krever.
+      const res = await fetch(CONFIG.form.endpoint, { method: 'POST', body: JSON.stringify(data), signal: ctrl ? ctrl.signal : undefined, redirect: 'follow' });
+      let json = null; try { json = await res.json(); } catch (e) {}
+      return { ok: res.ok && !!json && json.ok === true, status: res.status, message: (json && json.error) || '' };
+    } catch (err) {
+      return { ok: false, timeout: !!err && err.name === 'AbortError', message: String((err && err.message) || err) };
+    } finally {
+      clearTimeout(timer);
     }
-    const res = await fetch(CONFIG.form.endpoint, { method: 'POST', headers, body });
-    let json = null; try { json = await res.json(); } catch (e) {}
-    const refused = json && (json.success === false || json.success === 'false');
-    const message = json && json.message ? String(json.message) : '';
-    return { ok: res.ok && !refused, status: res.status, message, activation: /activat/i.test(message) };
   },
   showResult(kind, d, extra = {}) {
     this.lastResult = { kind, d, extra };

@@ -20,7 +20,7 @@ Todo lo configurable está en el bloque `CONFIG` al inicio del último `<script>
 | --- | --- |
 | `brand` | Nombre de la marca (también buscar «Husivo» en `<head>`: title, meta, JSON-LD, y la palabra grande del pie) |
 | `contact.phone` / `phoneDisplay` / `email` | Teléfono (+47 969 61 926, para llamadas y SMS) y email (husivono@gmail.com). Se usan en todos los enlaces de la página |
-| `form.endpoint` | URL que recibe el formulario. Hoy: FormSubmit hacia husivono@gmail.com. Vacío = no se envía nada y se ofrece un email ya redactado |
+| `form.endpoint` | URL del script de Google que manda las consultas a husivono@gmail.com (ver «Formulario»). Vacío = no se envía nada y se ofrece un email ya redactado |
 | `features.cleaning` | Rengjøring (limpieza). Hoy está en `'hidden'`: no se muestra en ninguna parte. `'active'` la habilita para pedidos y la suma al texto de la portada; `'soon'` la muestra como «Kommer snart» |
 | `heroVideo.wide` / `heroVideo.tall` | Video de la portada (horizontal y vertical para móviles). Vacío = solo la foto fija |
 | `company.orgNumber` | Número de organización (aparece en el pie si se completa) |
@@ -42,12 +42,26 @@ Textos: el noruego está directamente en el HTML (`data-i18n="clave"`); el ingl�
 - `assets/img/life-room-1280.webp` y `-1860.webp`: la ilustración completa (escritorio).
 - `assets/img/life-room-tall-720.webp` y `-1060.webp`: recorte con los dos personajes, para móviles y tablets en vertical.
 
-## Formulario (FormSubmit)
+## Formulario (Google Apps Script)
 
-- Las consultas llegan a husivono@gmail.com a través de [FormSubmit](https://formsubmit.co), sin cuenta ni servidor propio.
-- **Activación (una sola vez):** con la web ya publicada, enviar una consulta de prueba desde el formulario. FormSubmit manda a husivono@gmail.com un email con el botón «Activate Form»; hasta hacer clic ahí no llega ninguna consulta y el visitante ve un aviso con el email como alternativa.
-- Opcional: FormSubmit ofrece un alias aleatorio para no mostrar el email en el código; si lo usan, reemplazar la dirección en `form.endpoint` por ese alias.
-- Las fotos adjuntas se intentan enviar con la consulta; si el servicio las rechaza, la consulta llega igual sin fotos y se le pide al cliente que las mande por SMS o email.
+Las consultas llegan a husivono@gmail.com a través de un pequeño script de Google que corre en esa misma cuenta: gratis, sin servicios externos y con las fotos adjuntas. El código está en [`formulario-google/Codigo.gs`](formulario-google/Codigo.gs).
+
+**Instalación (una sola vez, unos 5 minutos):**
+
+1. Entrar a [script.google.com](https://script.google.com) con la cuenta **husivono@gmail.com** y pulsar **Nuevo proyecto**.
+2. Borrar lo que hay en el editor, pegar todo el contenido de `formulario-google/Codigo.gs` y guardar (ícono de disco).
+3. Arriba, elegir la función **probar** y pulsar **Ejecutar**. Google pide permisos: **Revisar permisos** → elegir la cuenta → **Configuración avanzada** → **Ir a … (no seguro)** → **Permitir**. El aviso aparece porque el script es de ustedes y Google no lo revisó; es normal. Debería llegar un email de prueba a husivono@gmail.com.
+4. **Implementar** → **Nueva implementación** → tipo **Aplicación web**. *Ejecutar como:* **Yo**. *Quién tiene acceso:* **Cualquier usuario**. Pulsar **Implementar** y copiar la **URL de la aplicación web** (termina en `/exec`).
+5. Poner esa URL en `CONFIG.form.endpoint` dentro de `index.html` (o mandármela y la pongo yo).
+
+**Cómo funciona:**
+
+- La página manda la consulta y solo muestra «Takk! Forespørselen er sendt.» cuando el script confirma que envió el email.
+- Si el script no responde en 25 segundos (45 con fotos), el formulario no se queda colgado: muestra un aviso con el email ya redactado, el teléfono y el SMS como alternativa.
+- Las fotos se achican en el teléfono del cliente (JPEG de hasta 1600 px, unos 300 kB cada una) para que el envío sea rápido. Si no pasan, la consulta llega igual sin fotos y se le pide al cliente que las mande por SMS o email.
+- «Responder» en el email le escribe directo al cliente, si dejó su email.
+- Mientras `form.endpoint` esté vacío no se envía nada: el visitante ve el aviso y el botón para mandar la consulta por email.
+- Si cambian el código del script: **Implementar** → **Administrar implementaciones** → lápiz → *Versión:* **Nueva versión** → **Implementar**. La URL sigue siendo la misma.
 
 ## Publicar
 
@@ -55,8 +69,8 @@ La web está conectada a Cloudflare Pages: cada push a `main` se publica solo. C
 
 ## Pendiente antes del lanzamiento
 
-- Activar FormSubmit (ver arriba) y probar que llegan las consultas, también con fotos.
-- Revisar el texto de privacidad (es un borrador; ya menciona que el formulario pasa por FormSubmit).
+- Instalar el script de Google (ver «Formulario»), poner su URL en `form.endpoint` y probar que llegan las consultas, también con fotos.
+- Revisar el texto de privacidad (es un borrador; ya dice que el formulario llega por su cuenta de Google).
 - Cambiar las URLs de Open Graph a absolutas con el dominio definitivo.
 - Considerar alojar las fuentes localmente (GDPR).
 - Limpieza: activar solo con la aprobación de Arbeidstilsynet (Renholdsregisteret).

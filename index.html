@@ -455,16 +455,23 @@ h1 em, h2 em, h3 em, .final__title em {
 .card--feature .card__add { box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .4); }
 .card--feature .card__add[aria-pressed="true"] { background: var(--lichen); color: var(--forest-3); }
 .card--feature .card__actions { flex: 0; }
-/* Maling: illustrasjonen i full bredde øverst (samme format som videoen), tonet over i grønt mot teksten.
-   Videoen ligger oppå og tones inn mens den spiller. */
-.card--paint .card__media { inset: 0 0 auto 0; aspect-ratio: 1168 / 768; }
-.card--paint .card__media::after { background:
-  linear-gradient(0deg, var(--forest-3) 0%, rgba(15, 36, 25, .62) 16%, rgba(15, 36, 25, 0) 44%),
-  linear-gradient(180deg, rgba(8, 18, 13, .32) 0%, rgba(8, 18, 13, 0) 24%); }
-.card--paint .card__media img { scale: 1 !important; }
-.card--paint .card__actions { margin-top: 0; }   /* tittel, tekst og knapper samlet nederst, under illustrasjonen */
-.card__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s var(--ease); pointer-events: none; }
+/* Kort med video (Maling, Snømåking): illustrasjonen vises hel i samme format som videoen.
+   Videoen ligger oppå og tones inn mens den spiller; overgangen mot teksten ligger alltid over videoen. */
+.card__video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s var(--ease); pointer-events: none; }
 .card__media.is-playing .card__video { opacity: 1; }
+.card--paint .card__media img, .card--snow .card__media img { scale: 1 !important; }
+
+/* Maling: illustrasjonen i full bredde øverst, tonet jevnt over i grønt; tittel, tekst og knapper samlet nederst. */
+.card--paint .card__media { inset: 0 0 auto 0; aspect-ratio: 1168 / 768; }
+.card--paint .card__media::after { z-index: 1; inset: 0 0 -1px 0; background:
+  linear-gradient(0deg, var(--forest-3) 0%, var(--forest-3) 5%, rgba(15, 36, 25, .84) 13%, rgba(15, 36, 25, .5) 25%, rgba(15, 36, 25, .16) 38%, rgba(15, 36, 25, 0) 50%),
+  linear-gradient(180deg, rgba(8, 18, 13, .32) 0%, rgba(8, 18, 13, 0) 24%); }
+.card--paint .card__actions { margin-top: 0; }
+
+/* Snømåking: samme behandling – hel illustrasjon øverst og en myk overgang til kortets grønne farge. */
+.card--tall.card--snow .card__media { flex: none; aspect-ratio: 1168 / 768; }
+.card--tall.card--snow .card__media::after { content: ""; position: absolute; inset: 0 0 -1px 0; z-index: 1; pointer-events: none; background:
+  linear-gradient(0deg, var(--forest) 0%, var(--forest) 6%, rgba(28, 59, 46, .78) 14%, rgba(28, 59, 46, .42) 25%, rgba(28, 59, 46, .12) 36%, rgba(28, 59, 46, 0) 44%); }
 
 @media (hover: hover) and (min-width: 1100px) {
   .card--feature .card__reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .8s var(--ease); }
@@ -523,6 +530,8 @@ h1 em, h2 em, h3 em, .final__title em {
   .card--tall { grid-column: span 6; grid-row: auto; aspect-ratio: auto; flex-direction: row; }
   .card--tall .card__media { position: relative; height: auto; flex: 0 0 50%; min-height: 380px; }
   .card--tall .card__body { justify-content: flex-end; }
+  .card--tall.card--snow .card__media { flex: 0 0 55%; min-height: 0; aspect-ratio: 1168 / 768; align-self: center; }
+  .card--tall.card--snow .card__media::after { display: none; }
   .card--wide { grid-column: span 6; }
 }
 /* Mobil: egen komposisjon – store kort + kompakte rader */
@@ -542,6 +551,13 @@ h1 em, h2 em, h3 em, .final__title em {
   .card__link { margin-left: 0; font-size: .875rem; }
   .card--tall { grid-column: auto; flex-direction: column; }
   .card--tall .card__media { flex: none; min-height: 0; aspect-ratio: 4 / 4.2; }
+  .card--tall.card--snow .card__media { flex: none; align-self: stretch; aspect-ratio: 1168 / 768; }
+  .card--tall.card--snow .card__media::after { display: block; }
+  .card--paint { aspect-ratio: auto; }
+  .card--paint .card__media { position: relative; inset: auto; }
+  .card--paint .card__media::after { background: linear-gradient(0deg, var(--forest-3) 0%, var(--forest-3) 6%, rgba(15, 36, 25, .8) 16%, rgba(15, 36, 25, .4) 30%, rgba(15, 36, 25, 0) 46%); }
+  .card--paint .card__body { margin-top: -46px; }
+  .card--paint .card__ico { background: rgba(244, 240, 232, .12); color: var(--lichen); }
   .card--wide { grid-column: auto; flex-direction: column-reverse; }
   .card--wide .card__media { flex: none; aspect-ratio: 16 / 10; margin: 10px 10px 0; }
   .card__badge { top: 10px; left: 10px; padding: 5px 9px; }
@@ -995,9 +1011,11 @@ input[type="date"].input { min-height: 56px; }
       </article>
 
       <!-- Snømåking -->
-      <article class="card card--tall" data-service="snow">
-        <figure class="card__media" data-reveal-img style="--ph:#697f98">
-          <img class="lazy" src="assets/img/snow-800.webp" srcset="assets/img/snow-800.webp 800w, assets/img/snow-1400.webp 1400w" sizes="(min-width: 1100px) 42vw, (min-width: 700px) 50vw, 100vw" width="1400" height="1867" loading="lazy" decoding="async" alt="Person i grønn vinterjakke måker en steinsti fram til et mørkt trehus" data-i18n-attr="alt:svc.snow.alt">
+      <article class="card card--tall card--snow" data-service="snow">
+        <figure class="card__media" data-reveal-img style="--ph:#b9c3cc">
+          <img class="lazy" src="assets/img/snow-duo-960.webp" srcset="assets/img/snow-duo-960.webp 960w, assets/img/snow-duo-1536.webp 1536w" sizes="(min-width: 1100px) 42vw, (min-width: 700px) 55vw, 100vw" width="1536" height="1010" loading="lazy" decoding="async" alt="Illustrasjon av de to gutta bak Husivo som måker snø foran et rødt hus, med Oslo og fjorden i bakgrunnen" data-i18n-attr="alt:svc.snow.alt">
+          <!-- Kort video uten lyd (i loop). Lastes først når den trengs; illustrasjonen over vises ellers. -->
+          <video class="card__video" data-card-video data-src="assets/video/snow-duo.mp4" data-src-small="assets/video/snow-duo-sm.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" width="1168" height="768"></video>
         </figure>
         <span class="card__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
         <div class="card__body">
@@ -1519,7 +1537,7 @@ const I18N = {
     'svc.paint.desc': 'Interior wall painting and a fresh new look for any room. We cover up, paint and clean up after ourselves.',
     'svc.assembly.alt': 'Hands assembling an oak shelf with an Allen key on a wooden floor', 'svc.assembly.tag': 'IKEA and more', 'svc.assembly.name': 'Furniture assembly',
     'svc.assembly.desc': 'Assembly and disassembly of IKEA furniture and other brands.',
-    'svc.snow.alt': 'Person in a green winter jacket shovelling a stone path to a dark timber house', 'svc.snow.tag': 'Winter', 'svc.snow.name': 'Snow removal',
+    'svc.snow.alt': 'Illustration of the two guys behind Husivo shovelling snow outside a red house, with Oslo and the fjord in the background', 'svc.snow.tag': 'Winter', 'svc.snow.name': 'Snow removal',
     'svc.snow.desc': 'We clear driveways, footpaths and entrances so you can get in and out safely.',
     'svc.garden.alt': 'Mowing the lawn with a push mower in a Norwegian garden in summer', 'svc.garden.tag': 'Spring – autumn', 'svc.garden.name': 'Gardening',
     'svc.garden.desc': 'Lawn mowing, leaf raking and basic upkeep of your outdoor space.',

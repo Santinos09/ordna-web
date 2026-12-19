@@ -37,12 +37,12 @@ Textos: el noruego está directamente en el HTML (`data-i18n="clave"`); el ingl�
 
 - `assets/img/founders-600.webp`, `-900.webp` y `-1160.webp`: la ilustración de ustedes dos, con fondo transparente. Para cambiarla, reemplazar los tres archivos con una imagen PNG/WebP transparente de proporción parecida (≈ 0,88 : 1), recortada a la altura de las piernas: la parte de abajo se apoya sobre la línea de los beneficios.
 
-## Tarjeta «Maling» (video)
+## Tarjetas con video («Maling» y «Snømåking»)
 
-- `assets/img/paint-duo-960.webp` y `-1536.webp`: la ilustración de ustedes dos pintando (imagen fija).
-- `assets/video/paint-duo.mp4` (1168×768, para computadora) y `paint-duo-sm.mp4` (720×474, para celular): video de 6 s sin sonido, en bucle. Se generó con Higgsfield a partir de la ilustración (3 s) y se armó hacia adelante y hacia atrás para que el bucle no tenga saltos.
-- En computadora se reproduce al pasar el cursor; en celular, cuando la tarjeta está en pantalla. Con «reducir movimiento» o ahorro de datos no se descarga y queda la imagen fija.
-- Para cambiarlo: reemplazar los archivos con el mismo nombre. La imagen fija debe ser el primer fotograma del video (mismo encuadre), así el cambio no se nota.
+- Imágenes fijas: `assets/img/paint-duo-960.webp` / `-1536.webp` (pintura) y `assets/img/snow-duo-960.webp` / `-1536.webp` (nieve): las ilustraciones de ustedes dos.
+- Videos: `assets/video/paint-duo.mp4` y `snow-duo.mp4` (1168×768, computadora), `paint-duo-sm.mp4` y `snow-duo-sm.mp4` (704×464, celular). Sin sonido, en bucle de 2,7 s. Se generaron con Higgsfield a partir de cada ilustración (3 s) y el bucle vuelve a empezar con un fundido corto de 0,4 s, sin ir hacia atrás.
+- En computadora se reproducen al pasar el cursor; en celular, cuando la tarjeta está en pantalla. Con «reducir movimiento» o ahorro de datos no se descargan y queda la imagen fija.
+- Para cambiarlos: reemplazar los archivos con el mismo nombre. La imagen fija debe tener el mismo encuadre que el video (1168:768), así el cambio no se nota. Las medidas del video de celular conviene que sean múltiplos de 16 (por ejemplo 704×464): otras medidas pueden mostrar una línea defectuosa abajo en algunos teléfonos.
 
 ## Sección «Mer tid til livet»
 

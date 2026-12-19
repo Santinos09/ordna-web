@@ -21,13 +21,10 @@ Todo lo configurable está en el bloque `CONFIG` al inicio del último `<script>
 | `brand` | Nombre de la marca (también buscar «Ordna» en `<head>`: title, meta, JSON-LD) |
 | `contact.phone` / `phoneDisplay` / `email` | Teléfono y email (hoy son de relleno) |
 | `form.endpoint` | URL que recibe el formulario (p. ej. Formspree). Vacío = no se envía nada y se ofrece un email ya redactado |
-| `features.cleaning` | `'soon'` (Kommer snart), `'active'` o `'hidden'` para Rengjøring y Flyttevask |
-| `founders` | Nombres de los fundadores |
+| `features.cleaning` | Rengjøring (limpieza). Hoy está en `'hidden'`: no se muestra en ninguna parte. `'active'` la habilita para pedidos; `'soon'` la muestra como «Kommer snart» |
 | `company.orgNumber` | Número de organización (aparece en el pie si se completa) |
 
 Textos: el noruego está directamente en el HTML (`data-i18n="clave"`); el inglés está en `I18N.en` dentro del script, con las mismas claves.
-
-Fotos de los fundadores: reemplazar los marcos «Bilde kommer» en la sección `#om-oss`.
 
 ## Publicar
 
@@ -35,7 +32,7 @@ La web está conectada a Cloudflare Pages: cada push a `main` se publica solo. C
 
 ## Pendiente antes del lanzamiento
 
-- Teléfono, email, nombres y fotos reales.
+- Teléfono y email reales.
 - Endpoint del formulario.
 - Revisar el texto de privacidad (es un borrador).
 - Cambiar las URLs de Open Graph a absolutas con el dominio definitivo.

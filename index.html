@@ -2,10 +2,10 @@
 <html lang="nb" class="no-js">
 <head>
 <meta charset="utf-8">
-<title>Ordna – Hjemmetjenester i Oslo | Maling, flyttehjelp, snømåking og mer</title>
-<meta name="claude:search" content="One-page website for a new home-services brand in Oslo: painting, moving help, furniture assembly, snow removal, gardening and decluttering. Visitors explore services in an editorial bento grid, scroll a seasonal gallery, and request a free quote in a multi-step form with photo upload. Scandinavian look with deep forest green, warm white and full-bleed photography; Norwegian and English.">
+<title>Ordna – Hjemmetjenester i Oslo | Maling, møbelmontering, snømåking og mer</title>
+<meta name="claude:search" content="One-page website for a new home-services brand in Oslo: painting, furniture assembly, snow removal, gardening, decluttering and small jobs. Visitors explore services in an editorial bento grid, scroll a seasonal gallery, and request a free quote in a two-step form with optional photo upload. Scandinavian look with deep forest green, warm white and full-bleed photography; Norwegian and English.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Ordna hjelper deg med maling, flyttehjelp, møbelmontering, snømåking, hagearbeid og rydding i Oslo og omegn. Få et gratis og uforpliktende tilbud.">
+<meta name="description" content="Ordna hjelper deg med maling, møbelmontering, snømåking, hagearbeid og rydding i Oslo og omegn. Få et gratis og uforpliktende tilbud.">
 <meta name="theme-color" content="#0F2419">
 <meta name="format-detection" content="telephone=no">
 <meta name="geo.region" content="NO-03">
@@ -21,7 +21,7 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:site_name" content="Ordna">
 <meta property="og:title" content="Ordna – Mer tid til livet. Vi tar oss av resten.">
-<meta property="og:description" content="Hjemmetjenester i Oslo og omegn: maling, flyttehjelp, møbelmontering, snømåking, hagearbeid og rydding. Gratis og uforpliktende tilbud.">
+<meta property="og:description" content="Hjemmetjenester i Oslo og omegn: maling, møbelmontering, snømåking, hagearbeid og rydding. Gratis og uforpliktende tilbud.">
 <meta property="og:image" content="assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
   "name": "Ordna",
-  "description": "Hjemmetjenester i Oslo og omegn: maling innendørs, flyttehjelp, møbelmontering, snømåking, hagearbeid, rydding og småjobber.",
+  "description": "Hjemmetjenester i Oslo og omegn: maling innendørs, møbelmontering, snømåking, hagearbeid, rydding og småjobber.",
   "image": "assets/img/og.jpg",
   "areaServed": [{ "@type": "City", "name": "Oslo" }],
   "knowsLanguage": ["nb", "en", "es"],
@@ -44,7 +44,6 @@
     "name": "Tjenester",
     "itemListElement": [
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Maling innendørs" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Flyttehjelp" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Møbelmontering" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Snømåking" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hagearbeid" } },
@@ -96,8 +95,7 @@
    01 Tokens        02 Base           03 Typografi & knapper
    04 Intro         05 Navigasjon     06 Hero
    07 Manifest      08 Utvidet bilde  09 Tjenester (bento)
-   10 Marquee       11 Årstider       12 Slik fungerer det
-   13 Tilbudsskjema 14 Om oss
+   10 Marquee       11 Årstider       13 Tilbudsskjema
    16 FAQ           17 Avslutning     18 Footer
    19 Mobil-CTA     20 Dialog/overlay 21 Animasjonstilstander
    ========================================================================== */
@@ -323,10 +321,10 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
   position: absolute; inset: 0; pointer-events: none;
   background:
     linear-gradient(180deg, rgba(8, 18, 13, .5) 0%, rgba(8, 18, 13, 0) 24%),
-    linear-gradient(0deg, rgba(8, 18, 13, .78) 0%, rgba(8, 18, 13, .2) 42%, rgba(8, 18, 13, 0) 66%),
+    linear-gradient(0deg, rgba(8, 18, 13, .7) 0%, rgba(8, 18, 13, .34) 45%, rgba(8, 18, 13, .1) 78%),
     linear-gradient(90deg, rgba(8, 18, 13, .42) 0%, rgba(8, 18, 13, 0) 58%);
 }
-.hero__inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-top: calc(var(--nav-h) + 60px); padding-bottom: clamp(28px, 6vh, 64px); }
+.hero__inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--nav-h) + 40px); padding-bottom: clamp(56px, 13vh, 150px); }
 .hero__eyebrow { display: inline-flex; align-items: center; gap: .7em; font-size: var(--fs-sm); font-weight: 500; color: rgba(244, 240, 232, .82); margin-bottom: clamp(16px, 2.4vh, 28px); }
 .hero__eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lichen); box-shadow: 0 0 0 0 rgba(201, 215, 155, .6); animation: pulse 2.6s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(201, 215, 155, .55); } 70% { box-shadow: 0 0 0 12px rgba(201, 215, 155, 0); } 100% { box-shadow: 0 0 0 0 rgba(201, 215, 155, 0); } }
@@ -343,7 +341,7 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 @keyframes drip { 0% { transform: translateY(-100%); } 100% { transform: translateY(240%); } }
 @media (max-width: 760px) {
   .hero { min-height: 560px; }
-  .hero__inner { padding-bottom: calc(26px + env(safe-area-inset-bottom)); }
+  .hero__inner { padding-top: calc(var(--nav-h) + 16px); padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   .hero__cam img { object-position: 50% 40%; transform-origin: 50% 40%; }
   .hero__title { font-size: clamp(2.9rem, 14.2vw, 4.6rem); max-width: none; }
   .hero__lead { font-size: 1.05rem; }
@@ -449,7 +447,7 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 .card--split { grid-column: span 5; flex-direction: row; }
 .card--split .card__media { flex: 0 0 46%; }
 
-.card--tall { grid-column: span 4; grid-row: span 2; background: var(--forest); color: var(--paper); }
+.card--tall { grid-column: span 5; grid-row: span 2; background: var(--forest); color: var(--paper); }
 .card--tall .card__media { flex: 0 0 58%; }
 .card--tall .card__ico { background: rgba(244, 240, 232, .12); color: var(--lichen); }
 .card--tall .card__tag { box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .3); }
@@ -481,8 +479,8 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 .card--wide .card__add { box-shadow: inset 0 0 0 1px rgba(15, 36, 25, .35); }
 .card--wide .card__actions { flex: 0; }
 
-.bento--no-clean .card[data-service="garden"], .bento--no-clean .card[data-service="organize"] { grid-column: span 8; }
-.bento--no-clean .card[data-service="garden"] { flex-direction: row; }
+/* Med rengjøring synlig blir det fire kort på rad i stedet for tre */
+@media (min-width: 1100px) { .bento:not(.bento--no-clean) .card--tile { grid-column: span 3; } }
 
 /* Nettbrett */
 @media (max-width: 1099px) {
@@ -498,7 +496,6 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
   .card--tall .card__media { position: relative; height: auto; flex: 0 0 50%; min-height: 380px; }
   .card--tall .card__body { justify-content: flex-end; }
   .card--wide { grid-column: span 6; }
-  .bento--no-clean .card[data-service="garden"], .bento--no-clean .card[data-service="organize"] { grid-column: span 3; flex-direction: column; }
 }
 /* Mobil: egen komposisjon – store kort + kompakte rader */
 @media (max-width: 699px) {
@@ -506,7 +503,7 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
   .card { --pad: 18px; }
   .card--feature { grid-column: auto; aspect-ratio: 4 / 5.2; }
   .card--feature h3 { font-size: 2.7rem; }
-  .card--split, .card--tile, .bento--no-clean .card[data-service] { grid-column: auto; flex-direction: row; min-height: 168px; }
+  .card--split, .card--tile { grid-column: auto; flex-direction: row; min-height: 168px; }
   .card--split .card__media, .card--tile .card__media { flex: 0 0 36%; aspect-ratio: auto; }
   .card--split .card__body, .card--tile .card__body { padding: 16px; gap: 6px; }
   .card--split .card__top, .card--tile .card__top { position: static; transform: none; }
@@ -521,6 +518,8 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
   .card--wide .card__media { flex: none; aspect-ratio: 16 / 10; margin: 10px 10px 0; }
   .card__badge { top: 10px; left: 10px; padding: 5px 9px; }
 }
+
+@media (min-width: 700px) and (max-width: 1099px) { .bento--no-clean .card--tile { grid-column: span 2; } }
 
 /* 10 ── Marquee ────────────────────────────────────────────────────────── */
 .marquee { overflow: hidden; padding-block: clamp(18px, 3vw, 40px); user-select: none; }
@@ -574,59 +573,6 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 .seasons.is-pinned .seasons__nav { display: none; }
 .seasons.is-pinned .seasons__progress { display: block; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 36px; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .seasons__progress i { position: absolute; inset: 0; background: var(--lichen); transform: scaleX(0); transform-origin: left; }
-
-/* 12 ── Slik fungerer det ─────────────────────────────────────────────── */
-.how { padding-block: clamp(60px, 8vw, 120px); }
-.how__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
-.how__visual { grid-column: 1 / 7; position: sticky; top: calc(50vh - min(34vh, 320px)); height: min(68vh, 640px); border-radius: var(--r-lg); overflow: hidden; background: var(--forest); color: var(--paper); align-self: start; }
-.how__visual::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(244, 240, 232, .12) 1px, transparent 1px); background-size: 22px 22px; mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 75%); }
-.how__dots { position: absolute; left: 28px; top: 26px; display: flex; gap: 8px; z-index: 3; }
-.how__dots i { width: 28px; height: 3px; border-radius: 3px; background: rgba(244, 240, 232, .22); transition: background-color .5s, width .6s var(--ease); }
-.how__dots i.is-on { background: var(--lichen); width: 44px; }
-.how__count { position: absolute; right: 28px; top: 18px; z-index: 3; font-family: var(--serif); font-style: italic; font-size: 2rem; color: var(--lichen); font-variant-numeric: tabular-nums; }
-.screen { position: absolute; inset: 0; display: grid; place-items: center; padding: 64px 28px 28px; }
-.screen + .screen { opacity: 0; visibility: hidden; }
-.ui { width: min(100%, 380px); border-radius: 22px; background: var(--paper-3); color: var(--char); padding: 20px; box-shadow: 0 50px 80px -40px rgba(0, 0, 0, .65); display: grid; gap: 14px; }
-.ui__head { display: flex; align-items: center; justify-content: space-between; font-size: var(--fs-sm); font-weight: 600; }
-.ui__head small { font-weight: 500; color: var(--stone); font-size: var(--fs-xs); }
-.ui__chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.ui__chip { height: 32px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: 500; box-shadow: inset 0 0 0 1px rgba(22, 23, 20, .14); }
-.ui__chip.on { background: var(--forest); color: var(--paper); box-shadow: none; }
-.ui__chip .ico { width: 14px; height: 14px; }
-.ui__lines { display: grid; gap: 7px; padding: 14px; border-radius: 14px; background: var(--paper); }
-.ui__lines i { height: 8px; border-radius: 8px; background: rgba(22, 23, 20, .1); }
-.ui__lines i:nth-child(2) { width: 82%; } .ui__lines i:nth-child(3) { width: 56%; }
-.ui__thumbs { display: flex; gap: 8px; }
-.ui__thumbs img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; }
-.ui__btn { height: 46px; border-radius: 999px; background: var(--forest); color: var(--paper); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: var(--fs-sm); font-weight: 600; }
-.ui__btn--light { background: transparent; color: var(--char); box-shadow: inset 0 0 0 1px rgba(22, 23, 20, .16); }
-.ui__row { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(22, 23, 20, .08); font-size: var(--fs-sm); }
-.ui__row .ico { width: 18px; height: 18px; color: var(--forest); }
-.ui__row b { margin-left: auto; font-weight: 500; color: var(--stone); font-size: var(--fs-xs); }
-.ui__badge { justify-self: start; padding: 6px 12px; border-radius: 999px; background: var(--lichen); color: var(--forest-3); font-size: var(--fs-xs); font-weight: 600; }
-.ui__cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 11px; color: var(--stone); }
-.ui__cal span { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; }
-.ui__cal .on { background: var(--forest); color: var(--paper); font-weight: 600; }
-.ui__done { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: var(--forest); color: var(--paper); font-weight: 500; }
-.ui__done span { width: 32px; height: 32px; border-radius: 50%; background: var(--lichen); color: var(--forest-3); display: grid; place-items: center; }
-.ui__done .ico { width: 18px; height: 18px; stroke-width: 2.2; }
-
-.how__steps { grid-column: 8 / 13; position: relative; }
-.step { min-height: 46vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding-block: 30px; }
-.step__n { font-family: var(--serif); font-style: italic; font-size: clamp(3.4rem, 6vw, 6rem); line-height: .9; color: var(--forest); }
-.step h3 { font-size: clamp(1.9rem, 3vw, 3rem); letter-spacing: -.045em; line-height: 1; }
-.step p { color: var(--muted); max-width: 38ch; font-size: var(--fs-lead); line-height: 1.45; }
-.how__cta { margin-top: 18px; }
-.how__line { display: none; }
-@media (max-width: 1023px) {
-  .how__visual { display: none; }
-  .how__steps { grid-column: 1 / -1; padding-left: 48px; }
-  .how__line { display: block; position: absolute; left: 13px; top: 30px; bottom: 30px; width: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
-  .how__line i { position: absolute; inset: 0; background: var(--forest); transform-origin: top; transform: scaleY(var(--fill, 1)); }
-  .step { min-height: 0; padding-block: 22px 34px; position: relative; }
-  .step::before { content: ""; position: absolute; left: -41px; top: 36px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 2px var(--forest); }
-  .step__n { font-size: 3.2rem; }
-}
 
 /* 13 ── Tilbudsskjema ──────────────────────────────────────────────────── */
 .quote { padding-block: clamp(56px, 7vw, 110px); }
@@ -769,58 +715,6 @@ input[type="date"].input { min-height: 56px; }
 .result summary { cursor: pointer; font-weight: 500; padding: 6px 0; }
 .result textarea { width: 100%; min-height: 180px; margin-top: 8px; padding: 14px; border-radius: 14px; border: 0; background: #fff; box-shadow: inset 0 0 0 1px rgba(22, 23, 20, .14); font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
 
-/* 14 ── Om oss ─────────────────────────────────────────────────────────── */
-.about { padding-block: clamp(60px, 8vw, 120px); }
-.about__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 24px; align-items: start; }
-.about__top .label { grid-column: 1 / -1; }
-.about__top .h2 { grid-column: 1 / 8; }
-.about__story { grid-column: 8 / 13; display: grid; gap: 18px; font-size: var(--fs-lead); line-height: 1.5; padding-top: .6em; }
-.about__story p + p { color: var(--muted); font-size: var(--fs-body); }
-.founders { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; margin-top: clamp(40px, 6vw, 80px); align-items: stretch; }
-.founder { grid-column: span 4; display: grid; gap: 14px; align-content: start; }
-.founder__photo { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: var(--paper); display: grid; place-items: center; text-align: center; }
-.founder__photo::before { content: ""; position: absolute; inset: 0; background-image: repeating-linear-gradient(135deg, rgba(28, 59, 46, .07) 0 1px, transparent 1px 14px); }
-.founder__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.founder__ph { position: relative; display: grid; justify-items: center; gap: 12px; color: var(--forest); font-size: var(--fs-xs); font-weight: 600; }
-.founder__ph span { width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; background: var(--paper-3); font-family: var(--serif); font-style: italic; font-size: 2.6rem; font-weight: 400; box-shadow: 0 0 0 10px rgba(251, 249, 244, .5); }
-.founder h3 { font-size: 1.5rem; letter-spacing: -.03em; }
-.founder p { color: var(--muted); font-size: var(--fs-sm); }
-.hola { grid-column: span 4; border-radius: var(--r); padding: clamp(22px, 2.4vw, 34px); background: var(--forest); color: var(--paper); display: flex; flex-direction: column; gap: 14px; }
-.hola strong { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(2rem, 3vw, 3rem); line-height: 1; color: var(--lichen); }
-.hola__es { font-size: var(--fs-lead); line-height: 1.4; color: var(--paper); }
-.hola__tr { color: rgba(244, 240, 232, .66); font-size: var(--fs-sm); }
-.hola__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 10px; }
-.hola__btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px 0 14px; border-radius: 999px; background: var(--lichen); color: var(--forest-3); font-weight: 600; font-size: var(--fs-sm); transition: background-color .3s; }
-.hola__btn + .hola__btn { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .35); }
-.hola__btn .ico { width: 17px; height: 17px; }
-.values { margin-top: clamp(48px, 6vw, 90px); }
-.values__title { font-size: clamp(1.6rem, 2.6vw, 2.6rem); letter-spacing: -.04em; margin-bottom: 28px; max-width: 22ch; }
-.values__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-.value { position: relative; padding: 26px 26px 34px 0; display: grid; gap: 8px; border-bottom: 1px solid var(--line); }
-.value:not(:nth-child(3n + 1)) { padding-left: 26px; border-left: 1px solid var(--line); }
-.value::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: var(--forest); transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease); }
-.value:hover::before { transform: scaleX(1); }
-.value h4 { font-size: 1.35rem; letter-spacing: -.03em; display: flex; align-items: center; gap: 10px; }
-.value h4 .ico { width: 20px; height: 20px; color: var(--forest); }
-.value p { color: var(--muted); font-size: var(--fs-sm); max-width: 34ch; }
-@media (max-width: 1023px) {
-  .about__top .h2, .about__story { grid-column: 1 / -1; }
-  .founder, .hola { grid-column: span 6; }
-  .hola { grid-column: 1 / -1; }
-  .values__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .value:not(:nth-child(3n + 1)) { padding-left: 0; border-left: 0; }
-  .value:nth-child(2n) { padding-left: 22px; border-left: 1px solid var(--line); }
-}
-@media (max-width: 599px) {
-  .founders { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .founder, .hola { grid-column: span 1; }
-  .hola { grid-column: 1 / -1; }
-  .founder h3 { font-size: 1.2rem; }
-  .values__grid { grid-template-columns: minmax(0, 1fr); }
-  .value:nth-child(2n) { padding-left: 0; border-left: 0; }
-  .value { padding: 20px 0 24px; }
-}
-
 /* 16 ── FAQ ────────────────────────────────────────────────────────────── */
 .faq { padding-block: clamp(56px, 7vw, 110px); }
 .faq__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 24px; align-items: start; }
@@ -917,17 +811,14 @@ input[type="date"].input { min-height: 56px; }
 .dialog h3 { font-size: 1.05rem; letter-spacing: -.02em; margin-top: 6px; }
 .dialog .round-btn { flex: none; }
 
-.curtain { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; background: var(--forest-3); color: var(--paper); pointer-events: none; visibility: hidden; transform: translateY(100%); }
-.curtain span { font-size: clamp(2.6rem, 8vw, 7rem); font-weight: 500; letter-spacing: -.05em; }
-.curtain span em { font-family: var(--serif); font-weight: 400; }
+/* Språkbytte: kort uttoning av tekstene */
+.lang-out [data-i18n] { opacity: 0 !important; transition: opacity .16s ease !important; }
+.lang-in [data-i18n] { transition: opacity .34s ease !important; }
 
 /* 21 ── Animasjonstilstander ───────────────────────────────────────────── */
 .anim-pending .hero__title, .anim-pending [data-hero-fade] { visibility: hidden; }
 .js img.lazy { opacity: 0; transition: opacity 1s var(--ease); }
 .js img.lazy.is-loaded { opacity: 1; }
-.anim .step { opacity: .26; transition: opacity .7s var(--ease); }
-.anim .step.is-active { opacity: 1; }
-@media (max-width: 1023px) { .anim .step { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
@@ -966,8 +857,6 @@ input[type="date"].input { min-height: 56px; }
   <!-- Tjenester -->
   <symbol id="i-paint" viewBox="0 0 24 24"><rect width="16" height="6" x="2" y="2" rx="2"/><path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect width="4" height="6" x="8" y="16" rx="1"/></symbol>
   <symbol id="i-clean" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></symbol>
-  <symbol id="i-moveclean" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="m12 11.5.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z"/></symbol>
-  <symbol id="i-moving" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol>
   <symbol id="i-assembly" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
   <symbol id="i-snow" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/></symbol>
   <symbol id="i-garden" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
@@ -983,9 +872,6 @@ input[type="date"].input { min-height: 56px; }
   <div class="intro__line"><i></i></div>
 </div>
 
-<!-- Språkovergang -->
-<div class="curtain" aria-hidden="true"><span></span></div>
-
 <!-- =====================================================================
      NAVIGASJON
      ===================================================================== -->
@@ -994,8 +880,6 @@ input[type="date"].input { min-height: 56px; }
     <a class="brand" href="#top" data-i18n-attr="aria-label:nav.home" aria-label="Ordna – til toppen"><span data-brand>Ordna</span><i class="brand__dot"></i></a>
     <nav class="nav__links" data-i18n-attr="aria-label:nav.aria" aria-label="Hovedmeny">
       <a href="#tjenester" data-i18n="nav.services">Tjenester</a>
-      <a href="#slik-fungerer-det" data-i18n="nav.how">Slik fungerer det</a>
-      <a href="#om-oss" data-i18n="nav.about">Om oss</a>
       <a href="#sporsmal" data-i18n="nav.faq">Spørsmål</a>
     </nav>
     <div class="nav__actions">
@@ -1015,8 +899,6 @@ input[type="date"].input { min-height: 56px; }
 <div class="menu" id="menu" hidden data-lenis-prevent>
   <nav class="menu__links" data-i18n-attr="aria-label:nav.aria" aria-label="Hovedmeny">
     <a href="#tjenester"><span data-i18n="nav.services">Tjenester</span><svg class="ico"><use href="#i-arrow"/></svg></a>
-    <a href="#slik-fungerer-det"><span data-i18n="nav.how">Slik fungerer det</span><svg class="ico"><use href="#i-arrow"/></svg></a>
-    <a href="#om-oss"><span data-i18n="nav.about">Om oss</span><svg class="ico"><use href="#i-arrow"/></svg></a>
     <a href="#sporsmal"><span data-i18n="nav.faq">Spørsmål</span><svg class="ico"><use href="#i-arrow"/></svg></a>
   </nav>
   <div class="menu__foot">
@@ -1057,7 +939,7 @@ input[type="date"].input { min-height: 56px; }
       <span class="line line--soft" data-i18n="hero.l2">Vi tar oss av resten.</span>
     </h1>
     <div class="hero__foot">
-      <p class="hero__lead" data-hero-fade data-i18n="hero.lead">Maling, flyttehjelp, møbelmontering, snømåking og mer – samlet hos én lokal kontakt.</p>
+      <p class="hero__lead" data-hero-fade data-i18n="hero.lead">Maling, møbelmontering, snømåking, hagearbeid og mer – samlet hos én lokal kontakt.</p>
       <div class="hero__ctas" data-hero-fade>
         <a class="btn btn--light btn--lg magnetic" href="#tilbud"><span class="btn__txt"><span class="btn__label" data-i18n="cta.quoteLong">Få gratis tilbud</span></span><svg class="ico ico--arrow"><use href="#i-arrow"/></svg></a>
         <a class="btn btn--glass btn--lg" href="#tjenester"><span class="btn__txt"><span class="btn__label" data-i18n="cta.explore">Utforsk tjenester</span></span></a>
@@ -1121,7 +1003,7 @@ input[type="date"].input { min-height: 56px; }
       <p class="lead" data-reveal data-i18n="services.lead">Velg én eller flere tjenester, så setter vi sammen et personlig tilbud tilpasset akkurat din jobb.</p>
     </div>
 
-    <div class="bento" id="bento">
+    <div class="bento bento--no-clean" id="bento">
 
       <!-- Maling -->
       <article class="card card--feature" data-service="paint">
@@ -1140,44 +1022,10 @@ input[type="date"].input { min-height: 56px; }
         </div>
       </article>
 
-      <!-- Flyttehjelp -->
-      <article class="card card--split" data-service="moving">
-        <figure class="card__media" data-reveal-img style="--ph:#71604f">
-          <img class="lazy" src="assets/img/moving-800.webp" srcset="assets/img/moving-800.webp 800w, assets/img/moving-1400.webp 1400w" sizes="(min-width: 1100px) 20vw, (min-width: 700px) 50vw, 36vw" width="1400" height="1050" loading="lazy" decoding="async" alt="To personer bærer flytteesker og en innpakket stol i en lys oppgang" data-i18n-attr="alt:svc.moving.alt">
-        </figure>
-        <span class="card__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
-        <div class="card__body">
-          <div class="card__top"><span class="card__ico"><svg class="ico"><use href="#i-moving"/></svg></span><span class="card__tag" data-i18n="svc.moving.tag">Flytting</span></div>
-          <h3 data-i18n="svc.moving.name">Flyttehjelp</h3>
-          <p data-i18n="svc.moving.desc">Bæring, lasting, lossing og flytting av møbler – også internt i boligen.</p>
-          <div class="card__actions">
-            <button class="card__add" type="button" data-add="moving" aria-pressed="false"><svg class="ico ico--plus"><use href="#i-plus"/></svg><svg class="ico ico--check"><use href="#i-check"/></svg><span data-i18n="services.add">Legg til</span></button>
-            <a class="card__link link-u" href="#tilbud" data-request="moving"><span data-i18n="services.request">Be om tilbud</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Møbelmontering -->
-      <article class="card card--split" data-service="assembly">
-        <figure class="card__media" data-reveal-img style="--ph:#97826e">
-          <img class="lazy" src="assets/img/assembly-800.webp" srcset="assets/img/assembly-800.webp 800w, assets/img/assembly-1400.webp 1400w" sizes="(min-width: 1100px) 20vw, (min-width: 700px) 50vw, 36vw" width="1400" height="1400" loading="lazy" decoding="async" alt="Hender som monterer en eikehylle med unbrakonøkkel på et tregulv" data-i18n-attr="alt:svc.assembly.alt">
-        </figure>
-        <span class="card__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
-        <div class="card__body">
-          <div class="card__top"><span class="card__ico"><svg class="ico"><use href="#i-assembly"/></svg></span><span class="card__tag" data-i18n="svc.assembly.tag">IKEA og mer</span></div>
-          <h3 data-i18n="svc.assembly.name">Møbelmontering</h3>
-          <p data-i18n="svc.assembly.desc">Montering og demontering av IKEA-møbler og andre merker.</p>
-          <div class="card__actions">
-            <button class="card__add" type="button" data-add="assembly" aria-pressed="false"><svg class="ico ico--plus"><use href="#i-plus"/></svg><svg class="ico ico--check"><use href="#i-check"/></svg><span data-i18n="services.add">Legg til</span></button>
-            <a class="card__link link-u" href="#tilbud" data-request="assembly"><span data-i18n="services.request">Be om tilbud</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
-          </div>
-        </div>
-      </article>
-
       <!-- Snømåking -->
       <article class="card card--tall" data-service="snow">
         <figure class="card__media" data-reveal-img style="--ph:#697f98">
-          <img class="lazy" src="assets/img/snow-800.webp" srcset="assets/img/snow-800.webp 800w, assets/img/snow-1400.webp 1400w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw" width="1400" height="1867" loading="lazy" decoding="async" alt="Person i grønn vinterjakke måker en steinsti fram til et mørkt trehus" data-i18n-attr="alt:svc.snow.alt">
+          <img class="lazy" src="assets/img/snow-800.webp" srcset="assets/img/snow-800.webp 800w, assets/img/snow-1400.webp 1400w" sizes="(min-width: 1100px) 42vw, (min-width: 700px) 50vw, 100vw" width="1400" height="1867" loading="lazy" decoding="async" alt="Person i grønn vinterjakke måker en steinsti fram til et mørkt trehus" data-i18n-attr="alt:svc.snow.alt">
         </figure>
         <span class="card__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
         <div class="card__body">
@@ -1187,6 +1035,23 @@ input[type="date"].input { min-height: 56px; }
           <div class="card__actions">
             <button class="card__add" type="button" data-add="snow" aria-pressed="false"><svg class="ico ico--plus"><use href="#i-plus"/></svg><svg class="ico ico--check"><use href="#i-check"/></svg><span data-i18n="services.add">Legg til</span></button>
             <a class="card__link link-u" href="#tilbud" data-request="snow"><span data-i18n="services.request">Be om tilbud</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Møbelmontering -->
+      <article class="card card--tile" data-service="assembly">
+        <figure class="card__media" data-reveal-img style="--ph:#97826e">
+          <img class="lazy" src="assets/img/assembly-800.webp" srcset="assets/img/assembly-800.webp 800w, assets/img/assembly-1400.webp 1400w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 33vw, 36vw" width="1400" height="1400" loading="lazy" decoding="async" alt="Hender som monterer en eikehylle med unbrakonøkkel på et tregulv" data-i18n-attr="alt:svc.assembly.alt">
+        </figure>
+        <span class="card__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
+        <div class="card__body">
+          <div class="card__top"><span class="card__ico"><svg class="ico"><use href="#i-assembly"/></svg></span><span class="card__tag" data-i18n="svc.assembly.tag">IKEA og mer</span></div>
+          <h3 data-i18n="svc.assembly.name">Møbelmontering</h3>
+          <p data-i18n="svc.assembly.desc">Montering og demontering av IKEA-møbler og andre merker.</p>
+          <div class="card__actions">
+            <button class="card__add" type="button" data-add="assembly" aria-pressed="false"><svg class="ico ico--plus"><use href="#i-plus"/></svg><svg class="ico ico--check"><use href="#i-check"/></svg><span data-i18n="services.add">Legg til</span></button>
+            <a class="card__link link-u" href="#tilbud" data-request="assembly"><span data-i18n="services.request">Be om tilbud</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
           </div>
         </div>
       </article>
@@ -1226,7 +1091,7 @@ input[type="date"].input { min-height: 56px; }
       </article>
 
       <!-- Rengjøring (styres av CONFIG.features.cleaning) -->
-      <article class="card card--tile is-soon" data-service="clean" data-gated="cleaning">
+      <article class="card card--tile is-soon" data-service="clean" data-gated="cleaning" hidden>
         <figure class="card__media" data-reveal-img style="--ph:#a5937b">
           <img class="lazy" src="assets/img/clean-800.webp" srcset="assets/img/clean-800.webp 800w, assets/img/clean-1400.webp 1400w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 36vw" width="1400" height="1050" loading="lazy" decoding="async" alt="Hånd i grønn hanske tørker av en benkeplate i eik" data-i18n-attr="alt:svc.clean.alt">
         </figure>
@@ -1239,25 +1104,6 @@ input[type="date"].input { min-height: 56px; }
           <div class="card__actions" data-active-only hidden>
             <button class="card__add" type="button" data-add="clean" aria-pressed="false"><svg class="ico ico--plus"><use href="#i-plus"/></svg><svg class="ico ico--check"><use href="#i-check"/></svg><span data-i18n="services.add">Legg til</span></button>
             <a class="card__link link-u" href="#tilbud" data-request="clean"><span data-i18n="services.request">Be om tilbud</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
-          </div>
-          <div class="card__actions" data-soon-only><span class="card__soon" data-i18n="services.soonNote">Vi åpner for bestilling snart</span></div>
-        </div>
-      </article>
-
-      <!-- Flyttevask (styres av CONFIG.features.cleaning) -->
-      <article class="card card--tile is-soon" data-service="moveclean" data-gated="cleaning">
-        <figure class="card__media" data-reveal-img style="--ph:#a7957d">
-          <img class="lazy" src="assets/img/moveclean-800.webp" srcset="assets/img/moveclean-800.webp 800w, assets/img/moveclean-1400.webp 1400w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 36vw" width="1400" height="1050" loading="lazy" decoding="async" alt="Tom, nyvasket leilighet med fiskebensparkett og høye vinduer" data-i18n-attr="alt:svc.moveclean.alt">
-        </figure>
-        <span class="card__badge" data-soon-only data-i18n="services.soon">Kommer snart</span>
-        <span class="card__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
-        <div class="card__body">
-          <div class="card__top"><span class="card__ico"><svg class="ico"><use href="#i-moveclean"/></svg></span><span class="card__tag" data-i18n="svc.moveclean.tag">Før og etter flytting</span></div>
-          <h3 data-i18n="svc.moveclean.name">Flyttevask</h3>
-          <p data-i18n="svc.moveclean.desc">Grundig vask før eller etter flytting, slik at boligen er klar for neste kapittel.</p>
-          <div class="card__actions" data-active-only hidden>
-            <button class="card__add" type="button" data-add="moveclean" aria-pressed="false"><svg class="ico ico--plus"><use href="#i-plus"/></svg><svg class="ico ico--check"><use href="#i-check"/></svg><span data-i18n="services.add">Legg til</span></button>
-            <a class="card__link link-u" href="#tilbud" data-request="moveclean"><span data-i18n="services.request">Be om tilbud</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
           </div>
           <div class="card__actions" data-soon-only><span class="card__soon" data-i18n="services.soonNote">Vi åpner for bestilling snart</span></div>
         </div>
@@ -1284,21 +1130,6 @@ input[type="date"].input { min-height: 56px; }
   </div>
 </section>
 
-<!-- Marquee -->
-<div class="marquee" data-theme="lichen" aria-hidden="true">
-  <div class="marquee__track">
-    <div class="marquee__group">
-      <span class="marquee__item" data-i18n="svc.paint.name">Maling</span>
-      <span class="marquee__item" data-i18n="svc.moving.name">Flyttehjelp</span>
-      <span class="marquee__item" data-i18n="svc.assembly.name">Møbelmontering</span>
-      <span class="marquee__item" data-i18n="svc.snow.name">Snømåking</span>
-      <span class="marquee__item" data-i18n="svc.garden.name">Hagearbeid</span>
-      <span class="marquee__item" data-i18n="marquee.organize">Rydding</span>
-      <span class="marquee__item" data-i18n="svc.tasks.tag">Småjobber</span>
-      <span class="marquee__item" data-i18n="marquee.free">Gratis tilbud</span>
-    </div>
-  </div>
-</div>
 
 <!-- =====================================================================
      ÅRSTIDER – horisontal scroll
@@ -1334,12 +1165,12 @@ input[type="date"].input { min-height: 56px; }
         </li>
         <li class="season" data-season="summer">
           <figure class="season__media" style="--ph:#a2927b">
-            <img class="lazy" src="assets/img/summer-800.webp" srcset="assets/img/summer-800.webp 800w, assets/img/summer-1400.webp 1400w" sizes="(min-width: 1024px) 40vw, 82vw" width="1400" height="1751" loading="lazy" decoding="async" alt="Solfylt leilighet på innflyttingsdagen med flytteesker og en nymontert hylle" data-i18n-attr="alt:season.summer.alt">
+            <img class="lazy" src="assets/img/summer-800.webp" srcset="assets/img/summer-800.webp 800w, assets/img/summer-1400.webp 1400w" sizes="(min-width: 1024px) 40vw, 82vw" width="1400" height="1751" loading="lazy" decoding="async" alt="Solfylt leilighet med pappesker og en nymontert hylle" data-i18n-attr="alt:season.summer.alt">
             <div class="season__name"><h3 data-i18n="season.summer.name">Sommer</h3><span data-i18n="season.summer.months">jun – aug</span></div>
           </figure>
           <div class="season__body">
-            <p data-i18n="season.summer.text">Flyttesesong og lange kvelder. Vi bærer, monterer og klipper gresset.</p>
-            <div class="season__chips" data-chips="moving,assembly,garden"></div>
+            <p data-i18n="season.summer.text">Lange kvelder og grønne hager. Vi monterer, rydder og klipper gresset.</p>
+            <div class="season__chips" data-chips="assembly,garden,organize"></div>
           </div>
         </li>
         <li class="season" data-season="autumn">
@@ -1363,92 +1194,20 @@ input[type="date"].input { min-height: 56px; }
   <div class="seasons__progress" aria-hidden="true"><i></i></div>
 </section>
 
-<!-- =====================================================================
-     SLIK FUNGERER DET – sticky visual + steg
-     ===================================================================== -->
-<section class="how" id="slik-fungerer-det" data-theme="paper" aria-labelledby="how-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="label" data-reveal data-i18n="how.label">Slik fungerer det</p>
-      <h2 class="h2" id="how-title" data-split data-i18n="how.title">Tre steg. <em>Null</em> stress.</h2>
-      <p class="lead" data-reveal data-i18n="how.lead">Fra første melding til ferdig jobb – enkelt, raskt og helt uten forpliktelser.</p>
-    </div>
-
-    <div class="how__grid">
-      <div class="how__visual" aria-hidden="true">
-        <div class="how__dots"><i class="is-on"></i><i></i><i></i></div>
-        <span class="how__count" data-how-count>1/3</span>
-
-        <div class="screen" data-screen="0">
-          <div class="ui">
-            <div class="ui__head"><span data-i18n="mock.1.title">Ny forespørsel</span><small data-i18n="mock.1.step">Steg 1 av 2</small></div>
-            <div class="ui__chips">
-              <span class="ui__chip on"><svg class="ico"><use href="#i-check"/></svg><span data-i18n="svc.paint.name">Maling</span></span>
-              <span class="ui__chip on"><svg class="ico"><use href="#i-check"/></svg><span data-i18n="svc.moving.name">Flyttehjelp</span></span>
-              <span class="ui__chip"><span data-i18n="svc.snow.name">Snømåking</span></span>
-              <span class="ui__chip"><span data-i18n="svc.assembly.name">Møbelmontering</span></span>
-            </div>
-            <div class="ui__lines"><i></i><i></i><i></i></div>
-            <div class="ui__thumbs">
-              <img src="assets/img/paint-800.webp" alt="" width="64" height="64" loading="lazy">
-              <img src="assets/img/moving-800.webp" alt="" width="64" height="64" loading="lazy">
-              <img src="assets/img/tasks-800.webp" alt="" width="64" height="64" loading="lazy">
-            </div>
-            <div class="ui__btn"><span data-i18n="mock.1.send">Send forespørsel</span><svg class="ico"><use href="#i-arrow"/></svg></div>
-          </div>
-        </div>
-
-        <div class="screen" data-screen="1">
-          <div class="ui">
-            <div class="ui__head"><span data-i18n="mock.2.title">Tilbudet ditt er klart</span><small data-i18n="mock.2.free">Gratis</small></div>
-            <div>
-              <div class="ui__row"><svg class="ico"><use href="#i-check"/></svg><span data-i18n="mock.2.r1">Omfang og tidsbruk</span></div>
-              <div class="ui__row"><svg class="ico"><use href="#i-calendar"/></svg><span data-i18n="mock.2.r2">Forslag til dato</span></div>
-              <div class="ui__row"><svg class="ico"><use href="#i-chat"/></svg><span data-i18n="mock.2.r3">Personlig oppfølging</span></div>
-            </div>
-            <span class="ui__badge" data-i18n="mock.2.badge">Gratis og uforpliktende</span>
-            <div class="ui__btn"><span data-i18n="mock.2.accept">Takk ja</span></div>
-            <div class="ui__btn ui__btn--light"><span data-i18n="mock.2.ask">Still et spørsmål</span></div>
-          </div>
-        </div>
-
-        <div class="screen" data-screen="2">
-          <div class="ui">
-            <div class="ui__head"><span data-i18n="mock.3.title">Avtalt</span><small data-i18n="mock.3.when">Lørdag · 10:00</small></div>
-            <div class="ui__cal">
-              <span>M</span><span>T</span><span>O</span><span>T</span><span>F</span><span>L</span><span>S</span>
-              <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span class="on">13</span><span>14</span>
-              <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
-            </div>
-            <div class="ui__done"><span><svg class="ico"><use href="#i-check"/></svg></span><b data-i18n="mock.3.done">Det er ordna.</b></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="how__steps">
-        <span class="how__line" aria-hidden="true"><i></i></span>
-        <ol>
-        <li class="step is-active">
-          <span class="step__n" aria-hidden="true">1</span>
-          <h3 data-i18n="how.1.t">Fortell oss hva du trenger</h3>
-          <p data-i18n="how.1.d">Velg tjenester og legg igjen navn og telefon. Det tar bare et minutt.</p>
-        </li>
-        <li class="step">
-          <span class="step__n" aria-hidden="true">2</span>
-          <h3 data-i18n="how.2.t">Få et gratis tilbud</h3>
-          <p data-i18n="how.2.d">Vi går gjennom forespørselen og sender deg et personlig tilbud – gratis og helt uforpliktende.</p>
-        </li>
-        <li class="step">
-          <span class="step__n" aria-hidden="true">3</span>
-          <h3 data-i18n="how.3.t">Vi tar oss av jobben</h3>
-          <p data-i18n="how.3.d">Vi kommer til avtalt tid, gjør jobben ordentlig og rydder etter oss. Du får tiden din tilbake.</p>
-          <a class="btn btn--primary how__cta magnetic" href="#tilbud"><span class="btn__txt"><span class="btn__label" data-i18n="cta.start">Start forespørselen</span></span><svg class="ico ico--arrow"><use href="#i-arrow"/></svg></a>
-        </li>
-        </ol>
-      </div>
+<!-- Marquee -->
+<div class="marquee" data-theme="lichen" aria-hidden="true">
+  <div class="marquee__track">
+    <div class="marquee__group">
+      <span class="marquee__item" data-i18n="svc.paint.name">Maling</span>
+      <span class="marquee__item" data-i18n="svc.assembly.name">Møbelmontering</span>
+      <span class="marquee__item" data-i18n="svc.snow.name">Snømåking</span>
+      <span class="marquee__item" data-i18n="svc.garden.name">Hagearbeid</span>
+      <span class="marquee__item" data-i18n="marquee.organize">Rydding</span>
+      <span class="marquee__item" data-i18n="svc.tasks.tag">Småjobber</span>
+      <span class="marquee__item" data-i18n="marquee.free">Gratis tilbud</span>
     </div>
   </div>
-</section>
+</div>
 
 <!-- =====================================================================
      TILBUDSSKJEMA – flertrinns
@@ -1580,69 +1339,9 @@ input[type="date"].input { min-height: 56px; }
 </section>
 
 <!-- =====================================================================
-     OM OSS
-     ===================================================================== -->
-<section class="about" id="om-oss" data-theme="sand" aria-labelledby="about-title">
-  <div class="wrap">
-    <div class="about__top">
-      <p class="label" data-reveal data-i18n="about.label">Om oss</p>
-      <h2 class="h2" id="about-title" data-split data-i18n="about.title">Ekte folk. <em>Ikke</em> et callsenter.</h2>
-      <div class="about__story" data-reveal>
-        <p data-i18n="about.p1">Vi er to unge argentinere som har gjort Norge til vårt hjem. Vi startet <span data-brand>Ordna</span> fordi vi vet hvor mye tid praktiske oppgaver tar i en travel hverdag.</p>
-        <p data-i18n="about.p2">Vi er nye – og det betyr at hver eneste jobb teller. Derfor møter vi opp når vi har sagt, holder det vi lover og behandler hjemmet ditt som vårt eget. Målet er enkelt: å bygge et navn folk anbefaler videre.</p>
-      </div>
-    </div>
-
-    <!-- Bytt ut plassholderne med ekte bilder: legg inn <img src="assets/img/grunnlegger-1.webp" alt="..."> i .founder__photo -->
-    <div class="founders">
-      <figure class="founder" data-reveal>
-        <div class="founder__photo">
-          <div class="founder__ph"><span aria-hidden="true">1</span><span class="sr-only" data-i18n="about.photoSr">Plass til bilde av grunnlegger</span><em data-i18n="about.photo" style="font-style:normal">Bilde kommer</em></div>
-        </div>
-        <figcaption>
-          <h3 data-founder-name="0">Navn Etternavn</h3>
-          <p data-i18n="about.role">Medgründer · Fra Argentina, bosatt i Norge</p>
-        </figcaption>
-      </figure>
-      <figure class="founder" data-reveal>
-        <div class="founder__photo">
-          <div class="founder__ph"><span aria-hidden="true">2</span><span class="sr-only" data-i18n="about.photoSr">Plass til bilde av grunnlegger</span><em data-i18n="about.photo" style="font-style:normal">Bilde kommer</em></div>
-        </div>
-        <figcaption>
-          <h3 data-founder-name="1">Navn Etternavn</h3>
-          <p data-i18n="about.role">Medgründer · Fra Argentina, bosatt i Norge</p>
-        </figcaption>
-      </figure>
-      <!-- Alltid på spansk (for spansktalende kunder); oversettelsen under følger valgt språk -->
-      <aside class="hola" data-reveal>
-        <strong lang="es">¡Hablamos español!</strong>
-        <p class="hola__es" lang="es">Somos argentinos. También podés contactarnos en español: escribinos o llamanos cuando quieras.</p>
-        <p class="hola__tr" data-i18n="about.hola">Spansk er morsmålet vårt – du kan også kontakte oss på spansk.</p>
-        <div class="hola__actions" lang="es">
-          <a class="hola__btn" href="tel:+4700000000" data-contact="tel"><svg class="ico"><use href="#i-phone"/></svg>Llamar</a>
-          <a class="hola__btn" href="mailto:kontakt@example.com" data-contact="mail"><svg class="ico"><use href="#i-mail"/></svg>Escribir</a>
-        </div>
-      </aside>
-    </div>
-
-    <div class="values">
-      <h3 class="values__title" data-split data-i18n="values.title">Dette kan du forvente av oss</h3>
-      <ul class="values__grid" data-stagger>
-        <li class="value"><h4><svg class="ico"><use href="#i-shield"/></svg><span data-i18n="values.1.t">Ansvar</span></h4><p data-i18n="values.1.d">Vi tar eierskap til jobben fra start til slutt.</p></li>
-        <li class="value"><h4><svg class="ico"><use href="#i-clock"/></svg><span data-i18n="values.2.t">Punktlighet</span></h4><p data-i18n="values.2.d">Avtalt tid er avtalt tid. Blir noe forsinket, sier vi fra.</p></li>
-        <li class="value"><h4><svg class="ico"><use href="#i-target"/></svg><span data-i18n="values.3.t">Engasjement</span></h4><p data-i18n="values.3.d">Vi bryr oss om resultatet – ikke bare om å bli ferdige.</p></li>
-        <li class="value"><h4><svg class="ico"><use href="#i-chat"/></svg><span data-i18n="values.4.t">Nærhet</span></h4><p data-i18n="values.4.d">Du snakker direkte med oss som gjør jobben.</p></li>
-        <li class="value"><h4><svg class="ico"><use href="#i-eye"/></svg><span data-i18n="values.5.t">Øye for detaljer</span></h4><p data-i18n="values.5.d">Rette kanter, ryddige flater og ingenting liggende igjen.</p></li>
-        <li class="value"><h4><svg class="ico"><use href="#i-star"/></svg><span data-i18n="values.6.t">Godt omdømme</span></h4><p data-i18n="values.6.d">Vi bygger navnet vårt én fornøyd kunde om gangen.</p></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- =====================================================================
      FAQ
      ===================================================================== -->
-<section class="faq" id="sporsmal" data-theme="forest" aria-labelledby="faq-title">
+<section class="faq" id="sporsmal" data-theme="sand" aria-labelledby="faq-title">
   <div class="wrap faq__grid">
     <div class="faq__head">
       <p class="label" data-i18n="faq.label">Spørsmål og svar</p>
@@ -1662,7 +1361,7 @@ input[type="date"].input { min-height: 56px; }
       <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-5" id="qa-5-q"><span data-i18n="faq.5.q">Hvordan kontakter jeg dere?</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
         <div class="qa__a" id="qa-5" role="region" aria-labelledby="qa-5-q"><div><p data-i18n="faq.5.a">Enklest via skjemaet på denne siden. Du kan også ringe oss på <span data-contact-text="phone">+47 000 00 000</span> eller sende e-post til <span data-contact-text="email">kontakt@example.com</span>.</p></div></div></div>
       <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-6" id="qa-6-q"><span data-i18n="faq.6.q">Hvor lang tid i forveien bør jeg bestille?</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
-        <div class="qa__a" id="qa-6" role="region" aria-labelledby="qa-6-q"><div><p data-i18n="faq.6.a">Jo før, jo bedre – særlig i travle perioder som flyttesesongen om sommeren og etter kraftig snøfall. Send en forespørsel, så finner vi et tidspunkt som passer.</p></div></div></div>
+        <div class="qa__a" id="qa-6" role="region" aria-labelledby="qa-6-q"><div><p data-i18n="faq.6.a">Jo før, jo bedre – særlig i travle perioder, som etter kraftig snøfall og når hagesesongen starter. Send en forespørsel, så finner vi et tidspunkt som passer.</p></div></div></div>
       <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-7" id="qa-7-q"><span data-i18n="faq.7.q">Kan jeg sende bilder av jobben?</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
         <div class="qa__a" id="qa-7" role="region" aria-labelledby="qa-7-q"><div><p data-i18n="faq.7.a">Ja, gjerne! Du kan laste opp bilder direkte i skjemaet. Bilder hjelper oss å forstå oppgaven og gi et mer presist tilbud.</p></div></div></div>
       <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-8" id="qa-8-q"><span data-i18n="faq.8.q">Er det jobber dere ikke tar?</span><span class="qa__icon" aria-hidden="true"></span></button></h3>
@@ -1704,23 +1403,17 @@ input[type="date"].input { min-height: 56px; }
       <nav class="footer__col" data-i18n-attr="aria-label:footer.services" aria-label="Tjenester">
         <h4 data-i18n="footer.services">Tjenester</h4>
         <a href="#tjenester" data-i18n="svc.paint.name">Maling</a>
-        <a href="#tjenester" data-i18n="svc.moving.name">Flyttehjelp</a>
         <a href="#tjenester" data-i18n="svc.assembly.name">Møbelmontering</a>
         <a href="#tjenester" data-i18n="svc.snow.name">Snømåking</a>
         <a href="#tjenester" data-i18n="svc.garden.name">Hagearbeid</a>
         <a href="#tjenester" data-i18n="svc.organize.name">Rydding og organisering</a>
-      </nav>
-      <nav class="footer__col" data-i18n-attr="aria-label:footer.company" aria-label="Selskapet">
-        <h4 data-i18n="footer.company">Selskapet</h4>
-        <a href="#om-oss" data-i18n="nav.about">Om oss</a>
-        <a href="#slik-fungerer-det" data-i18n="nav.how">Slik fungerer det</a>
-        <a href="#sporsmal" data-i18n="nav.faq">Spørsmål</a>
       </nav>
       <div class="footer__col">
         <h4 data-i18n="footer.contact">Kontakt</h4>
         <a href="tel:+4700000000" data-contact="tel"><span data-contact-text="phone">+47 000 00 000</span></a>
         <a href="mailto:kontakt@example.com" data-contact="mail"><span data-contact-text="email">kontakt@example.com</span></a>
         <a href="#tilbud" data-i18n="cta.quoteLong">Få gratis tilbud</a>
+        <a href="#sporsmal" data-i18n="nav.faq">Spørsmål</a>
       </div>
     </div>
 
@@ -1791,25 +1484,22 @@ const CONFIG = {
     maxFileMB: 10
   },
   features: {
-    // Rengjøring + Flyttevask: 'active' (kan bestilles) | 'soon' (vises som «Kommer snart») | 'hidden' (skjules helt)
+    // Rengjøring: 'hidden' (skjules helt) | 'active' (kan bestilles) | 'soon' (vises som «Kommer snart»)
     // Merk: salg av renholdstjenester i Norge krever godkjenning fra Arbeidstilsynet (Renholdsregisteret).
-    cleaning: 'soon'
+    cleaning: 'hidden'
   },
-  founders: ['Navn Etternavn', 'Navn Etternavn'],   // TODO: navnene deres
   company: { orgNumber: '' }                         // Vises i footer når den er fylt ut
 };
 
 /* Tjenestene i skjemaet (rekkefølge = visningsrekkefølge). Tekster ligger i I18N under svc.<id>. */
 const SERVICES = [
   { id: 'paint',     icon: 'i-paint' },
-  { id: 'moving',    icon: 'i-moving' },
   { id: 'assembly',  icon: 'i-assembly' },
   { id: 'snow',      icon: 'i-snow' },
   { id: 'garden',    icon: 'i-garden' },
   { id: 'organize',  icon: 'i-organize' },
   { id: 'tasks',     icon: 'i-tasks' },
-  { id: 'clean',     icon: 'i-clean',     gated: 'cleaning' },
-  { id: 'moveclean', icon: 'i-moveclean', gated: 'cleaning' }
+  { id: 'clean',     icon: 'i-clean',     gated: 'cleaning' }
 ];
 
 /* ==========================================================================
@@ -1820,9 +1510,8 @@ const SERVICES = [
    ========================================================================== */
 const I18N = {
   no: {
-    'meta.title': '{brand} – Hjemmetjenester i Oslo | Maling, flyttehjelp, snømåking og mer',
-    'meta.desc': '{brand} hjelper deg med maling, flyttehjelp, møbelmontering, snømåking, hagearbeid og rydding i Oslo og omegn. Få et gratis og uforpliktende tilbud.',
-    'lang.name': 'Norsk',
+    'meta.title': '{brand} – Hjemmetjenester i Oslo | Maling, møbelmontering, snømåking og mer',
+    'meta.desc': '{brand} hjelper deg med maling, møbelmontering, snømåking, hagearbeid og rydding i Oslo og omegn. Få et gratis og uforpliktende tilbud.',
     'svc.tasks.name': 'Småjobber',
     'services.added': 'Lagt til',
     'services.addAria': 'Legg til {name} i forespørselen',
@@ -1875,46 +1564,37 @@ const I18N = {
     'mail.photos': 'Bilder: {n} (legges ved manuelt)',
     'mail.yes': 'Ja'
   },
-
   en: {
-    'meta.title': '{brand} – Home services in Oslo | Painting, moving help, snow removal and more',
-    'meta.desc': '{brand} helps with painting, moving, furniture assembly, snow removal, gardening and decluttering in Oslo and the surrounding area. Get a free, no-obligation quote.',
-    'lang.name': 'English',
+    'meta.title': '{brand} – Home services in Oslo | Painting, furniture assembly, snow removal and more',
+    'meta.desc': '{brand} helps with painting, furniture assembly, snow removal, gardening and decluttering in Oslo and the surrounding area. Get a free, no-obligation quote.',
     'skip': 'Skip to content',
-    'nav.home': '{brand} – back to top', 'nav.aria': 'Main menu', 'nav.services': 'Services', 'nav.how': 'How it works',
-    'nav.about': 'About us', 'nav.faq': 'FAQ', 'nav.lang': 'Language', 'nav.call': 'Call us',
+    'nav.home': '{brand} – back to top', 'nav.aria': 'Main menu', 'nav.services': 'Services',
+    'nav.faq': 'FAQ', 'nav.lang': 'Language', 'nav.call': 'Call us',
     'nav.menu': 'Menu', 'nav.close': 'Close',
     'cta.quote': 'Free quote', 'cta.quoteLong': 'Get a free quote', 'cta.explore': 'Explore services',
-    'cta.start': 'Start your request', 'cta.call': 'Call us',
-
+    'cta.call': 'Call us',
     'hero.alt': 'Contemporary Scandinavian timber house in the snow at dusk, with warm light in the windows and a cleared path to the door',
     'hero.time': 'Oslo, right now',
     'hero.eyebrow': 'Home services in Oslo and the surrounding area',
     'hero.l1': 'More time for <em>life.</em>',
     'hero.l2': 'We’ll take care of the rest.',
-    'hero.lead': 'Painting, moving help, furniture assembly, snow removal and more – all with one local contact.',
-
+    'hero.lead': 'Painting, furniture assembly, snow removal, gardening and more – all with one local contact.',
     'manifest.label': 'In short',
     'manifest.text': 'We’re two young entrepreneurs from Argentina, living in Norway. We take care of the practical jobs around your home – thoroughly, on time and with a smile – so you can spend your time on what <em>really matters.</em>',
     'pillar.1.t': 'Free quotes', 'pillar.1.d': 'Always free and with no obligation – tailored to your job.',
     'pillar.2.t': 'One contact', 'pillar.2.d': 'Many tasks, one arrangement. You talk directly to us.',
     'pillar.3.t': 'Local in Oslo', 'pillar.3.d': 'We work in Oslo and the surrounding area, subject to availability.',
-
     'life.aria': 'More time for life',
     'life.alt': 'Calm Scandinavian living room on a Sunday morning, with a sofa, a coffee cup and a book in the morning light',
     'life.l1': 'More time for Sunday breakfast.', 'life.l2': 'For a walk in the woods.', 'life.l3': 'For the people you love.',
-
     'services.label': 'Services',
     'services.title': 'What can we <em>help</em> you with?',
     'services.lead': 'Choose one or more services and we’ll put together a personal quote tailored to your job.',
     'services.add': 'Add', 'services.added': 'Added', 'services.request': 'Request a quote',
     'services.soon': 'Coming soon', 'services.soonNote': 'Bookings open soon',
     'services.addAria': 'Add {name} to your request', 'services.removeAria': 'Remove {name} from your request',
-
     'svc.paint.alt': 'Hand rolling warm white paint onto a living room wall', 'svc.paint.tag': 'Interior', 'svc.paint.name': 'Painting',
     'svc.paint.desc': 'Interior wall painting and a fresh new look for any room. We cover up, paint and clean up after ourselves.',
-    'svc.moving.alt': 'Two people carrying moving boxes and a wrapped chair through a bright stairwell', 'svc.moving.tag': 'Moving', 'svc.moving.name': 'Moving help',
-    'svc.moving.desc': 'Carrying, loading, unloading and moving furniture – also within your home.',
     'svc.assembly.alt': 'Hands assembling an oak shelf with an Allen key on a wooden floor', 'svc.assembly.tag': 'IKEA and more', 'svc.assembly.name': 'Furniture assembly',
     'svc.assembly.desc': 'Assembly and disassembly of IKEA furniture and other brands.',
     'svc.snow.alt': 'Person in a green winter jacket shovelling a stone path to a dark timber house', 'svc.snow.tag': 'Winter', 'svc.snow.name': 'Snow removal',
@@ -1925,15 +1605,12 @@ const I18N = {
     'svc.organize.desc': 'We tidy, sort and clear out basements, garages and storage rooms.',
     'svc.clean.alt': 'Hand in a green glove wiping an oak worktop', 'svc.clean.tag': 'Home and storage', 'svc.clean.name': 'Cleaning',
     'svc.clean.desc': 'Cleaning of houses, apartments, rooms, basements, garages and storage spaces.',
-    'svc.moveclean.alt': 'Empty, freshly cleaned apartment with herringbone parquet and tall windows', 'svc.moveclean.tag': 'Before and after a move', 'svc.moveclean.name': 'Move-out cleaning',
-    'svc.moveclean.desc': 'Thorough cleaning before or after a move, so the home is ready for its next chapter.',
     'svc.tasks.alt': 'Two hands hanging a framed print with a spirit level above a green toolbox', 'svc.tasks.tag': 'Odd jobs', 'svc.tasks.name': 'Odd jobs',
     'svc.tasks.headline': 'Something else on your list?',
     'svc.tasks.desc': 'Small practical tasks around the home: hanging pictures, carrying, simple fixes and anything else that doesn’t require a trade certificate. Describe the job and we’ll get back to you.',
     'svc.tasks.note': 'We don’t do electrical, gas or plumbing work.',
     'svc.tasks.cta': 'Describe the job',
     'marquee.organize': 'Decluttering', 'marquee.free': 'Free quotes',
-
     'seasons.label': 'All year round',
     'seasons.title': 'A home through the <em>whole</em> year.',
     'seasons.lead': 'Oslo has four distinct seasons – each with its own tasks. We’re ready for all of them.',
@@ -1942,22 +1619,10 @@ const I18N = {
     'season.winter.text': 'Snow in the driveway and dark afternoons. We shovel – and take on the indoor projects you’ve been putting off.',
     'season.spring.alt': 'Wheelbarrow full of branches in a Norwegian garden in spring, with birches in fresh leaf', 'season.spring.name': 'Spring', 'season.spring.months': 'Mar – May',
     'season.spring.text': 'Time to clear out the storage room, sort the garage and get the garden ready for summer.',
-    'season.summer.alt': 'Sunny apartment on moving-in day with boxes and a freshly assembled shelf', 'season.summer.name': 'Summer', 'season.summer.months': 'Jun – Aug',
-    'season.summer.text': 'Moving season and long evenings. We carry, assemble and mow the lawn.',
+    'season.summer.alt': 'Sunny apartment with cardboard boxes and a freshly assembled shelf', 'season.summer.name': 'Summer', 'season.summer.months': 'Jun – Aug',
+    'season.summer.text': 'Long evenings and green gardens. We assemble, tidy up and mow the lawn.',
     'season.autumn.alt': 'Raking yellow birch leaves on a lawn in front of a dark timber house', 'season.autumn.name': 'Autumn', 'season.autumn.months': 'Sep – Nov',
     'season.autumn.text': 'Leaves on the lawn and fresh walls before winter. We rake, paint and get things ready.',
-
-    'how.label': 'How it works',
-    'how.title': 'Three steps. <em>Zero</em> stress.',
-    'how.lead': 'From first message to finished job – simple, quick and with no obligation.',
-    'how.1.t': 'Tell us what you need', 'how.1.d': 'Choose services and leave your name and phone number. It only takes a minute.',
-    'how.2.t': 'Get a free quote', 'how.2.d': 'We review your request and send you a personal quote – free and with no obligation.',
-    'how.3.t': 'We take care of the job', 'how.3.d': 'We arrive at the agreed time, do the job properly and clean up after ourselves. You get your time back.',
-    'mock.1.title': 'New request', 'mock.1.step': 'Step 1 of 2', 'mock.1.send': 'Send request',
-    'mock.2.title': 'Your quote is ready', 'mock.2.free': 'Free', 'mock.2.r1': 'Scope and time needed', 'mock.2.r2': 'Suggested date',
-    'mock.2.r3': 'Personal follow-up', 'mock.2.badge': 'Free, no obligation', 'mock.2.accept': 'Yes, please', 'mock.2.ask': 'Ask a question',
-    'mock.3.title': 'Booked', 'mock.3.when': 'Saturday · 10:00', 'mock.3.done': 'All sorted.',
-
     'quote.label': 'Free quote',
     'quote.title': 'Tell us what you <em>need.</em>',
     'quote.lead': 'It only takes a minute. You’ll get a personal quote – free and with no obligation.',
@@ -1977,23 +1642,6 @@ const I18N = {
     'f.name': 'Name', 'f.namePh': 'First and last name', 'f.phone': 'Phone', 'f.email': 'Email', 'f.emailPh': 'name@example.com',
     'f.consent': 'I agree that {brand} may use my details to respond to this request.', 'f.privacyLink': 'Read the privacy notice',
     'f.remove': 'Remove {file}',
-
-    'about.label': 'About us',
-    'about.title': 'Real people. <em>Not</em> a call centre.',
-    'about.p1': 'We’re two young Argentinians who have made Norway our home. We started {brand} because we know how much time practical tasks take in a busy everyday life.',
-    'about.p2': 'We’re new – which means every single job counts. That’s why we show up when we said we would, keep our promises and treat your home like our own. The goal is simple: to build a name people recommend to others.',
-    'about.photoSr': 'Space for a photo of a founder', 'about.photo': 'Photo coming soon',
-    'about.role': 'Co-founder · From Argentina, living in Norway',
-    'about.hola': 'Spanish is our native language – you can also contact us in Spanish.',
-    'values.title': 'What you can expect from us',
-    'values.1.t': 'Responsibility', 'values.1.d': 'We take ownership of the job from start to finish.',
-    'values.2.t': 'Punctuality', 'values.2.d': 'An agreed time is an agreed time. If anything is delayed, we let you know.',
-    'values.3.t': 'Commitment', 'values.3.d': 'We care about the result – not just about getting it done.',
-    'values.4.t': 'Closeness', 'values.4.d': 'You talk directly to the people doing the job.',
-    'values.5.t': 'Attention to detail', 'values.5.d': 'Clean edges, tidy surfaces and nothing left behind.',
-    'values.6.t': 'A good reputation', 'values.6.d': 'We’re building our name one happy customer at a time.',
-
-
     'faq.label': 'Questions & answers', 'faq.title': 'Wondering about <em>something?</em>',
     'faq.lead': 'Can’t find the answer? Get in touch and we’ll help.', 'faq.cta': 'Ask a question',
     'faq.1.q': 'Is the quote free?', 'faq.1.a': 'Yes. Every quote is free and with no obligation. It’s entirely up to you whether to go ahead.',
@@ -2001,18 +1649,16 @@ const I18N = {
     'faq.3.q': 'Do I need to provide the materials?', 'faq.3.a': 'It depends on the job. You can buy the materials yourself, or we can agree that we bring what’s needed. We’ll sort this out together before the quote is final.',
     'faq.4.q': 'Which areas do you cover?', 'faq.4.a': 'We work in Oslo and the surrounding area, subject to availability. Not sure if we cover your address? Just ask.',
     'faq.5.q': 'How can I contact you?', 'faq.5.a': 'The easiest way is the form on this page. You can also call us on {phone} or email {email}.',
-    'faq.6.q': 'How far in advance should I book?', 'faq.6.a': 'The sooner the better – especially in busy periods like the summer moving season and after heavy snowfall. Send a request and we’ll find a time that suits you.',
+    'faq.6.q': 'How far in advance should I book?', 'faq.6.a': 'The sooner the better – especially in busy periods, like after heavy snowfall and when garden season starts. Send a request and we’ll find a time that suits you.',
     'faq.7.q': 'Can I send photos of the job?', 'faq.7.a': 'Yes, please! You can upload photos directly in the form. Photos help us understand the task and give a more accurate quote.',
     'faq.8.q': 'Are there jobs you don’t do?', 'faq.8.a': 'Yes. We don’t do work that requires authorisation or a trade certificate, such as electrical work, gas installation or plumbing.',
-
     'final.label': 'Ready when you are',
     'final.title': 'Ready for more time for <em>life?</em>',
     'final.text': 'Tell us what you need and we’ll get back to you with a free quote.',
     'footer.tag': 'Home services in Oslo and the surrounding area. More time for life – we take care of the rest.',
-    'footer.services': 'Services', 'footer.company': 'Company', 'footer.contact': 'Contact', 'footer.privacy': 'Privacy',
+    'footer.services': 'Services', 'footer.contact': 'Contact', 'footer.privacy': 'Privacy',
     'footer.made': 'Made with care in Oslo.',
     'pick.cta': 'Continue', 'pick.one': '{n} service selected', 'pick.many': '{n} services selected',
-
     'privacy.title': 'Privacy',
     'privacy.p1': 'When you send a request, we use the details you provide – name, phone, email, address or area, description and any photos – only to reply to you and prepare a quote.',
     'privacy.h2': 'Sharing and storage',
@@ -2021,7 +1667,6 @@ const I18N = {
     'privacy.p3': 'You can request access, correction or deletion at any time by contacting us at {email}.',
     'privacy.h4': 'Cookies',
     'privacy.p4': 'This site uses no tracking cookies. Your language choice and a draft of the form are stored only locally in your browser.',
-
     'err.services': 'Please choose at least one service.',
     'err.address': 'Please enter an address or area.',
     'err.date': 'Choose a date from today onwards.',
@@ -2143,19 +1788,18 @@ function setLang(lang, { silent = false } = {}) {
   if (!silent) saveDraft();
 }
 
+/* Språkbytte: teksten tones kort ut og inn igjen – ingen overlegg, siden blir stående. */
 function switchLang(lang) {
   if (lang === state.lang) return;
-  if (!ANIM) { setLang(lang); return; }
-  const c = $('.curtain'), label = $('span', c);
-  label.innerHTML = '<em>' + esc(I18N[lang]['lang.name'] || I18N.no['lang.name']) + '</em>';
-  gsap.timeline()
-    .set(c, { visibility: 'visible' })
-    .fromTo(c, { yPercent: 100 }, { yPercent: 0, duration: .45, ease: 'expo.inOut' })
-    .fromTo(label, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .35, ease: 'expo.out' }, '-=.15')
-    .add(() => { setLang(lang); ScrollTrigger.refresh(); })
-    .to(label, { yPercent: -50, opacity: 0, duration: .25, ease: 'power2.in' }, '+=.1')
-    .to(c, { yPercent: -100, duration: .5, ease: 'expo.inOut' }, '-=.1')
-    .set(c, { visibility: 'hidden' });
+  if (REDUCED) { setLang(lang); if (HAS_GSAP) ScrollTrigger.refresh(); return; }
+  clearTimeout(switchLang.t1); clearTimeout(switchLang.t2);
+  root.classList.remove('lang-in'); root.classList.add('lang-out');
+  switchLang.t1 = setTimeout(() => {
+    setLang(lang);
+    if (HAS_GSAP) ScrollTrigger.refresh();
+    root.classList.replace('lang-out', 'lang-in');
+    switchLang.t2 = setTimeout(() => root.classList.remove('lang-in'), 400);
+  }, 170);
 }
 
 function fillBrand() {
@@ -2169,7 +1813,6 @@ function fillContacts() {
 }
 function fillStatic() {
   $$('[data-year]').forEach(s => { s.textContent = new Date().getFullYear(); });
-  $$('[data-founder-name]').forEach(h => { const n = CONFIG.founders[+h.dataset.founderName]; if (n) h.textContent = n; });
   if (CONFIG.company.orgNumber) { $$('[data-org]').forEach(s => { s.hidden = false; }); $$('[data-org-number]').forEach(s => { s.textContent = CONFIG.company.orgNumber; }); }
 }
 
@@ -2270,12 +1913,13 @@ function initServiceControls() {
   const mode = CONFIG.features.cleaning;
   $$('[data-gated="cleaning"]').forEach(card => {
     if (mode === 'hidden') { card.remove(); return; }
+    card.hidden = false;
     const active = mode === 'active';
     card.classList.toggle('is-soon', !active);
     $$('[data-soon-only]', card).forEach(n => { n.hidden = active; });
     $$('[data-active-only]', card).forEach(n => { n.hidden = !active; });
   });
-  if (mode === 'hidden') { const b = $('#bento'); if (b) b.classList.add('bento--no-clean'); }
+  const bento = $('#bento'); if (bento) bento.classList.toggle('bento--no-clean', mode === 'hidden');
 
   // Årstids-chips (fra data-chips)
   $$('[data-chips]').forEach(box => {
@@ -2358,7 +2002,7 @@ const Chrome = {
         links.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + en.target.id)));
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['tjenester', 'slik-fungerer-det', 'om-oss', 'sporsmal', 'tilbud', 'top'].forEach(id => { const s = document.getElementById(id); if (s) secIO.observe(s); });
+    ['tjenester', 'sporsmal', 'tilbud', 'top'].forEach(id => { const s = document.getElementById(id); if (s) secIO.observe(s); });
     this.update();
   },
   update() {
@@ -2878,20 +2522,6 @@ function initImages() {
     else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }
   });
 }
-/* «Slik fungerer det» uten animasjonsbibliotek: bytt skjerm når et steg er midt i bildet */
-function initHowFallback() {
-  const steps = $$('.step'), screens = $$('.screen'), dots = $$('.how__dots i'), count = $('[data-how-count]');
-  if (!steps.length) return;
-  const io = new IntersectionObserver(entries => entries.forEach(en => {
-    if (!en.isIntersecting) return;
-    const i = steps.indexOf(en.target);
-    steps.forEach((s, k) => s.classList.toggle('is-active', k === i));
-    dots.forEach((d, k) => d.classList.toggle('is-on', k <= i));
-    screens.forEach((s, k) => { s.style.opacity = k === i ? '1' : '0'; s.style.visibility = k === i ? 'visible' : 'hidden'; });
-    if (count) count.textContent = (i + 1) + '/3';
-  }), { rootMargin: '-45% 0px -45% 0px' });
-  steps.forEach(s => io.observe(s));
-}
 /* Løpende tekstbånd: ren CSS-animasjon, settes på pause når det ikke er synlig */
 function initMarquee() {
   const track = $('.marquee__track'), g = $('.marquee__group');
@@ -2919,7 +2549,6 @@ const Anim = {
     this.reveals();
     this.splitHeadings();
     this.buildScrub();
-    this.how();
     this.parallax();
     this.magnetic();
 
@@ -3058,31 +2687,6 @@ const Anim = {
     });
   },
 
-  /* Slik fungerer det: sticky visual som bytter innhold */
-  how() {
-    const steps = $$('.step'), screens = $$('.screen'), dots = $$('.how__dots i'), count = $('[data-how-count]');
-    let active = 0;
-    const set = i => {
-      if (i === active) return; active = i;
-      steps.forEach((s, k) => s.classList.toggle('is-active', k === i));
-      dots.forEach((d, k) => d.classList.toggle('is-on', k <= i));
-      if (count) count.textContent = (i + 1) + '/3';
-      screens.forEach((s, k) => {
-        if (k === i) gsap.fromTo(s, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: .6, ease: 'power3.out', overwrite: true });
-        else gsap.to(s, { autoAlpha: 0, y: -20, duration: .3, ease: 'power2.in', overwrite: true });
-      });
-    };
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 1024px)', () => {
-      const trig = steps.map((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 58%', end: 'bottom 58%', onToggle: self => self.isActive && set(i) }));
-      return () => trig.forEach(x => x.kill());
-    });
-    mm.add('(max-width: 1023px)', () => {
-      const tw = gsap.fromTo('.how__line i', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.how__steps', start: 'top 75%', end: 'bottom 65%', scrub: .3 } });
-      return () => tw.kill();
-    });
-  },
-
   /* Parallakse på avslutningsbildet */
   parallax() {
     const bg = $('[data-parallax-bg]');
@@ -3133,7 +2737,7 @@ function boot() {
   setLang(startLang, { silent: true });
 
   if (ANIM) Anim.init();
-  else { root.classList.remove('anim-pending', 'is-loading'); initHowFallback(); }
+  else root.classList.remove('anim-pending', 'is-loading');
 
   fitFooterWord();
   addEventListener('resize', debounce(fitFooterWord, 200));

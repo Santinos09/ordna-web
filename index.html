@@ -399,7 +399,7 @@ h1 em, h2 em, h3 em, .final__title em {
 
 /* 09 ── Tjenester (bento) ─────────────────────────────────────────────── */
 .services { padding-block: clamp(56px, 7vw, 110px); }
-.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(clamp(310px, 35vh, 390px), auto); grid-auto-flow: dense; gap: 16px; }
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(clamp(310px, 35vh, 330px), auto); grid-auto-flow: dense; gap: 16px; }
 .card {
   --pad: clamp(18px, 1.8vw, 26px);
   position: relative; isolation: isolate; display: flex; flex-direction: column;
@@ -469,6 +469,7 @@ h1 em, h2 em, h3 em, .final__title em {
 .card--scene .card__media::after { content: ""; position: absolute; inset: 0 0 -1px 0; z-index: 1; pointer-events: none; background:
   linear-gradient(0deg, rgb(var(--bg-rgb)) 0%, rgb(var(--bg-rgb)) 6%, rgba(var(--bg-rgb), .78) 14%, rgba(var(--bg-rgb), .42) 25%, rgba(var(--bg-rgb), .12) 36%, rgba(var(--bg-rgb), 0) 44%); }
 .card--scene .card__media img { scale: 1 !important; }
+.card--scene .card__body, .card--tall.card--snow .card__body { margin-top: calc(-8.2% - var(--pad)); }
 .card--scene .card__ico { background: rgba(244, 240, 232, .12); color: var(--lichen); }
 .card--scene .card__tag { box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .3); }
 .card--scene p { color: rgba(244, 240, 232, .76); }
@@ -557,6 +558,7 @@ h1 em, h2 em, h3 em, .final__title em {
   .card--scene { grid-column: span 6; flex-direction: row; }
   .card--scene .card__media { flex: 0 0 55%; aspect-ratio: 1168 / 768; align-self: center; }
   .card--scene .card__media::after { display: none; }
+  .card--scene .card__body, .card--tall.card--snow .card__body { margin-top: 0; }
   .card--wide { grid-column: span 6; }
 }
 /* Mobil: egen komposisjon – store kort + kompakte rader */
@@ -581,6 +583,7 @@ h1 em, h2 em, h3 em, .final__title em {
   .card--scene { grid-column: auto; flex-direction: column; }
   .card--scene .card__media { flex: none; align-self: stretch; }
   .card--scene .card__media::after { display: block; }
+  .card--scene .card__body, .card--tall.card--snow .card__body { margin-top: calc(-8.2% - var(--pad)); }
   .card--paint { aspect-ratio: auto; }
   .card--paint .card__media { position: relative; inset: auto; }
   .card--paint .card__media::after { background: linear-gradient(0deg, var(--forest-3) 0%, var(--forest-3) 6%, rgba(15, 36, 25, .8) 16%, rgba(15, 36, 25, .4) 30%, rgba(15, 36, 25, 0) 46%); }
@@ -1097,8 +1100,10 @@ input[type="date"].input { min-height: 56px; }
 
       <!-- Rydding og organisering -->
       <article class="card card--scene" data-service="organize">
-        <figure class="card__media" data-reveal-img style="--ph:#897766">
-          <img class="lazy" src="assets/img/organize-800.webp" srcset="assets/img/organize-800.webp 800w, assets/img/organize-1400.webp 1400w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 55vw, 100vw" width="1400" height="1050" loading="lazy" decoding="async" alt="Ryddig kjellerbod med merkede oppbevaringsbokser, sykkel og ski på veggen" data-i18n-attr="alt:svc.organize.alt">
+        <figure class="card__media" data-reveal-img style="--ph:#a39684">
+          <img class="lazy" src="assets/img/organize-duo-960.webp" srcset="assets/img/organize-duo-960.webp 960w, assets/img/organize-duo-1536.webp 1536w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 55vw, 100vw" width="1536" height="1010" loading="lazy" decoding="async" alt="Illustrasjon av de to gutta bak Husivo som rydder i en kjeller: den ene bretter klær ned i en oppbevaringsboks, den andre setter en eske på hylla" data-i18n-attr="alt:svc.organize.alt">
+          <!-- Kort video uten lyd (i loop). Lastes først når den trengs; illustrasjonen over vises ellers. -->
+          <video class="card__video" data-card-video data-src="assets/video/organize-duo.mp4" data-src-small="assets/video/organize-duo-sm.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" width="1168" height="768"></video>
         </figure>
         <span class="card__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
         <div class="card__body">
@@ -1573,7 +1578,7 @@ const I18N = {
     'svc.snow.desc': 'We clear driveways, footpaths and entrances so you can get in and out safely.',
     'svc.garden.alt': 'Illustration of the two guys behind Husivo mowing the lawn and raking leaves in a garden', 'svc.garden.name': 'Gardening',
     'svc.garden.desc': 'Lawn mowing, leaf raking and basic upkeep of your outdoor space.',
-    'svc.organize.alt': 'Tidy basement storage room with labelled boxes, a bike and skis on the wall', 'svc.organize.tag': 'Storage and garage', 'svc.organize.name': 'Decluttering',
+    'svc.organize.alt': 'Illustration of the two guys behind Husivo tidying a basement: one folds clothes into a storage box, the other puts a box on the shelf', 'svc.organize.tag': 'Storage and garage', 'svc.organize.name': 'Decluttering',
     'svc.organize.desc': 'We tidy, sort and clear out basements, garages and storage rooms.',
     'svc.clean.alt': 'Hand in a green glove wiping an oak worktop', 'svc.clean.tag': 'Home and storage', 'svc.clean.name': 'Cleaning',
     'svc.clean.desc': 'Cleaning of houses, apartments, rooms, basements, garages and storage spaces.',

@@ -459,6 +459,21 @@ h1 em, h2 em, h3 em, .final__title em {
    Videoen ligger oppå og tones inn mens den spiller; overgangen mot teksten ligger alltid over videoen. */
 .card__video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s var(--ease); pointer-events: none; }
 .card__media.is-playing .card__video { opacity: 1; }
+
+/* Tjenestekort i samme format som Snømåking (Møbelmontering, Hagearbeid, Rydding, Rengjøring):
+   bilde/illustrasjon hel øverst i 3:2, myk overgang til kortets grønne farge og teksten under.
+   --bg-rgb styrer fargen (skoggrønn som Snømåking, eller den mørke som Maling med .card--deep). */
+.card--scene { --bg-rgb: 28, 59, 46; grid-column: span 4; background: rgb(var(--bg-rgb)); color: var(--paper); }
+.card--scene.card--deep { --bg-rgb: 15, 36, 25; }
+.card--scene .card__media { flex: none; aspect-ratio: 1168 / 768; }
+.card--scene .card__media::after { content: ""; position: absolute; inset: 0 0 -1px 0; z-index: 1; pointer-events: none; background:
+  linear-gradient(0deg, rgb(var(--bg-rgb)) 0%, rgb(var(--bg-rgb)) 6%, rgba(var(--bg-rgb), .78) 14%, rgba(var(--bg-rgb), .42) 25%, rgba(var(--bg-rgb), .12) 36%, rgba(var(--bg-rgb), 0) 44%); }
+.card--scene .card__media img { scale: 1 !important; }
+.card--scene .card__ico { background: rgba(244, 240, 232, .12); color: var(--lichen); }
+.card--scene .card__tag { box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .3); }
+.card--scene p { color: rgba(244, 240, 232, .76); }
+.card--scene .card__add { box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .35); }
+.card--scene .card__add[aria-pressed="true"] { background: var(--lichen); color: var(--forest-3); }
 .card--paint .card__media img, .card--snow .card__media img { scale: 1 !important; }
 
 /* Maling: illustrasjonen i full bredde øverst, tonet jevnt over i grønt; tittel, tekst og knapper samlet nederst. */
@@ -515,7 +530,7 @@ h1 em, h2 em, h3 em, .final__title em {
 .card--wide .card__actions { flex: 0; }
 
 /* Med rengjøring synlig blir det fire kort på rad i stedet for tre */
-@media (min-width: 1100px) { .bento:not(.bento--no-clean) .card--tile { grid-column: span 3; } }
+@media (min-width: 1100px) { .bento:not(.bento--no-clean) .card--tile, .bento:not(.bento--no-clean) .card--scene { grid-column: span 3; } }
 
 /* Nettbrett */
 @media (max-width: 1099px) {
@@ -532,6 +547,9 @@ h1 em, h2 em, h3 em, .final__title em {
   .card--tall .card__body { justify-content: flex-end; }
   .card--tall.card--snow .card__media { flex: 0 0 55%; min-height: 0; aspect-ratio: 1168 / 768; align-self: center; }
   .card--tall.card--snow .card__media::after { display: none; }
+  .card--scene { grid-column: span 6; flex-direction: row; }
+  .card--scene .card__media { flex: 0 0 55%; aspect-ratio: 1168 / 768; align-self: center; }
+  .card--scene .card__media::after { display: none; }
   .card--wide { grid-column: span 6; }
 }
 /* Mobil: egen komposisjon – store kort + kompakte rader */
@@ -553,6 +571,9 @@ h1 em, h2 em, h3 em, .final__title em {
   .card--tall .card__media { flex: none; min-height: 0; aspect-ratio: 4 / 4.2; }
   .card--tall.card--snow .card__media { flex: none; align-self: stretch; aspect-ratio: 1168 / 768; }
   .card--tall.card--snow .card__media::after { display: block; }
+  .card--scene { grid-column: auto; flex-direction: column; }
+  .card--scene .card__media { flex: none; align-self: stretch; }
+  .card--scene .card__media::after { display: block; }
   .card--paint { aspect-ratio: auto; }
   .card--paint .card__media { position: relative; inset: auto; }
   .card--paint .card__media::after { background: linear-gradient(0deg, var(--forest-3) 0%, var(--forest-3) 6%, rgba(15, 36, 25, .8) 16%, rgba(15, 36, 25, .4) 30%, rgba(15, 36, 25, 0) 46%); }
@@ -1030,9 +1051,11 @@ input[type="date"].input { min-height: 56px; }
       </article>
 
       <!-- Møbelmontering -->
-      <article class="card card--tile" data-service="assembly">
-        <figure class="card__media" data-reveal-img style="--ph:#97826e">
-          <img class="lazy" src="assets/img/assembly-800.webp" srcset="assets/img/assembly-800.webp 800w, assets/img/assembly-1400.webp 1400w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 33vw, 36vw" width="1400" height="1400" loading="lazy" decoding="async" alt="Hender som monterer en eikehylle med unbrakonøkkel på et tregulv" data-i18n-attr="alt:svc.assembly.alt">
+      <article class="card card--scene" data-service="assembly">
+        <figure class="card__media" data-reveal-img style="--ph:#cfa979">
+          <img class="lazy" src="assets/img/assembly-duo-960.webp" srcset="assets/img/assembly-duo-960.webp 960w, assets/img/assembly-duo-1536.webp 1536w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 55vw, 100vw" width="1536" height="1010" loading="lazy" decoding="async" alt="Illustrasjon av de to gutta bak Husivo som monterer en bokhylle i en lys stue – den ene skrur, den andre leser monteringsanvisningen" data-i18n-attr="alt:svc.assembly.alt">
+          <!-- Kort video uten lyd (i loop). Lastes først når den trengs; illustrasjonen over vises ellers. -->
+          <video class="card__video" data-card-video data-src="assets/video/assembly-duo.mp4" data-src-small="assets/video/assembly-duo-sm.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" width="1168" height="768"></video>
         </figure>
         <span class="card__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
         <div class="card__body">
@@ -1047,9 +1070,9 @@ input[type="date"].input { min-height: 56px; }
       </article>
 
       <!-- Hagearbeid -->
-      <article class="card card--tile" data-service="garden">
+      <article class="card card--scene card--deep" data-service="garden">
         <figure class="card__media" data-reveal-img style="--ph:#616838">
-          <img class="lazy" src="assets/img/garden-800.webp" srcset="assets/img/garden-800.webp 800w, assets/img/garden-1400.webp 1400w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 36vw" width="1400" height="1050" loading="lazy" decoding="async" alt="Gressklipping med håndgressklipper i en norsk hage om sommeren" data-i18n-attr="alt:svc.garden.alt">
+          <img class="lazy" src="assets/img/garden-800.webp" srcset="assets/img/garden-800.webp 800w, assets/img/garden-1400.webp 1400w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 55vw, 100vw" width="1400" height="1050" loading="lazy" decoding="async" alt="Gressklipping med håndgressklipper i en norsk hage om sommeren" data-i18n-attr="alt:svc.garden.alt">
         </figure>
         <span class="card__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
         <div class="card__body">
@@ -1064,9 +1087,9 @@ input[type="date"].input { min-height: 56px; }
       </article>
 
       <!-- Rydding og organisering -->
-      <article class="card card--tile" data-service="organize">
+      <article class="card card--scene" data-service="organize">
         <figure class="card__media" data-reveal-img style="--ph:#897766">
-          <img class="lazy" src="assets/img/organize-800.webp" srcset="assets/img/organize-800.webp 800w, assets/img/organize-1400.webp 1400w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 36vw" width="1400" height="1050" loading="lazy" decoding="async" alt="Ryddig kjellerbod med merkede oppbevaringsbokser, sykkel og ski på veggen" data-i18n-attr="alt:svc.organize.alt">
+          <img class="lazy" src="assets/img/organize-800.webp" srcset="assets/img/organize-800.webp 800w, assets/img/organize-1400.webp 1400w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 55vw, 100vw" width="1400" height="1050" loading="lazy" decoding="async" alt="Ryddig kjellerbod med merkede oppbevaringsbokser, sykkel og ski på veggen" data-i18n-attr="alt:svc.organize.alt">
         </figure>
         <span class="card__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
         <div class="card__body">
@@ -1081,9 +1104,9 @@ input[type="date"].input { min-height: 56px; }
       </article>
 
       <!-- Rengjøring (styres av CONFIG.features.cleaning) -->
-      <article class="card card--tile is-soon" data-service="clean" data-gated="cleaning" hidden>
+      <article class="card card--scene card--deep is-soon" data-service="clean" data-gated="cleaning" hidden>
         <figure class="card__media" data-reveal-img style="--ph:#a5937b">
-          <img class="lazy" src="assets/img/clean-800.webp" srcset="assets/img/clean-800.webp 800w, assets/img/clean-1400.webp 1400w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 36vw" width="1400" height="1050" loading="lazy" decoding="async" alt="Hånd i grønn hanske tørker av en benkeplate i eik" data-i18n-attr="alt:svc.clean.alt">
+          <img class="lazy" src="assets/img/clean-800.webp" srcset="assets/img/clean-800.webp 800w, assets/img/clean-1400.webp 1400w" sizes="(min-width: 1100px) 33vw, (min-width: 700px) 55vw, 100vw" width="1400" height="1050" loading="lazy" decoding="async" alt="Hånd i grønn hanske tørker av en benkeplate i eik" data-i18n-attr="alt:svc.clean.alt">
         </figure>
         <span class="card__badge" data-soon-only data-i18n="services.soon">Kommer snart</span>
         <span class="card__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
@@ -1535,7 +1558,7 @@ const I18N = {
     'services.addAria': 'Add {name} to your request', 'services.removeAria': 'Remove {name} from your request',
     'svc.paint.alt': 'Illustration of the two guys behind Husivo painting a living room – one with a roller, the other with a brush', 'svc.paint.tag': 'Interior', 'svc.paint.name': 'Painting',
     'svc.paint.desc': 'Interior wall painting and a fresh new look for any room. We cover up, paint and clean up after ourselves.',
-    'svc.assembly.alt': 'Hands assembling an oak shelf with an Allen key on a wooden floor', 'svc.assembly.tag': 'IKEA and more', 'svc.assembly.name': 'Furniture assembly',
+    'svc.assembly.alt': 'Illustration of the two guys behind Husivo assembling a bookcase in a bright living room – one with a screwdriver, the other reading the instructions', 'svc.assembly.tag': 'IKEA and more', 'svc.assembly.name': 'Furniture assembly',
     'svc.assembly.desc': 'Assembly and disassembly of IKEA furniture and other brands.',
     'svc.snow.alt': 'Illustration of the two guys behind Husivo shovelling snow outside a red house, with Oslo and the fjord in the background', 'svc.snow.tag': 'Winter', 'svc.snow.name': 'Snow removal',
     'svc.snow.desc': 'We clear driveways, footpaths and entrances so you can get in and out safely.',

@@ -29,9 +29,8 @@ Textos: el noruego está directamente en el HTML (`data-i18n="clave"`); el ingl�
 
 ## Portada (video)
 
-- `assets/video/hero-home.mp4` (1920×1080) y `hero-home-tall.mp4` (1080×1920, para celulares): MP4 H.264 sin sonido, en bucle de 5 s. Ustedes dos caminan dentro de la casa (el pelirrojo con una caja detrás del ventanal, el rubio en la ventana de la esquina) mientras cae la nieve.
-- En la versión vertical la casa está más chica y más abajo, para que quede debajo del titular y los botones.
-- La foto fija (`assets/img/hero-home-*.webp`) se muestra primero y queda sola si el visitante prefiere menos movimiento, tiene el ahorro de datos activado o el navegador bloquea la reproducción automática.
+- `assets/video/hero-winter.mp4` (1920×1080) y `hero-winter-tall.mp4` (720×1280): MP4 H.264 sin sonido, en bucle de 5,4 s.
+- La foto fija (`assets/img/hero-winter-*.webp`) se muestra primero y queda sola si el visitante prefiere menos movimiento, tiene el ahorro de datos activado o el navegador bloquea la reproducción automática.
 - Para cambiar el video: reemplazar los archivos con el mismo nombre (y las fotos fijas con el primer fotograma), o cambiar las rutas en `CONFIG.heroVideo`.
 
 ## Fundadores («Kort fortalt»)

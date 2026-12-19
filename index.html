@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Ordna – Hjemmetjenester i Oslo | Maling, møbelmontering, snømåking og mer</title>
-<meta name="claude:search" content="One-page website for a new home-services brand in Oslo: painting, furniture assembly, snow removal, gardening, decluttering and small jobs. Visitors explore services in an editorial bento grid, scroll a seasonal gallery, and request a free quote in a two-step form with optional photo upload. Scandinavian look with deep forest green, warm white and full-bleed photography; Norwegian and English.">
+<meta name="claude:search" content="One-page website for a new home-services brand in Oslo: painting, furniture assembly, snow removal, gardening, decluttering and small jobs. Visitors explore services in an editorial bento grid and request a free quote in a two-step form with optional photo upload. Scandinavian look with deep forest green, warm white and full-bleed photography; Norwegian and English.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Ordna hjelper deg med maling, møbelmontering, snømåking, hagearbeid og rydding i Oslo og omegn. Få et gratis og uforpliktende tilbud.">
 <meta name="theme-color" content="#0F2419">
@@ -531,49 +531,10 @@ h1 em, h2 em, h3 em, .final__title em {
 .marquee__item::after { content: ""; width: .16em; height: .16em; border-radius: 50%; background: currentColor; opacity: .5; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
-/* 11 ── Årstider (horisontal) ──────────────────────────────────────────── */
-.seasons { position: relative; padding-block: clamp(56px, 7vw, 110px); overflow: hidden; }
-.seasons__rail { display: block; }
-.seasons__intro { padding-inline: var(--gutter); max-width: var(--maxw); margin-inline: auto; margin-bottom: clamp(36px, 5vw, 64px); }
-.seasons__intro .h2 { margin-block: 18px 22px; max-width: 11ch; }
-.seasons__intro .lead { max-width: 34ch; }
-.seasons__viewport { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-.seasons__viewport::-webkit-scrollbar { display: none; }
-.seasons__track { display: flex; gap: clamp(14px, 2vw, 28px); padding-inline: var(--gutter); width: max-content; }
-.season { flex: 0 0 auto; width: min(82vw, 430px); scroll-snap-align: start; scroll-margin-inline: var(--gutter); display: grid; gap: 18px; align-content: start; }
-.season__media { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: var(--ph, #2b4a3c); }
-.season__media img { width: 100%; height: 100%; object-fit: cover; }
-.season__name { position: absolute; left: 18px; bottom: 14px; right: 18px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--paper); text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
-.season__name h3 { font-size: clamp(2.6rem, 5vw, 4.6rem); letter-spacing: -.055em; }
-.season__name span { font-size: var(--fs-sm); font-weight: 500; }
-.season__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 18, 13, .55), rgba(8, 18, 13, 0) 45%); pointer-events: none; }
-.season__name { z-index: 2; }
-.season__body p { color: var(--muted); max-width: 40ch; }
-.season__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px 0 10px; border-radius: 999px; font-size: var(--fs-sm); font-weight: 500; box-shadow: inset 0 0 0 1px var(--line); transition: background-color .35s, color .35s, box-shadow .35s; }
-.chip .ico { width: 16px; height: 16px; }
-.chip:hover { box-shadow: inset 0 0 0 1px currentColor; }
-.chip[aria-pressed="true"] { background: var(--lichen); color: var(--forest-3); box-shadow: none; }
-.seasons__nav { display: flex; align-items: center; gap: 10px; padding-inline: var(--gutter); margin-top: 26px; }
+/* 11 ── Runde knapper (dialog) ──────────────────────────────────────── */
 .round-btn { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line); transition: background-color .35s, box-shadow .35s; }
 .round-btn:hover { box-shadow: inset 0 0 0 1px currentColor; }
 .round-btn .ico { width: 20px; height: 20px; }
-.seasons__hint { margin-left: auto; font-size: var(--fs-sm); color: var(--muted); }
-.seasons__progress { display: none; }
-
-/* Skrivebord: festet, horisontal bevegelse styrt av vertikal scroll */
-.seasons.is-pinned { height: 100vh; padding: 0; display: flex; align-items: center; }
-.seasons.is-pinned .seasons__rail { display: flex; align-items: center; gap: clamp(24px, 3vw, 56px); padding-left: var(--gutter); will-change: transform; }
-.seasons.is-pinned .seasons__intro { flex: 0 0 min(30vw, 460px); padding: 0; margin: 0; }
-.seasons.is-pinned .seasons__viewport { overflow: visible; }
-.seasons.is-pinned .seasons__track { padding-inline: 0 var(--gutter); }
-.seasons.is-pinned .season { width: auto; grid-template-columns: auto minmax(240px, 300px); align-items: end; gap: 28px; }
-.seasons.is-pinned .season__media { height: min(70vh, 640px); aspect-ratio: 4 / 5; }
-.seasons.is-pinned .season__media img { width: 118%; max-width: none; margin-left: -9%; }
-.seasons.is-pinned .season__body { padding-bottom: 8px; }
-.seasons.is-pinned .seasons__nav { display: none; }
-.seasons.is-pinned .seasons__progress { display: block; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 36px; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
-.seasons__progress i { position: absolute; inset: 0; background: var(--lichen); transform: scaleX(0); transform-origin: left; }
 
 /* 13 ── Tilbudsskjema ──────────────────────────────────────────────────── */
 .quote { padding-block: clamp(56px, 7vw, 110px); }
@@ -1116,69 +1077,6 @@ input[type="date"].input { min-height: 56px; }
 </section>
 
 
-<!-- =====================================================================
-     ÅRSTIDER – horisontal scroll
-     ===================================================================== -->
-<section class="seasons" id="aret-rundt" data-theme="forest" aria-labelledby="seasons-title">
-  <div class="seasons__rail">
-    <div class="seasons__intro">
-      <p class="label" data-i18n="seasons.label">Året rundt</p>
-      <h2 class="h2" id="seasons-title" data-split data-i18n="seasons.title">Et hjem gjennom <em>hele</em> året.</h2>
-      <p class="lead" data-i18n="seasons.lead">Oslo har fire tydelige årstider – og hver av dem har sine oppgaver. Vi er klare for alle.</p>
-    </div>
-    <div class="seasons__viewport" id="seasons-viewport" tabindex="0" data-i18n-attr="aria-label:seasons.aria" aria-label="Årstider, bla sidelengs">
-      <ol class="seasons__track">
-        <li class="season" data-season="winter">
-          <figure class="season__media" style="--ph:#6e6973">
-            <img class="lazy" src="assets/img/winter-800.webp" srcset="assets/img/winter-800.webp 800w, assets/img/winter-1400.webp 1400w" sizes="(min-width: 1024px) 40vw, 82vw" width="1400" height="1751" loading="lazy" decoding="async" alt="Snødekt villagate i Oslo i blåtimen, med ryddede fortau" data-i18n-attr="alt:season.winter.alt">
-            <div class="season__name"><h3 data-i18n="season.winter.name">Vinter</h3><span data-i18n="season.winter.months">des – feb</span></div>
-          </figure>
-          <div class="season__body">
-            <p data-i18n="season.winter.text">Snø i innkjørselen og mørke ettermiddager. Vi måker – og tar innendørsprosjektene du har utsatt.</p>
-            <div class="season__chips" data-chips="snow,paint,assembly"></div>
-          </div>
-        </li>
-        <li class="season" data-season="spring">
-          <figure class="season__media" style="--ph:#7d7a5d">
-            <img class="lazy" src="assets/img/spring-800.webp" srcset="assets/img/spring-800.webp 800w, assets/img/spring-1400.webp 1400w" sizes="(min-width: 1024px) 40vw, 82vw" width="1400" height="1751" loading="lazy" decoding="async" alt="Trillebår med kvister i en norsk hage om våren, med bjørker i nytt løv" data-i18n-attr="alt:season.spring.alt">
-            <div class="season__name"><h3 data-i18n="season.spring.name">Vår</h3><span data-i18n="season.spring.months">mar – mai</span></div>
-          </figure>
-          <div class="season__body">
-            <p data-i18n="season.spring.text">Tid for å rydde boden, få orden i garasjen og gjøre hagen klar for sommeren.</p>
-            <div class="season__chips" data-chips="organize,garden,tasks"></div>
-          </div>
-        </li>
-        <li class="season" data-season="summer">
-          <figure class="season__media" style="--ph:#a2927b">
-            <img class="lazy" src="assets/img/summer-800.webp" srcset="assets/img/summer-800.webp 800w, assets/img/summer-1400.webp 1400w" sizes="(min-width: 1024px) 40vw, 82vw" width="1400" height="1751" loading="lazy" decoding="async" alt="Solfylt leilighet med pappesker og en nymontert hylle" data-i18n-attr="alt:season.summer.alt">
-            <div class="season__name"><h3 data-i18n="season.summer.name">Sommer</h3><span data-i18n="season.summer.months">jun – aug</span></div>
-          </figure>
-          <div class="season__body">
-            <p data-i18n="season.summer.text">Lange kvelder og grønne hager. Vi monterer, rydder og klipper gresset.</p>
-            <div class="season__chips" data-chips="assembly,garden,organize"></div>
-          </div>
-        </li>
-        <li class="season" data-season="autumn">
-          <figure class="season__media" style="--ph:#5e4b24">
-            <img class="lazy" src="assets/img/autumn-800.webp" srcset="assets/img/autumn-800.webp 800w, assets/img/autumn-1400.webp 1400w" sizes="(min-width: 1024px) 40vw, 82vw" width="1400" height="1751" loading="lazy" decoding="async" alt="Løvraking på en plen med gule bjørkeblader foran et mørkt trehus" data-i18n-attr="alt:season.autumn.alt">
-            <div class="season__name"><h3 data-i18n="season.autumn.name">Høst</h3><span data-i18n="season.autumn.months">sep – nov</span></div>
-          </figure>
-          <div class="season__body">
-            <p data-i18n="season.autumn.text">Løv på plenen og friske vegger før vinteren. Vi raker, maler og gjør klart.</p>
-            <div class="season__chips" data-chips="garden,paint,organize"></div>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </div>
-  <div class="seasons__nav">
-    <button class="round-btn" type="button" data-season-prev data-i18n-attr="aria-label:seasons.prev" aria-label="Forrige"><svg class="ico"><use href="#i-chev-l"/></svg></button>
-    <button class="round-btn" type="button" data-season-next data-i18n-attr="aria-label:seasons.next" aria-label="Neste"><svg class="ico"><use href="#i-chev-r"/></svg></button>
-    <span class="seasons__hint" data-i18n="seasons.hint">Sveip for flere årstider</span>
-  </div>
-  <div class="seasons__progress" aria-hidden="true"><i></i></div>
-</section>
-
 <!-- Marquee -->
 <div class="marquee" data-theme="lichen" aria-hidden="true">
   <div class="marquee__track">
@@ -1602,18 +1500,6 @@ const I18N = {
     'svc.tasks.note': 'We don’t do electrical, gas or plumbing work.',
     'svc.tasks.cta': 'Describe the job',
     'marquee.organize': 'Decluttering', 'marquee.free': 'Free quotes',
-    'seasons.label': 'All year round',
-    'seasons.title': 'A home through the <em>whole</em> year.',
-    'seasons.lead': 'Oslo has four distinct seasons – each with its own tasks. We’re ready for all of them.',
-    'seasons.aria': 'Seasons, scroll sideways', 'seasons.prev': 'Previous', 'seasons.next': 'Next', 'seasons.hint': 'Swipe for more seasons',
-    'season.winter.alt': 'Snowy residential street in Oslo at blue hour, with cleared pavements', 'season.winter.name': 'Winter', 'season.winter.months': 'Dec – Feb',
-    'season.winter.text': 'Snow in the driveway and dark afternoons. We shovel – and take on the indoor projects you’ve been putting off.',
-    'season.spring.alt': 'Wheelbarrow full of branches in a Norwegian garden in spring, with birches in fresh leaf', 'season.spring.name': 'Spring', 'season.spring.months': 'Mar – May',
-    'season.spring.text': 'Time to clear out the storage room, sort the garage and get the garden ready for summer.',
-    'season.summer.alt': 'Sunny apartment with cardboard boxes and a freshly assembled shelf', 'season.summer.name': 'Summer', 'season.summer.months': 'Jun – Aug',
-    'season.summer.text': 'Long evenings and green gardens. We assemble, tidy up and mow the lawn.',
-    'season.autumn.alt': 'Raking yellow birch leaves on a lawn in front of a dark timber house', 'season.autumn.name': 'Autumn', 'season.autumn.months': 'Sep – Nov',
-    'season.autumn.text': 'Leaves on the lawn and fresh walls before winter. We rake, paint and get things ready.',
     'quote.label': 'Free quote',
     'quote.title': 'Tell us what you <em>need.</em>',
     'quote.lead': 'It only takes a minute. You’ll get a personal quote – free and with no obligation.',
@@ -1845,7 +1731,7 @@ const Split = {
 };
 
 /* ==========================================================================
-   6. TJENESTEVALG (deles mellom kort, årstider, skjema, pille og mobil-CTA)
+   6. TJENESTEVALG (deles mellom kort, skjema, pille og mobil-CTA)
    ========================================================================== */
 function toggleService(id, force, { announce = true, source } = {}) {
   if (!isSelectable(id)) return;
@@ -1870,7 +1756,6 @@ function syncSelectionUI() {
     btn.setAttribute('aria-label', t(on ? 'services.removeAria' : 'services.addAria', { name: svcName(id) }));
     const card = btn.closest('.card'); if (card) card.classList.toggle('is-selected', on);
   });
-  $$('.chip[data-svc]').forEach(c => c.setAttribute('aria-pressed', String(state.selected.has(c.dataset.svc))));
   $$('#tiles input').forEach(i => { i.checked = state.selected.has(i.value); });
   $$('[data-count]').forEach(c => { c.textContent = n || ''; c.dataset.n = n; });
   const pt = $('[data-pick-text]'); if (pt) pt.textContent = t(n === 1 ? 'pick.one' : 'pick.many', { n });
@@ -1914,19 +1799,9 @@ function initServiceControls() {
   // Hero-teksten nevner rengjøring først når tjenesten kan bestilles
   const lead = $('#hero-lead'); if (lead && mode === 'active') lead.dataset.i18n = 'hero.leadClean';
 
-  // Årstids-chips (fra data-chips)
-  $$('[data-chips]').forEach(box => {
-    box.innerHTML = box.dataset.chips.split(',').filter(id => serviceById(id) && serviceMode(serviceById(id)) !== 'hidden').map(id => {
-      const s = serviceById(id);
-      return `<button type="button" class="chip" data-svc="${id}" aria-pressed="false"><svg class="ico"><use href="#${s.icon}"/></svg><span data-i18n="svc.${id}.name">${esc(svcName(id))}</span></button>`;
-    }).join('');
-  });
-
   document.addEventListener('click', e => {
     const add = e.target.closest('[data-add]');
     if (add) { toggleService(add.dataset.add, null, { source: add }); return; }
-    const chip = e.target.closest('.chip[data-svc]');
-    if (chip) { toggleService(chip.dataset.svc, null, { source: chip }); return; }
     const req = e.target.closest('[data-request]');
     if (req) {
       e.preventDefault();
@@ -2403,7 +2278,7 @@ function initFaq() {
 }
 
 /* ==========================================================================
-   11. DIVERSE: dialog, klokke, årstids-knapper, footer-ord, bilder
+   11. DIVERSE: dialog, hero-video, footer-ord, bilder
    ========================================================================== */
 function initDialog() {
   const dlg = $('#privacy'); if (!dlg) return;
@@ -2442,21 +2317,6 @@ function initHeroVideo() {
   if (tall.addEventListener) tall.addEventListener('change', load); else if (tall.addListener) tall.addListener(load);
   const start = () => setTimeout(load, 250);
   if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
-}
-function initSeasonButtons() {
-  const vp = $('#seasons-viewport'); if (!vp) return;
-  const step = dir => {
-    const card = $('.season', vp); if (!card) return;
-    vp.scrollBy({ left: dir * (card.offsetWidth + 20), behavior: REDUCED ? 'auto' : 'smooth' });
-  };
-  const p = $('[data-season-prev]'), n = $('[data-season-next]');
-  if (p) p.addEventListener('click', () => step(-1));
-  if (n) n.addEventListener('click', () => step(1));
-  vp.addEventListener('keydown', e => {
-    if ($('.seasons').classList.contains('is-pinned')) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
-  });
 }
 function fitFooterWord() {
   const w = $('.footer__word'); if (!w) return;
@@ -2498,7 +2358,6 @@ const Anim = {
 
     this.hero();
     this.expand();
-    this.seasons();      // festet seksjon: må opprettes før triggere lenger ned
     this.reveals();
     this.splitHeadings();
     this.founders();
@@ -2577,27 +2436,6 @@ const Anim = {
     gsap.fromTo($$('.expand__caption span', frame), { yPercent: 60, opacity: 0 }, {
       yPercent: 0, opacity: 1, stagger: .15, duration: .9, ease: 'expo.out',
       scrollTrigger: { trigger: frame, start: 'top 40%', once: true }
-    });
-  },
-
-  /* Horisontal årstidsseksjon styrt av vertikal scroll (kun stor skjerm + full bevegelse) */
-  seasons() {
-    const sec = $('.seasons'); if (!sec) return;
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 1024px) and (min-height: 620px)', () => {
-      if (MOTION !== 'full') return;
-      sec.classList.add('is-pinned');
-      const rail = $('.seasons__rail', sec), bar = $('.seasons__progress i', sec);
-      const dist = () => Math.max(0, rail.scrollWidth - innerWidth);
-      gsap.to(rail, {
-        x: () => -dist(), ease: 'none',
-        scrollTrigger: {
-          trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .5,
-          invalidateOnRefresh: true, anticipatePin: 1,
-          onUpdate: self => gsap.set(bar, { scaleX: self.progress })
-        }
-      });
-      return () => { sec.classList.remove('is-pinned'); gsap.set(rail, { clearProps: 'transform' }); };
     });
   },
 
@@ -2710,7 +2548,6 @@ function boot() {
   initFaq();
   initDialog();
   initHeroVideo();
-  initSeasonButtons();
   initImages();
 
   // Språk: ?lang=en, lagret valg eller norsk

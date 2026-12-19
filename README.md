@@ -1,6 +1,6 @@
 # Ordna – hjemmetjenester i Oslo
 
-Primera versión de la web (nombre provisional **Ordna**). Página estática: `index.html` contiene todo el HTML, CSS y JavaScript; las imágenes están en `assets/img/`.
+Primera versión de la web (nombre provisional **Ordna**). Página estática: `index.html` contiene todo el HTML, CSS y JavaScript; las imágenes están en `assets/img/` y el video de la portada en `assets/video/`.
 
 ## Ver en local
 
@@ -21,10 +21,17 @@ Todo lo configurable está en el bloque `CONFIG` al inicio del último `<script>
 | `brand` | Nombre de la marca (también buscar «Ordna» en `<head>`: title, meta, JSON-LD) |
 | `contact.phone` / `phoneDisplay` / `email` | Teléfono y email (hoy son de relleno) |
 | `form.endpoint` | URL que recibe el formulario (p. ej. Formspree). Vacío = no se envía nada y se ofrece un email ya redactado |
-| `features.cleaning` | Rengjøring (limpieza). Hoy está en `'hidden'`: no se muestra en ninguna parte. `'active'` la habilita para pedidos; `'soon'` la muestra como «Kommer snart» |
+| `features.cleaning` | Rengjøring (limpieza). Hoy está en `'hidden'`: no se muestra en ninguna parte. `'active'` la habilita para pedidos y la suma al texto de la portada; `'soon'` la muestra como «Kommer snart» |
+| `heroVideo.wide` / `heroVideo.tall` | Video de la portada (horizontal y vertical para móviles). Vacío = solo la foto fija |
 | `company.orgNumber` | Número de organización (aparece en el pie si se completa) |
 
 Textos: el noruego está directamente en el HTML (`data-i18n="clave"`); el inglés está en `I18N.en` dentro del script, con las mismas claves.
+
+## Portada (video)
+
+- `assets/video/hero-winter.mp4` (1920×1080) y `hero-winter-tall.mp4` (720×1280): MP4 H.264 sin sonido, en bucle de 5,4 s.
+- La foto fija (`assets/img/hero-winter-*.webp`) se muestra primero y queda sola si el visitante prefiere menos movimiento, tiene el ahorro de datos activado o el navegador bloquea la reproducción automática.
+- Para cambiar el video: reemplazar los archivos con el mismo nombre (y las fotos fijas con el primer fotograma), o cambiar las rutas en `CONFIG.heroVideo`.
 
 ## Publicar
 

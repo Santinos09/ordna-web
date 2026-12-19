@@ -70,8 +70,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="preload" as="image" href="assets/img/hero-1920.webp" imagesrcset="assets/img/hero-1280.webp 1280w, assets/img/hero-1920.webp 1920w, assets/img/hero-2560.webp 2560w" imagesizes="100vw" media="(min-width: 761px)">
-<link rel="preload" as="image" href="assets/img/hero-tall-1080.webp" imagesrcset="assets/img/hero-tall-720.webp 720w, assets/img/hero-tall-1080.webp 1080w, assets/img/hero-tall-1530.webp 1530w" imagesizes="100vw" media="(max-width: 760px)">
+<link rel="preload" as="image" href="assets/img/hero-winter-1920.webp" imagesrcset="assets/img/hero-winter-1280.webp 1280w, assets/img/hero-winter-1920.webp 1920w, assets/img/hero-winter-2560.webp 2560w" imagesizes="100vw" media="(min-aspect-ratio: 3/4)">
+<link rel="preload" as="image" href="assets/img/hero-winter-tall-1080.webp" imagesrcset="assets/img/hero-winter-tall-720.webp 720w, assets/img/hero-winter-tall-1080.webp 1080w, assets/img/hero-winter-tall-1530.webp 1530w" imagesizes="100vw" media="(max-aspect-ratio: 3/4)">
 
 <script>
   /* Tidlig oppsett før første tegning: JS-flagg, bevegelsesnivå og intro.
@@ -265,12 +265,6 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 .brand__dot { width: .24em; height: .24em; border-radius: 50%; background: var(--lichen); margin-left: .06em; transition: transform .5s var(--ease); }
 .nav.is-scrolled .brand__dot { background: var(--forest); }
 .brand:hover .brand__dot { transform: scale(1.5); }
-.nav__links { display: flex; align-items: center; gap: 2px; margin-inline: auto; }
-.nav__links a { position: relative; padding: 10px 14px; border-radius: 999px; font-size: var(--fs-sm); font-weight: 500; transition: background-color .35s; }
-.nav__links a:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
-.nav__links a[aria-current="true"]::after { content: ""; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
-.nav__actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-.nav__links + .nav__actions { margin-left: 0; }
 .lang { display: inline-flex; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); }
 .lang button { position: relative; min-width: 40px; height: 34px; padding: 0 8px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .02em; transition: background-color .4s var(--ease), color .4s var(--ease); }
 .lang button[aria-pressed="true"] { background: currentColor; }
@@ -280,74 +274,73 @@ h1 em, h2 em, h3 em, .final__title em, .manifest__text em {
 .nav__call:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
 .nav .btn--primary { --btn-fill: var(--char); }
 .nav:not(.is-scrolled):not(.is-solid) .btn--primary { background: var(--paper); color: var(--char); --btn-fill: var(--lichen); }
-.nav__burger { display: none; width: 48px; height: 48px; border-radius: 50%; place-items: center; }
-.nav__burger span { position: relative; display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform .5s var(--ease), background-color .3s; }
-.nav__burger span::before, .nav__burger span::after { content: ""; position: absolute; left: 0; width: 100%; height: 100%; background: currentColor; transition: transform .5s var(--ease); }
-.nav__burger span::before { transform: translateY(-6px); }
-.nav__burger span::after { transform: translateY(6px); }
-.menu-open .nav__burger span { background: transparent; }
-.menu-open .nav__burger span::before { transform: rotate(45deg); }
-.menu-open .nav__burger span::after { transform: rotate(-45deg); }
 .nav__progress { position: absolute; left: 26px; right: 26px; bottom: 0; height: 2px; border-radius: 2px; overflow: hidden; opacity: 0; transition: opacity .5s; }
 .nav.is-scrolled .nav__progress { opacity: 1; }
 .nav__progress i { position: absolute; inset: 0; background: var(--forest); transform: scaleX(var(--p, 0)); transform-origin: left; }
 
-@media (max-width: 1099px) {
-  .nav__links, .nav__call-wrap { display: none; }
-  .nav__bar .nav__actions { margin-left: auto; }   /* språk + meny helt til høyre */
-  .nav__burger { display: grid; margin-right: -4px; }
-  .nav .nav__quote { display: none; }
+.nav__actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+/* Mobil/nettbrett: bare logo og språk – tilbudsknappen ligger i den faste linjen nederst */
+@media (max-width: 1023px) {
+  .nav__call-wrap, .nav .nav__quote { display: none; }
 }
 @media (max-width: 420px) { .brand { font-size: 1.45rem; } }
 
-/* Mobilmeny */
-.menu { position: fixed; inset: 0; z-index: 55; background: var(--forest-3); color: var(--paper); display: flex; flex-direction: column; padding: calc(var(--nav-h) + 48px + env(safe-area-inset-top)) var(--gutter) calc(28px + env(safe-area-inset-bottom)); overflow-y: auto; }
-.menu__links { display: flex; flex-direction: column; gap: 2px; }
-.menu__links a { display: flex; align-items: baseline; justify-content: space-between; padding: 8px 0; font-size: clamp(2.2rem, 10vw, 3.6rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.05; border-bottom: 1px solid rgba(244, 240, 232, .12); }
-.menu__links a .ico { width: 28px; height: 28px; opacity: .5; }
-.menu__foot { margin-top: auto; padding-top: 36px; display: grid; gap: 14px; }
-.menu__contact { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: var(--fs-sm); color: rgba(244, 240, 232, .72); }
-.menu-open .nav__bar { color: var(--paper) !important; background: transparent !important; box-shadow: none !important; }
-.menu-open .nav .lang button[aria-pressed="true"] span { color: var(--forest-3) !important; }
-.menu-open .brand__dot { background: var(--lichen) !important; }
 
 /* 06 ── Hero ───────────────────────────────────────────────────────────── */
-.hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; color: var(--paper); background: var(--forest-3); overflow: hidden; }
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; color: var(--paper); background: #18303a; overflow: hidden; isolation: isolate; }
 .hero__media { position: absolute; inset: 0; overflow: hidden; }
-.hero__cam { position: absolute; inset: -3%; }
+.hero__cam { position: absolute; inset: 0; }
 .hero__cam picture { position: absolute; inset: 0; }
-.hero__cam img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 55%; transform-origin: 62% 55%; }
+.hero__poster, .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; }
+/* Store skjermer: teksten følger sidens raster, så huset flyttes litt mot høyre for å holde tittelen over himmelen */
+@media (min-width: 1441px) and (min-aspect-ratio: 4/3) {
+  .hero__cam { right: clamp(-36vw, (var(--maxw) - 100vw) * .9, 0px); }
+}
+.hero__video { opacity: 0; transition: opacity 1.4s var(--ease); }
+.hero.has-video .hero__video { opacity: 1; }
 .hero__shade {
   position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(8, 18, 13, .5) 0%, rgba(8, 18, 13, 0) 24%),
-    linear-gradient(0deg, rgba(8, 18, 13, .7) 0%, rgba(8, 18, 13, .34) 45%, rgba(8, 18, 13, .1) 78%),
-    linear-gradient(90deg, rgba(8, 18, 13, .42) 0%, rgba(8, 18, 13, 0) 58%);
+    linear-gradient(180deg, rgba(8, 18, 13, .42) 0%, rgba(8, 18, 13, 0) 22%),
+    linear-gradient(90deg, rgba(8, 18, 13, .58) 0%, rgba(8, 18, 13, .3) 38%, rgba(8, 18, 13, 0) 64%);
 }
-.hero__inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--nav-h) + 40px); padding-bottom: clamp(56px, 13vh, 150px); }
-.hero__eyebrow { display: inline-flex; align-items: center; gap: .7em; font-size: var(--fs-sm); font-weight: 500; color: rgba(244, 240, 232, .82); margin-bottom: clamp(16px, 2.4vh, 28px); }
+/* Myk overgang: snøen nederst glir over i sidens varme hvite */
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; z-index: 1; height: 17%; pointer-events: none; background: linear-gradient(0deg, var(--paper) 0%, rgba(244, 240, 232, .6) 32%, rgba(244, 240, 232, 0) 100%); }
+.hero__inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: calc(var(--nav-h) + 40px); padding-bottom: clamp(72px, 14vh, 160px); }
+.hero__eyebrow { display: inline-flex; align-items: center; gap: .7em; font-size: var(--fs-sm); font-weight: 500; color: rgba(244, 240, 232, .86); margin-bottom: clamp(16px, 2.4vh, 26px); }
 .hero__eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lichen); box-shadow: 0 0 0 0 rgba(201, 215, 155, .6); animation: pulse 2.6s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(201, 215, 155, .55); } 70% { box-shadow: 0 0 0 12px rgba(201, 215, 155, 0); } 100% { box-shadow: 0 0 0 0 rgba(201, 215, 155, 0); } }
-.hero__title { font-size: var(--fs-display); line-height: .9; letter-spacing: -.05em; font-weight: 500; max-width: 13ch; }
+.hero__title { font-size: calc(var(--fs-display) * .9); line-height: .92; letter-spacing: -.05em; font-weight: 500; max-width: 13ch; text-shadow: 0 2px 30px rgba(8, 18, 13, .18); }
 .hero__title .line { display: block; }
-.hero__title .line--soft { color: rgba(244, 240, 232, .6); }
-.hero__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; margin-top: clamp(22px, 4vh, 44px); }
-.hero__lead { max-width: 36ch; font-size: var(--fs-lead); line-height: 1.42; color: rgba(244, 240, 232, .86); }
-.hero__ctas { display: flex; gap: 10px; flex-wrap: wrap; }
-.hero__meta { position: absolute; z-index: 2; top: calc(var(--nav-h) + max(12px, env(safe-area-inset-top)) + 34px); right: var(--gutter); display: grid; gap: 6px; justify-items: end; font-size: var(--fs-xs); color: rgba(244, 240, 232, .74); font-variant-numeric: tabular-nums; }
-.hero__meta strong { color: var(--paper); font-weight: 500; }
-.hero__scroll { position: absolute; z-index: 2; left: 50%; bottom: 22px; width: 1px; height: 46px; background: rgba(244, 240, 232, .22); overflow: hidden; }
-.hero__scroll::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 45%; background: var(--paper); animation: drip 2.2s var(--ease-io) infinite; }
+.hero__title .line--soft { color: rgba(244, 240, 232, .86); max-width: 6.8em; }   /* bryter «… av / resten.» og «… care / of the rest.» likt */
+.hero__lead { max-width: 40ch; margin-top: clamp(18px, 2.6vh, 28px); font-size: var(--fs-lead); line-height: 1.42; color: rgba(244, 240, 232, .9); }
+.hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: clamp(22px, 3vh, 32px); }
+.hero__cta { box-shadow: 0 18px 40px -18px rgba(201, 215, 155, .65); }
+.hero__more { color: var(--paper); background: transparent; box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .32); --btn-fill: rgba(244, 240, 232, .12); }
+.hero__more .ico { width: 18px; height: 18px; transition: transform .5s var(--ease); }
+.hero__more:hover .ico { transform: translateY(3px); }
+.hero__scroll { position: absolute; z-index: 2; left: 50%; bottom: 22px; width: 1px; height: 46px; background: rgba(15, 36, 25, .18); overflow: hidden; }
+.hero__scroll::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 45%; background: var(--forest); animation: drip 2.2s var(--ease-io) infinite; }
 @keyframes drip { 0% { transform: translateY(-100%); } 100% { transform: translateY(240%); } }
+/* Stående skjermer: eget bilde/video med huset nederst og himmel til teksten */
+@media (max-aspect-ratio: 3/4) {
+  .hero__poster, .hero__video { object-position: 70% 88%; }
+  .hero__shade {
+    background:
+      linear-gradient(180deg, rgba(8, 18, 13, .45) 0%, rgba(8, 18, 13, .22) 30%, rgba(8, 18, 13, .14) 62%, rgba(8, 18, 13, 0) 76%);
+  }
+  .hero::after { height: 11%; }
+}
 @media (max-width: 760px) {
   .hero { min-height: 560px; }
-  .hero__inner { padding-top: calc(var(--nav-h) + 16px); padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
-  .hero__cam img { object-position: 50% 40%; transform-origin: 50% 40%; }
-  .hero__title { font-size: clamp(2.9rem, 14.2vw, 4.6rem); max-width: none; }
-  .hero__lead { font-size: 1.05rem; }
-  .hero__ctas { width: 100%; }
-  .hero__ctas .btn { flex: 1 1 100%; }
-  .hero__meta, .hero__scroll { display: none; }
+  .hero__inner { justify-content: flex-start; padding-top: calc(var(--nav-h) + clamp(40px, 9vh, 96px)); padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+  .hero__title { font-size: clamp(2.6rem, 12.8vw, 4.15rem); max-width: none; }
+  .hero__lead { font-size: 1.05rem; max-width: 34ch; }
+  .hero__ctas { width: 100%; gap: 6px; }
+  .hero__cta { flex: 1 1 100%; }
+  .hero__more { flex: 1 1 100%; box-shadow: none; height: 48px; }
+  .hero__scroll { display: none; }
 }
 
 /* 07 ── Manifest ───────────────────────────────────────────────────────── */
@@ -832,6 +825,7 @@ input[type="date"].input { min-height: 56px; }
      ===================================================================== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
   <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
   <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
   <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
@@ -878,10 +872,6 @@ input[type="date"].input { min-height: 56px; }
 <header class="nav" id="nav">
   <div class="nav__bar">
     <a class="brand" href="#top" data-i18n-attr="aria-label:nav.home" aria-label="Ordna – til toppen"><span data-brand>Ordna</span><i class="brand__dot"></i></a>
-    <nav class="nav__links" data-i18n-attr="aria-label:nav.aria" aria-label="Hovedmeny">
-      <a href="#tjenester" data-i18n="nav.services">Tjenester</a>
-      <a href="#sporsmal" data-i18n="nav.faq">Spørsmål</a>
-    </nav>
     <div class="nav__actions">
       <div class="lang" role="group" data-i18n-attr="aria-label:nav.lang" aria-label="Språk">
         <button type="button" data-lang="no" aria-pressed="true" lang="nb"><span>NO</span></button>
@@ -889,26 +879,10 @@ input[type="date"].input { min-height: 56px; }
       </div>
       <span class="nav__call-wrap"><a class="nav__call" href="tel:+4700000000" data-contact="tel" data-i18n-attr="aria-label:nav.call" aria-label="Ring oss"><svg class="ico"><use href="#i-phone"/></svg></a></span>
       <a class="btn btn--primary btn--sm nav__quote magnetic" href="#tilbud"><span class="btn__txt"><span class="btn__label" data-i18n="cta.quote">Gratis tilbud</span></span></a>
-      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu" data-i18n-attr="aria-label:nav.menu" aria-label="Meny"><span></span></button>
     </div>
     <div class="nav__progress" aria-hidden="true"><i></i></div>
   </div>
 </header>
-
-<!-- Mobilmeny -->
-<div class="menu" id="menu" hidden data-lenis-prevent>
-  <nav class="menu__links" data-i18n-attr="aria-label:nav.aria" aria-label="Hovedmeny">
-    <a href="#tjenester"><span data-i18n="nav.services">Tjenester</span><svg class="ico"><use href="#i-arrow"/></svg></a>
-    <a href="#sporsmal"><span data-i18n="nav.faq">Spørsmål</span><svg class="ico"><use href="#i-arrow"/></svg></a>
-  </nav>
-  <div class="menu__foot">
-    <a class="btn btn--lichen btn--lg" href="#tilbud"><span class="btn__txt"><span class="btn__label" data-i18n="cta.quoteLong">Få gratis tilbud</span></span><svg class="ico ico--arrow"><use href="#i-arrow"/></svg></a>
-    <div class="menu__contact">
-      <a href="tel:+4700000000" data-contact="tel"><span data-contact-text="phone">+47 000 00 000</span></a>
-      <a href="mailto:kontakt@example.com" data-contact="mail"><span data-contact-text="email">kontakt@example.com</span></a>
-    </div>
-  </div>
-</div>
 
 <main id="main">
 
@@ -916,20 +890,18 @@ input[type="date"].input { min-height: 56px; }
      HERO
      ===================================================================== -->
 <section class="hero" id="top" aria-labelledby="hero-title">
+  <!-- Bakgrunn: stillbilde (vises først og er reserve), video i loop legges på av skriptet
+       når enheten og innstillingene tillater det. Bytt filer i CONFIG.heroVideo. -->
   <div class="hero__media">
     <div class="hero__cam">
       <picture>
-        <source media="(max-width: 760px)" type="image/webp" srcset="assets/img/hero-tall-720.webp 720w, assets/img/hero-tall-1080.webp 1080w, assets/img/hero-tall-1530.webp 1530w" sizes="100vw">
-        <source type="image/webp" srcset="assets/img/hero-1280.webp 1280w, assets/img/hero-1920.webp 1920w, assets/img/hero-2560.webp 2560w" sizes="100vw">
-        <img src="assets/img/hero-1920.webp" width="2560" height="1440" fetchpriority="high" decoding="async" alt="Moderne skandinavisk trehus i snø ved skumring, med varmt lys i vinduene og en ryddet sti til døren" data-i18n-attr="alt:hero.alt">
+        <source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="assets/img/hero-winter-tall-720.webp 720w, assets/img/hero-winter-tall-1080.webp 1080w, assets/img/hero-winter-tall-1530.webp 1530w" sizes="100vw">
+        <source type="image/webp" srcset="assets/img/hero-winter-1280.webp 1280w, assets/img/hero-winter-1920.webp 1920w, assets/img/hero-winter-2560.webp 2560w" sizes="100vw">
+        <img class="hero__poster" src="assets/img/hero-winter-1920.webp" width="2560" height="1440" fetchpriority="high" decoding="async" alt="Moderne norsk trehus i snøen ved skumring, med varmt lys i vinduene og snø som faller" data-i18n-attr="alt:hero.alt">
       </picture>
+      <video class="hero__video" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
     </div>
     <div class="hero__shade"></div>
-  </div>
-
-  <div class="hero__meta" data-hero-fade aria-hidden="true">
-    <span>59.91° N · 10.75° E</span>
-    <span><span data-i18n="hero.time">Oslo, akkurat nå</span> <strong data-clock>--:--</strong></span>
   </div>
 
   <div class="hero__inner wrap">
@@ -938,12 +910,10 @@ input[type="date"].input { min-height: 56px; }
       <span class="line" data-i18n="hero.l1">Mer tid til <em>livet.</em></span>
       <span class="line line--soft" data-i18n="hero.l2">Vi tar oss av resten.</span>
     </h1>
-    <div class="hero__foot">
-      <p class="hero__lead" data-hero-fade data-i18n="hero.lead">Maling, møbelmontering, snømåking, hagearbeid og mer – samlet hos én lokal kontakt.</p>
-      <div class="hero__ctas" data-hero-fade>
-        <a class="btn btn--light btn--lg magnetic" href="#tilbud"><span class="btn__txt"><span class="btn__label" data-i18n="cta.quoteLong">Få gratis tilbud</span></span><svg class="ico ico--arrow"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--glass btn--lg" href="#tjenester"><span class="btn__txt"><span class="btn__label" data-i18n="cta.explore">Utforsk tjenester</span></span></a>
-      </div>
+    <p class="hero__lead" id="hero-lead" data-split="lead" data-i18n="hero.lead">Maling, møbelmontering, snømåking, hagearbeid, rydding og småjobber – alt hos én lokal kontakt.</p>
+    <div class="hero__ctas">
+      <a class="btn btn--lichen btn--lg hero__cta magnetic" href="#tilbud" data-hero-btn><span class="btn__txt"><span class="btn__label" data-i18n="cta.quoteLong">Få gratis tilbud</span></span><svg class="ico ico--arrow"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--lg hero__more" href="#tjenester" data-hero-btn><span class="btn__txt"><span class="btn__label" data-i18n="cta.explore">Utforsk tjenester</span></span><svg class="ico"><use href="#i-arrow-d"/></svg></a>
     </div>
   </div>
   <span class="hero__scroll" aria-hidden="true"></span>
@@ -1488,7 +1458,12 @@ const CONFIG = {
     // Merk: salg av renholdstjenester i Norge krever godkjenning fra Arbeidstilsynet (Renholdsregisteret).
     cleaning: 'hidden'
   },
-  company: { orgNumber: '' }                         // Vises i footer når den er fylt ut
+  company: { orgNumber: '' },                        // Vises i footer når den er fylt ut
+  // Bakgrunnsvideo i hero (loop uten lyd). Tom streng = bare stillbilde.
+  heroVideo: {
+    wide: 'assets/video/hero-winter.mp4',            // liggende skjermer
+    tall: 'assets/video/hero-winter-tall.mp4'        // stående skjermer (mobil)
+  }
 };
 
 /* Tjenestene i skjemaet (rekkefølge = visningsrekkefølge). Tekster ligger i I18N under svc.<id>. */
@@ -1510,6 +1485,7 @@ const SERVICES = [
    ========================================================================== */
 const I18N = {
   no: {
+    'hero.leadClean': 'Maling, rengjøring, møbelmontering, snømåking, hagearbeid og rydding – alt hos én lokal kontakt.',
     'meta.title': '{brand} – Hjemmetjenester i Oslo | Maling, møbelmontering, snømåking og mer',
     'meta.desc': '{brand} hjelper deg med maling, møbelmontering, snømåking, hagearbeid og rydding i Oslo og omegn. Få et gratis og uforpliktende tilbud.',
     'svc.tasks.name': 'Småjobber',
@@ -1568,17 +1544,15 @@ const I18N = {
     'meta.title': '{brand} – Home services in Oslo | Painting, furniture assembly, snow removal and more',
     'meta.desc': '{brand} helps with painting, furniture assembly, snow removal, gardening and decluttering in Oslo and the surrounding area. Get a free, no-obligation quote.',
     'skip': 'Skip to content',
-    'nav.home': '{brand} – back to top', 'nav.aria': 'Main menu', 'nav.services': 'Services',
-    'nav.faq': 'FAQ', 'nav.lang': 'Language', 'nav.call': 'Call us',
-    'nav.menu': 'Menu', 'nav.close': 'Close',
+    'nav.home': '{brand} – back to top', 'nav.faq': 'FAQ', 'nav.lang': 'Language', 'nav.call': 'Call us', 'nav.close': 'Close',
     'cta.quote': 'Free quote', 'cta.quoteLong': 'Get a free quote', 'cta.explore': 'Explore services',
     'cta.call': 'Call us',
-    'hero.alt': 'Contemporary Scandinavian timber house in the snow at dusk, with warm light in the windows and a cleared path to the door',
-    'hero.time': 'Oslo, right now',
+    'hero.alt': 'Contemporary Norwegian timber house in the snow at dusk, with warm light in the windows and falling snow',
     'hero.eyebrow': 'Home services in Oslo and the surrounding area',
     'hero.l1': 'More time for <em>life.</em>',
     'hero.l2': 'We’ll take care of the rest.',
-    'hero.lead': 'Painting, furniture assembly, snow removal, gardening and more – all with one local contact.',
+    'hero.lead': 'Painting, furniture assembly, snow removal, gardening, decluttering and small jobs – all with one local contact.',
+    'hero.leadClean': 'Painting, cleaning, furniture assembly, snow removal, gardening and decluttering – all with one local contact.',
     'manifest.label': 'In short',
     'manifest.text': 'We’re two young entrepreneurs from Argentina, living in Norway. We take care of the practical jobs around your home – thoroughly, on time and with a smile – so you can spend your time on what <em>really matters.</em>',
     'pillar.1.t': 'Free quotes', 'pillar.1.d': 'Always free and with no obligation – tailored to your job.',
@@ -1920,6 +1894,8 @@ function initServiceControls() {
     $$('[data-active-only]', card).forEach(n => { n.hidden = !active; });
   });
   const bento = $('#bento'); if (bento) bento.classList.toggle('bento--no-clean', mode === 'hidden');
+  // Hero-teksten nevner rengjøring først når tjenesten kan bestilles
+  const lead = $('#hero-lead'); if (lead && mode === 'active') lead.dataset.i18n = 'hero.leadClean';
 
   // Årstids-chips (fra data-chips)
   $$('[data-chips]').forEach(box => {
@@ -1994,15 +1970,6 @@ const Chrome = {
     const q = $('#tilbud'), f = $('.footer'), fin = $('.final');
     if (q) io.observe(q); if (f) io.observe(f); if (fin) io.observe(fin);
 
-    // Aktiv lenke i menyen
-    const links = $$('.nav__links a');
-    const secIO = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        links.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + en.target.id)));
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    ['tjenester', 'sporsmal', 'tilbud', 'top'].forEach(id => { const s = document.getElementById(id); if (s) secIO.observe(s); });
     this.update();
   },
   update() {
@@ -2010,67 +1977,15 @@ const Chrome = {
     const y = scrollY, vh = innerHeight;
     const max = Math.max(1, document.documentElement.scrollHeight - vh);
     nav.classList.toggle('is-scrolled', y > 40);
-    const menuOpen = root.classList.contains('menu-open');
-    if (!menuOpen) {
-      if (y > vh * .9 && y > this.lastY + 6) nav.classList.add('is-hidden');
-      else if (y < this.lastY - 6 || y < vh * .9) nav.classList.remove('is-hidden');
-    }
+    if (y > vh * .9 && y > this.lastY + 6) nav.classList.add('is-hidden');
+    else if (y < this.lastY - 6 || y < vh * .9) nav.classList.remove('is-hidden');
     this.lastY = y;
     const bar = $('.nav__progress i', nav); if (bar) bar.style.setProperty('--p', Math.min(1, y / max).toFixed(4));
-    const mbar = $('#mbar'); if (mbar) mbar.classList.toggle('is-visible', y > vh * .6 && !this.quoteVisible && !this.finalVisible && !this.footerVisible && !menuOpen);
+    const mbar = $('#mbar'); if (mbar) mbar.classList.toggle('is-visible', y > vh * .6 && !this.quoteVisible && !this.finalVisible && !this.footerVisible);
     const pick = $('#pick'); if (pick) pick.classList.toggle('is-visible', state.selected.size > 0 && !this.quoteVisible && !this.footerVisible && y > vh * .4);
   }
 };
 
-const Menu = {
-  el: null, burger: null, open: false, lastFocus: null,
-  init() {
-    this.el = $('#menu'); this.burger = $('.nav__burger');
-    if (!this.el || !this.burger) return;
-    this.burger.addEventListener('click', () => (this.open ? this.close() : this.show()));
-    this.el.addEventListener('click', e => { if (e.target.closest('a')) this.close({ restoreFocus: false }); });
-    document.addEventListener('keydown', e => {
-      if (!this.open) return;
-      if (e.key === 'Escape') { this.close(); return; }
-      if (e.key === 'Tab') {
-        const f = [...$$('.nav__bar a, .nav__bar button', $('#nav')), ...$$('a, button', this.el)].filter(x => x.offsetParent !== null);
-        const i = f.indexOf(document.activeElement);
-        if (e.shiftKey && (i <= 0)) { e.preventDefault(); f[f.length - 1].focus(); }
-        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
-      }
-    });
-    addEventListener('resize', debounce(() => { if (this.open && innerWidth >= 1100) this.close({ restoreFocus: false }); }, 150));
-  },
-  show() {
-    this.open = true; this.lastFocus = document.activeElement;
-    this.el.hidden = false;
-    root.classList.add('menu-open');
-    this.burger.setAttribute('aria-expanded', 'true');
-    this.burger.setAttribute('aria-label', t('nav.close'));
-    $('#nav').classList.remove('is-hidden');
-    document.body.style.overflow = 'hidden';
-    if (ANIM) {
-      gsap.fromTo(this.el, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power2.out' });
-      gsap.fromTo($$('.menu__links a, .menu__foot > *', this.el), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .04, ease: 'power3.out', delay: .08 });
-    }
-    const first = $('a', this.el); if (first) setTimeout(() => first.focus({ preventScroll: true }), 50);
-    Chrome.update();
-  },
-  close({ restoreFocus = true } = {}) {
-    if (!this.open) return;
-    this.open = false;
-    this.burger.setAttribute('aria-expanded', 'false');
-    this.burger.setAttribute('aria-label', t('nav.menu'));
-    const done = () => {
-      this.el.hidden = true; root.classList.remove('menu-open');
-      document.body.style.overflow = '';
-      if (restoreFocus && this.burger) this.burger.focus({ preventScroll: true });
-      Chrome.update();
-    };
-    if (ANIM) gsap.to(this.el, { opacity: 0, duration: .22, ease: 'power2.in', onComplete: () => { gsap.set(this.el, { clearProps: 'opacity' }); done(); } });
-    else done();
-  }
-};
 
 function initLinks() {
   document.addEventListener('click', e => {
@@ -2484,11 +2399,32 @@ function initDialog() {
   });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 }
-function initClock() {
-  const el = $('[data-clock]'); if (!el) return;
-  const fmt = new Intl.DateTimeFormat('nb-NO', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Oslo' });
-  const tick = () => { el.textContent = fmt.format(new Date()); };
-  tick(); setInterval(tick, 15000);
+/* Bakgrunnsvideo i hero: lastes etter siden, bare når bevegelse er ønsket og
+   forbindelsen er god nok. Stillbildet ligger under og blir stående ellers. */
+function initHeroVideo() {
+  const hero = $('.hero'), v = $('.hero__video'), cfg = CONFIG.heroVideo;
+  if (!hero || !v || !cfg || REDUCED) return;
+  const conn = navigator.connection || {};
+  if (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return;
+  const tall = matchMedia('(max-aspect-ratio: 3/4)');
+  let src = '', visible = true;
+  const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };   // blokkert autoplay → stillbilde
+  const load = () => {
+    const next = tall.matches ? cfg.tall : cfg.wide;
+    if (!next || next === src) return;
+    src = next; hero.classList.remove('has-video');
+    v.src = next; v.load(); if (visible) play();
+  };
+  v.addEventListener('playing', () => hero.classList.add('has-video'));
+  v.addEventListener('error', () => hero.classList.remove('has-video'));
+  new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
+    if (!src) return;
+    if (visible) play(); else v.pause();
+  }).observe(hero);
+  if (tall.addEventListener) tall.addEventListener('change', load); else if (tall.addListener) tall.addListener(load);
+  const start = () => setTimeout(load, 250);
+  if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
 }
 function initSeasonButtons() {
   const vp = $('#seasons-viewport'); if (!vp) return;
@@ -2558,11 +2494,14 @@ const Anim = {
 
   /* Hero: kort intro, innzoomet bilde og myk overgang ut */
   hero() {
-    const hero = $('.hero'), img = $('.hero__cam img'), cam = $('.hero__cam'), title = $('.hero__title');
+    const hero = $('.hero'), cam = $('.hero__cam'), title = $('.hero__title'), lead = $('#hero-lead');
     const words = Split.splitWords(title);
-    title.dataset.revealed = '1';
-    gsap.set(words, { yPercent: 115 });
-    gsap.set('[data-hero-fade]', { opacity: 0, y: 14 });
+    const leadWords = lead ? Split.splitWords(lead) : [];
+    title.dataset.revealed = '1'; if (lead) lead.dataset.revealed = '1';
+    gsap.set(words, { yPercent: 110, opacity: 0 });
+    gsap.set(leadWords, { yPercent: 100, opacity: 0 });
+    gsap.set('[data-hero-fade]', { opacity: 0, y: 12 });
+    gsap.set('[data-hero-btn]', { opacity: 0, y: 22, scale: .97 });
     root.classList.remove('anim-pending');
 
     const firstVisit = root.classList.contains('is-loading');
@@ -2577,28 +2516,37 @@ const Anim = {
         .to(intro, { yPercent: -100, duration: .7, ease: 'expo.inOut' }, .8)
         .add(() => { root.classList.remove('is-loading'); gsap.set(intro, { clearProps: 'transform' }); store.set('ordna-intro', '1', 'session'); }, 1.5);
     }
+    // Inngang i trinn: bakgrunn → overlinje → tittel → tekst → knapper
     const t0 = firstVisit ? .95 : .05;
-    tl.fromTo(img, { scale: 1.16 }, { scale: 1.04, duration: 2, ease: 'expo.out' }, t0 - .2)
-      .to(words, { yPercent: 0, duration: 1, stagger: .05 }, t0 + .05)
-      .to('[data-hero-fade]', { opacity: 1, y: 0, duration: .8, stagger: .07 }, t0 + .35)
-      .from('#nav .nav__bar', { y: -20, opacity: 0, duration: .8 }, t0 + .25);
+    tl.fromTo(cam, { scale: 1.1 }, { scale: 1.02, duration: 3, ease: 'power2.out' }, t0 - .3)
+      .to('[data-hero-fade]', { opacity: 1, y: 0, duration: .9 }, t0)
+      .to(words, { yPercent: 0, opacity: 1, duration: 1.3, stagger: .06 }, t0 + .1)
+      .to(leadWords, { yPercent: 0, opacity: 1, duration: .9, stagger: .016, ease: 'power3.out' }, t0 + .62)
+      .to('[data-hero-btn]', { opacity: 1, y: 0, scale: 1, duration: 1.1, stagger: .1 }, t0 + .95)
+      .from('#nav .nav__bar', { y: -20, opacity: 0, duration: .8 }, t0 + .3);
 
-    // Pekerstyrt parallakse (kun mus, kraftige enheter)
+    // Rolig «kamera» i bakgrunnen (nesten umerkelig), pauses når hero er ute av bildet
+    if (MOTION === 'full') {
+      const drift = gsap.to(cam, { scale: 1.06, xPercent: -1.2, duration: 22, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true, delay: 0 });
+      tl.add(() => drift.play(), t0 + 2.7);
+      ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom top', onLeave: () => drift.pause(), onEnterBack: () => drift.play() });
+    }
+
+    // Pekerstyrt dybde (kun mus, kraftige enheter)
     if (FINE && MOTION === 'full') {
-      const xTo = gsap.quickTo(cam, 'x', { duration: 1.6, ease: 'power3' });
-      const yTo = gsap.quickTo(cam, 'y', { duration: 1.6, ease: 'power3' });
+      const xTo = gsap.quickTo(cam, 'x', { duration: 1.8, ease: 'power3' });
       hero.addEventListener('pointermove', e => {
         const r = hero.getBoundingClientRect();
-        xTo(((e.clientX - r.left) / r.width - .5) * -20);
-        yTo(((e.clientY - r.top) / r.height - .5) * -12);
+        xTo(((e.clientX - r.left) / r.width - .5) * -14);
       });
     }
 
-    // Scroll ut: bildet glir saktere enn teksten (bare transform/opacity)
-    gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .4 } })
-      .to('.hero__media', { yPercent: 22, ease: 'none' }, 0)
-      .to('.hero__inner', { yPercent: -14, opacity: 0, ease: 'none' }, 0)
-      .to('.hero__meta, .hero__scroll', { opacity: 0, ease: 'none', duration: .3 }, 0);
+    // Scroll: bakgrunnen glir saktere enn teksten, teksten løftes og tones ut
+    // (bunnen av hero går over i sidens varme hvite – se .hero::after)
+    gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .5 } })
+      .to('.hero__media', { yPercent: 10, ease: 'none' }, 0)
+      .to('.hero__inner', { yPercent: -8, opacity: 0, ease: 'none', duration: .7 }, 0)
+      .to('.hero__scroll', { opacity: 0, ease: 'none', duration: .15 }, 0);
   },
 
   /* Bilde som vokser til full bredde (skalering i stedet for maske) */
@@ -2719,11 +2667,10 @@ function boot() {
   initServiceControls();
   Wizard.init();
   Chrome.init();
-  Menu.init();
   initLinks();
   initFaq();
   initDialog();
-  initClock();
+  initHeroVideo();
   initSeasonButtons();
   initImages();
 

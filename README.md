@@ -70,6 +70,8 @@ Las consultas llegan a husivono@gmail.com a través de un pequeño script de Goo
 4. **Implementar** → **Nueva implementación** → tipo **Aplicación web**. *Ejecutar como:* **Yo**. *Quién tiene acceso:* **Cualquier usuario**. Pulsar **Implementar** y copiar la **URL de la aplicación web** (termina en `/exec`).
 5. Poner esa URL en `CONFIG.form.endpoint` dentro de `index.html` (o mandármela y la pongo yo).
 
+**Estado:** instalado y conectado (diciembre de 2026). La URL ya está en `CONFIG.form.endpoint` y se probó con una consulta real con foto.
+
 **Cómo funciona:**
 
 - La página manda la consulta y solo muestra «Takk! Forespørselen er sendt.» cuando el script confirma que envió el email.
@@ -85,7 +87,6 @@ La web está conectada a Cloudflare Pages: cada push a `main` se publica solo. C
 
 ## Pendiente antes del lanzamiento
 
-- Instalar el script de Google (ver «Formulario»), poner su URL en `form.endpoint` y probar que llegan las consultas, también con fotos.
 - Revisar el texto de privacidad (es un borrador; ya dice que el formulario llega por su cuenta de Google).
 - Cambiar las URLs de Open Graph a absolutas con el dominio definitivo.
 - Considerar alojar las fuentes localmente (GDPR).

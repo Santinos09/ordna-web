@@ -86,7 +86,8 @@ Las consultas llegan a husivono@gmail.com a través de un pequeño script de Goo
 - **Imagen para compartir** (WhatsApp, Facebook, X, etc.): `assets/img/og-husivo.jpg`, 1200×630. Título «Husivo — Mer tid til livet.» y descripción «Praktisk hjelp i Oslo og omegn. Få et gratis og uforpliktende tilbud.», en las etiquetas `og:*` y `twitter:*` del `<head>`, con URLs absolutas de https://husivo.pages.dev/.
 - Para cambiar la imagen, conviene usar un **nombre de archivo nuevo** y actualizarlo en el `<head>`: Facebook y WhatsApp guardan en memoria las imágenes viejas.
 - WhatsApp también guarda la vista previa de cada enlace ya compartido: para ver la nueva, probar en un chat donde no se haya mandado antes. En Facebook se puede forzar con su «Sharing Debugger».
-- **Favicon:** `favicon.ico` (16, 32 y 48 px, en la raíz), `assets/icons/favicon-32.png`, `assets/icons/apple-touch-icon.png` (180 px, iPhone «Agregar a inicio») y `assets/icons/icon-192.png` / `icon-512.png` (Android, vía `site.webmanifest`).
+- **Favicon:** `favicon.ico` (16, 32 y 48 px, en la raíz), `assets/icons/favicon-32.png` y `assets/icons/icon-192.png` / `icon-512.png` (Android, vía `site.webmanifest`), con las esquinas redondeadas y fondo transparente. `assets/icons/apple-touch-icon.png` (180 px, iPhone «Agregar a inicio») queda cuadrado a propósito: el iPhone le redondea las esquinas solo, y las partes transparentes las mostraría en negro.
+- Si cambian el favicon, suban el número de `?v=2` en los enlaces del `<head>`, así los navegadores no siguen mostrando el viejo.
 
 ## Publicar
 

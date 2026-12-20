@@ -88,6 +88,6 @@ La web está conectada a Cloudflare Pages: cada push a `main` se publica solo. C
 ## Pendiente antes del lanzamiento
 
 - Revisar el texto de privacidad (es un borrador; ya dice que el formulario llega por su cuenta de Google).
-- Cambiar las URLs de Open Graph a absolutas con el dominio definitivo.
+- Si compran un dominio propio: buscar `husivo.pages.dev` en `index.html` (canonical, Open Graph y datos estructurados) y cambiarlo por el dominio nuevo.
 - Considerar alojar las fuentes localmente (GDPR).
 - Limpieza: activar solo con la aprobación de Arbeidstilsynet (Renholdsregisteret).

@@ -1,0 +1,7 @@
+# Husivo – https://husivo.pages.dev/
+User-agent: *
+Allow: /
+Disallow: /README.md
+Disallow: /formulario-google/
+
+Sitemap: https://husivo.pages.dev/sitemap.xml

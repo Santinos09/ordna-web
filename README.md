@@ -89,6 +89,13 @@ Las consultas llegan a husivono@gmail.com a través de un pequeño script de Goo
 - **Favicon:** `favicon.ico` (16, 32 y 48 px, en la raíz), `assets/icons/favicon-32.png` y `assets/icons/icon-192.png` / `icon-512.png` (Android, vía `site.webmanifest`), con las esquinas redondeadas y fondo transparente. `assets/icons/apple-touch-icon.png` (180 px, iPhone «Agregar a inicio») queda cuadrado a propósito: el iPhone le redondea las esquinas solo, y las partes transparentes las mostraría en negro.
 - Si cambian el favicon, suban el número de `?v=2` en los enlaces del `<head>`, así los navegadores no siguen mostrando el viejo.
 
+## Google (sitemap y robots)
+
+- `robots.txt` deja que los buscadores lean toda la web, salvo este README y la carpeta del script del formulario, y les indica dónde está el sitemap.
+- `sitemap.xml` lista la página (https://husivo.pages.dev/). Si hacen cambios grandes, actualizar la fecha de `<lastmod>`.
+- Si compran un dominio propio, cambiar `husivo.pages.dev` también en estos dos archivos.
+- Para aparecer antes en Google: darla de alta en [Google Search Console](https://search.google.com/search-console) como propiedad de **prefijo de URL** (`https://husivo.pages.dev/`), verificarla con la **etiqueta HTML** (me pasan la etiqueta y la agrego) y enviar `sitemap.xml` en **Sitemaps**.
+
 ## Publicar
 
 La web está conectada a Cloudflare Pages: cada push a `main` se publica solo. Configuración recomendada: preset `None`, build command `exit 0`, output directory `/`.

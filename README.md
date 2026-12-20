@@ -81,6 +81,13 @@ Las consultas llegan a husivono@gmail.com a través de un pequeño script de Goo
 - Mientras `form.endpoint` esté vacío no se envía nada: el visitante ve el aviso y el botón para mandar la consulta por email.
 - Si cambian el código del script: **Implementar** → **Administrar implementaciones** → lápiz → *Versión:* **Nueva versión** → **Implementar**. La URL sigue siendo la misma.
 
+## Vista previa en redes y favicon
+
+- **Imagen para compartir** (WhatsApp, Facebook, X, etc.): `assets/img/og-husivo.jpg`, 1200×630. Título «Husivo — Mer tid til livet.» y descripción «Praktisk hjelp i Oslo og omegn. Få et gratis og uforpliktende tilbud.», en las etiquetas `og:*` y `twitter:*` del `<head>`, con URLs absolutas de https://husivo.pages.dev/.
+- Para cambiar la imagen, conviene usar un **nombre de archivo nuevo** y actualizarlo en el `<head>`: Facebook y WhatsApp guardan en memoria las imágenes viejas.
+- WhatsApp también guarda la vista previa de cada enlace ya compartido: para ver la nueva, probar en un chat donde no se haya mandado antes. En Facebook se puede forzar con su «Sharing Debugger».
+- **Favicon:** `favicon.ico` (16, 32 y 48 px, en la raíz), `assets/icons/favicon-32.png`, `assets/icons/apple-touch-icon.png` (180 px, iPhone «Agregar a inicio») y `assets/icons/icon-192.png` / `icon-512.png` (Android, vía `site.webmanifest`).
+
 ## Publicar
 
 La web está conectada a Cloudflare Pages: cada push a `main` se publica solo. Configuración recomendada: preset `None`, build command `exit 0`, output directory `/`.

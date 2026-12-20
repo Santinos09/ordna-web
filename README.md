@@ -37,10 +37,10 @@ Textos: el noruego está directamente en el HTML (`data-i18n="clave"`); el ingl�
 
 - `assets/img/founders-600.webp`, `-900.webp` y `-1160.webp`: la ilustración de ustedes dos, con fondo transparente. Para cambiarla, reemplazar los tres archivos con una imagen PNG/WebP transparente de proporción parecida (≈ 0,88 : 1), recortada a la altura de las piernas: la parte de abajo se apoya sobre la línea de los beneficios.
 
-## Tarjetas con video («Maling», «Snømåking», «Møbelmontering», «Hagearbeid» y «Rydding og organisering»)
+## Tarjetas con video («Maling», «Snømåking», «Møbelmontering», «Hagearbeid», «Rydding og organisering» y «Småjobber»)
 
-- Imágenes fijas: `assets/img/paint-duo-960.webp` / `-1536.webp` (pintura), `snow-duo-*` (nieve), `assembly-duo-*` (montaje), `garden-duo-*` (jardín) y `organize-duo-*` (orden): las ilustraciones de ustedes dos.
-- Videos: `assets/video/paint-duo.mp4`, `snow-duo.mp4`, `assembly-duo.mp4`, `garden-duo.mp4` y `organize-duo.mp4` (1168×768, computadora), y las versiones `-sm.mp4` (704×464, celular). Sin sonido, en bucle de 2,7 s. Se generaron con Higgsfield a partir de cada ilustración (3 s) y el bucle vuelve a empezar con un fundido corto de 0,4 s, sin ir hacia atrás.
+- Imágenes fijas: `assets/img/paint-duo-960.webp` / `-1536.webp` (pintura), `snow-duo-*` (nieve), `assembly-duo-*` (montaje), `garden-duo-*` (jardín), `organize-duo-*` (orden) y `tasks-duo-800.webp` / `-1400.webp` (småjobber): las ilustraciones de ustedes dos.
+- Videos: `assets/video/paint-duo.mp4`, `snow-duo.mp4`, `assembly-duo.mp4`, `garden-duo.mp4` y `organize-duo.mp4` (1168×768, computadora), y las versiones `-sm.mp4` (704×464, celular). Småjobber usa `assets/video/tasks-duo.mp4` (1072×848) y `tasks-duo-sm.mp4` (704×560), con la proporción de su ilustración. Todos sin sonido y en bucle de 2 a 2,7 s. Se generaron con Higgsfield a partir de cada ilustración (3 s) y el bucle vuelve a empezar con un fundido corto de 0,4 s, sin ir hacia atrás.
 - En computadora se reproducen al pasar el cursor; en celular, cuando la tarjeta está en pantalla. Con «reducir movimiento» o ahorro de datos no se descargan y queda la imagen fija.
 - Para cambiarlos: reemplazar los archivos con el mismo nombre. La imagen fija debe tener el mismo encuadre que el video (1168:768), así el cambio no se nota. Las medidas del video de celular conviene que sean múltiplos de 16 (por ejemplo 704×464): otras medidas pueden mostrar una línea defectuosa abajo en algunos teléfonos.
 
@@ -49,6 +49,7 @@ Textos: el noruego está directamente en el HTML (`data-i18n="clave"`); el ingl�
 - «Snømåking», «Møbelmontering», «Hagearbeid» y «Rydding og organisering» (y «Rengjøring» cuando se active) usan el mismo formato: imagen completa en 3:2 arriba, fundido al verde y el texto debajo. En tablet, la imagen va a la izquierda.
 - «Maling» es la tarjeta más grande, pero usa la misma tipografía y tamaño de título que las demás, y la descripción se ve siempre.
 - En todas, el ícono y el título suben sobre el fundido de la imagen (`margin-top: calc(-8.2% - var(--pad))` en `.card__body`), así no queda espacio vacío entre la imagen y el título. Un fondo del color de la tarjeta (`.card__body::before`) tapa el borde inferior de la imagen, que en muchos Android se veía como una línea clara.
+- «Småjobber» (`card--wide`) mantiene su formato propio: fondo verde claro, imagen redondeada a la izquierda en computadora y debajo del texto en celular. El encuadre (`object-position: 50% 20%`, y `50% 12%` en celular) deja a los dos siempre a la vista.
 - Colores: verde bosque (`card--scene`) o el verde oscuro de «Maling» (`card--scene card--deep`, hoy en «Hagearbeid»).
 - Para agregar video a otra tarjeta: poner la ilustración (1536×1010) y un `<video class="card__video" data-card-video …>` como en «Møbelmontering»; el script se encarga del resto.
 

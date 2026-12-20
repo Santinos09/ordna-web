@@ -541,6 +541,9 @@ h1 em, h2 em, h3 em, .final__title em {
 .card--wide p { color: rgba(15, 36, 25, .78); font-size: var(--fs-body); max-width: 52ch; }
 .card--wide .card__note { font-size: var(--fs-xs); color: rgba(15, 36, 25, .7); display: inline-flex; gap: 8px; align-items: center; }
 .card--wide .card__media { flex: 0 0 38%; margin: 14px; border-radius: calc(var(--r) - 8px); }
+/* Småjobber: illustrasjon + video med samme utsnitt, så begge personene alltid er synlige */
+.card--wide .card__media img { scale: 1 !important; }
+.card--wide .card__media img, .card--wide .card__video { object-position: 50% 20%; }
 .card--wide .card__ico { background: var(--forest); color: var(--lichen); }
 .card--wide .card__tag { box-shadow: inset 0 0 0 1px rgba(15, 36, 25, .3); }
 .card--wide .card__add { box-shadow: inset 0 0 0 1px rgba(15, 36, 25, .35); }
@@ -603,6 +606,7 @@ h1 em, h2 em, h3 em, .final__title em {
   .card--paint .card__ico { background: rgba(244, 240, 232, .12); color: var(--lichen); }
   .card--wide { grid-column: auto; flex-direction: column-reverse; }
   .card--wide .card__media { flex: none; aspect-ratio: 16 / 10; margin: 10px 10px 0; }
+  .card--wide .card__media img, .card--wide .card__video { object-position: 50% 12%; }
   .card__badge { top: 10px; left: 10px; padding: 5px 9px; }
 }
 
@@ -1150,8 +1154,10 @@ input[type="date"].input { min-height: 56px; }
 
       <!-- Småjobber -->
       <article class="card card--wide" data-service="tasks">
-        <figure class="card__media" data-reveal-img style="--ph:#a19b90">
-          <img class="lazy" src="assets/img/tasks-800.webp" srcset="assets/img/tasks-800.webp 800w, assets/img/tasks-1400.webp 1400w" sizes="(min-width: 1100px) 38vw, 100vw" width="1400" height="1050" loading="lazy" decoding="async" alt="To hender henger opp et innrammet bilde med vater over en grønn verktøykasse" data-i18n-attr="alt:svc.tasks.alt">
+        <figure class="card__media" data-reveal-img style="--ph:#d9c4ad">
+          <img class="lazy" src="assets/img/tasks-duo-800.webp" srcset="assets/img/tasks-duo-800.webp 800w, assets/img/tasks-duo-1400.webp 1400w" sizes="(min-width: 1100px) 38vw, 100vw" width="1400" height="1107" loading="lazy" decoding="async" alt="Illustrasjon av de to gutta bak Husivo som henger opp et innrammet bilde og sjekker med vater at det henger rett" data-i18n-attr="alt:svc.tasks.alt">
+          <!-- Kort video uten lyd (i loop). Lastes først når den trengs; illustrasjonen over vises ellers. -->
+          <video class="card__video" data-card-video data-src="assets/video/tasks-duo.mp4" data-src-small="assets/video/tasks-duo-sm.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" width="1072" height="848"></video>
         </figure>
         <span class="card__check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
         <div class="card__body">
@@ -1594,7 +1600,7 @@ const I18N = {
     'svc.organize.desc': 'We tidy, sort and clear out basements, garages and storage rooms.',
     'svc.clean.alt': 'Hand in a green glove wiping an oak worktop', 'svc.clean.tag': 'Home and storage', 'svc.clean.name': 'Cleaning',
     'svc.clean.desc': 'Cleaning of houses, apartments, rooms, basements, garages and storage spaces.',
-    'svc.tasks.alt': 'Two hands hanging a framed print with a spirit level above a green toolbox', 'svc.tasks.tag': 'Odd jobs', 'svc.tasks.name': 'Odd jobs',
+    'svc.tasks.alt': 'Illustration of the two guys behind Husivo hanging a framed picture and checking with a spirit level that it’s straight', 'svc.tasks.tag': 'Odd jobs', 'svc.tasks.name': 'Odd jobs',
     'svc.tasks.headline': 'Something else on your list?',
     'svc.tasks.desc': 'Small practical tasks around the home: hanging pictures, carrying, simple fixes and anything else that doesn’t require a trade certificate. Describe the job and we’ll get back to you.',
     'svc.tasks.note': 'We don’t do electrical, gas or plumbing work.',
